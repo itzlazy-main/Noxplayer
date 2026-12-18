@@ -50,7 +50,15 @@ export async function homePageData(language) {
       { next: { revalidate: 3600 } },
     );
     const payload = await response.json();
-    if (response.ok && payload?.data) return payload.data;
+    const modules = payload?.data;
+    const hasModules = Boolean(
+      modules?.trending?.songs?.length ||
+      modules?.trending?.albums?.length ||
+      modules?.charts?.length ||
+      modules?.albums?.length ||
+      modules?.playlists?.length
+    );
+    if (response.ok && hasModules) return modules;
   } catch (error) {
     console.warn("Home modules endpoint unavailable; using song search fallback:", error);
   }
