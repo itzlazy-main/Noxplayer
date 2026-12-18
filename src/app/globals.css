@@ -923,3 +923,98 @@ body,.gradient { background:radial-gradient(ellipse 65% 38% at 70% -10%,rgba(92,
  .nox-about-feature { grid-template-columns:28px 1fr 16px;gap:12px; }
 }
 @media(prefers-reduced-motion:reduce) { .nox-home .swiper-slide { transition:none!important; } }
+
+
+/* NOXPLAYER — new warm-paper / vermilion visual identity */
+:root{
+ --nox-ink:#f3f0e9;--nox-surface:#fffdf8;--nox-surface-raised:#e9e4d9;
+ --nox-border:rgba(35,34,29,.14);--nox-text:#24251f;--nox-subtle:#77766d;
+ --nox-accent:#d95c3d;--nox-accent-strong:#a93d28;--nox-radius:16px;
+ color-scheme:light;
+}
+html,body{background:#f3f0e9!important;color:#24251f!important}
+body,.gradient{background:#f3f0e9!important;color:#24251f!important}
+body:before{opacity:.14!important;background-image:radial-gradient(rgba(66,53,39,.2) .55px,transparent .55px)!important}
+body:after{display:none!important}
+::selection{background:rgba(217,92,61,.2)!important;color:#24251f!important}
+::-webkit-scrollbar-thumb{background:#c4bbae!important}
+.nox-header{background:rgba(247,244,237,.94)!important;border-bottom:1px solid rgba(40,37,31,.13)!important;backdrop-filter:blur(20px)!important}
+.nox-brand{color:#26251f!important}
+.nox-brand-symbol{border-color:#d95c3d!important;color:#d95c3d!important;background:#fffaf2!important}
+.nox-brand-symbol span{color:#a93d28!important}
+.nox-brand-type small{color:#888176!important}
+.nox-primary-nav a{color:#6f6b62!important}
+.nox-primary-nav a:hover{color:#d95c3d!important}
+.nox-icon-button{background:#fffdf8!important;border-color:rgba(40,37,31,.14)!important;color:#34332d!important}
+.nox-icon-button:hover{background:#f8e7df!important;color:#bd4d32!important;border-color:rgba(217,92,61,.35)!important}
+.nox-drawer{background:#faf7f0!important;color:#26251f!important;border-color:rgba(40,37,31,.14)!important}
+.nox-drawer-head,.nox-drawer-bottom{border-color:rgba(40,37,31,.12)!important;background:#f5f1e8!important}
+.nox-drawer-brand{color:#26251f!important}
+.nox-drawer-brand small,.nox-drawer-section-label{color:#8b8276!important}
+.nox-drawer-close{color:#39372f!important;border-color:rgba(40,37,31,.16)!important}
+.nox-drawer-links a{color:#5e5a51!important}
+.nox-drawer-links a:hover{background:#f2e5dc!important;border-color:#ead0c3!important;color:#b74c32!important}
+.nox-drawer-links a :global(svg){color:#d95c3d!important}
+.nox-drawer-divider{background:rgba(40,37,31,.12)!important}
+.nox-drawer-legal a{color:#777166!important}
+.nox-drawer-legal a:hover{color:#c34f33!important}
+.nox-hero,.nox-hero-v2{background:#e9e2d5!important;border:1px solid rgba(44,39,31,.13)!important;box-shadow:0 22px 70px rgba(75,57,39,.08)!important}
+.nox-hero-v2:before{opacity:.3!important;background-image:linear-gradient(90deg,transparent 49.9%,rgba(64,51,39,.1) 50%,transparent 50.1%),linear-gradient(0deg,transparent 49.9%,rgba(64,51,39,.07) 50%,transparent 50.1%)!important}
+.nox-hero-v2 .nox-kicker,.nox-section-label{color:#b94b31!important}
+.nox-hero-v2 .nox-greeting{color:#716b60!important}
+.nox-hero-v2 h1{color:#26251f!important}
+.nox-hero-v2 h1 span{color:#d95c3d!important}
+.nox-hero-v2 .nox-hero-description{color:#68645b!important}
+.nox-hero-v2 .nox-primary-action{background:#d95c3d!important;color:#fffaf5!important;border-color:#d95c3d!important}
+.nox-hero-v2 .nox-primary-action:hover{background:#b94b31!important}
+.nox-hero-v2 .nox-secondary-action{border-color:rgba(38,37,31,.25)!important;color:#37352e!important;background:rgba(255,255,255,.25)!important}
+.nox-hero-v2 .nox-secondary-action:hover{background:#fffaf2!important;border-color:#d95c3d!important}
+.nox-hero-footnote,.nox-hero-index{color:#81786b!important}
+.nox-cover-tile{border-color:rgba(255,255,255,.65)!important;box-shadow:0 24px 45px rgba(67,48,32,.2)!important}
+.nox-cover-center{background:rgba(250,247,239,.92)!important;border-color:rgba(52,46,36,.18)!important;box-shadow:0 12px 36px rgba(67,48,32,.16)!important}
+.nox-cover-center span{color:#82786b!important}.nox-cover-center strong{color:#302e27!important}.nox-cover-center i{color:#d95c3d!important}
+.nox-section-intro-v2 h2,.nox-section-intro h2,.nox-section-heading h2,.nox-chart-section h2{color:#292820!important}
+.nox-section-aside,.nox-count{color:#8a8175!important}
+.nox-home .swiper-slide p,.nox-home .swiper-slide a{color:#302e28!important}
+.nox-home .swiper-slide img{box-shadow:0 10px 26px rgba(56,44,32,.12)!important}
+.nox-api-state,.nox-empty-state,.nox-settings-card{background:#fffdf8!important;border:1px solid rgba(40,37,31,.13)!important;color:#292820!important;box-shadow:0 12px 35px rgba(64,50,34,.05)!important}
+.nox-api-state strong,.nox-empty-state strong,.nox-empty-state p{color:#292820!important}
+.nox-api-state p{color:#777166!important}
+.nox-retry{background:#d95c3d!important;color:#fff!important;border-color:#d95c3d!important}
+.nox-home-footer{width:min(1320px,calc(100% - 56px));margin:64px auto 0;padding:22px 0 125px;border-top:1px solid rgba(40,37,31,.16);display:flex;align-items:center;justify-content:space-between;gap:18px;color:#777166;font-size:11px;letter-spacing:.025em}
+.nox-home-footer i{color:#d95c3d;font-style:normal;padding:0 4px}
+.nox-home-footer nav{display:flex;gap:22px}
+.nox-home-footer a{color:#686258;text-decoration:none}
+.nox-home-footer a:hover{color:#c34f33}
+.nox-sidebar-footer{color:#777166!important}
+.nox-library-page,.nox-settings-page,.nox-detail-page,.nox-search-page,.nox-about-page,.nox-user-playlist{color:#292820!important}
+.nox-library-page h1,.nox-settings-page h1,.nox-detail-page h1,.nox-search-heading h1,.nox-about-hero h1,.nox-user-playlist-copy h1{color:#292820!important}
+.nox-library-page h2,.nox-settings-page h2,.nox-detail-page h2,.nox-detail-page h3,.nox-playlist-section-heading h2{color:#37342d!important}
+.nox-library-page p,.nox-settings-page p,.nox-detail-page p,.nox-playlist-section-heading>span{color:#777166!important}
+.nox-detail-page> .flex:first-child,.nox-search-heading,.nox-about-hero,.nox-user-playlist-hero{background:#e9e2d5!important;border-color:rgba(40,37,31,.14)!important;box-shadow:0 16px 44px rgba(64,50,34,.06)!important}
+.nox-detail-page .group.border-b-\\[1px\\],.nox-search-section .group.border-b-\\[1px\\]{border-color:rgba(40,37,31,.13)!important}
+.nox-detail-page .group p,.nox-search-section .group p{color:#302e28!important}
+.nox-search-heading h1 em,.nox-about-hero h1 em{color:#d95c3d!important}
+.nox-search-heading p,.nox-about-hero p,.nox-about-feature p{color:#716b60!important}
+.nox-search-section>h2,.nox-about-feature{border-color:rgba(40,37,31,.14)!important}
+.nox-about-feature h3{color:#302e28!important}.nox-about-feature>b,.nox-about-section-title span,.nox-about-eyebrow{color:#c34f33!important}
+.nox-about-cta{background:#d95c3d!important;color:#fff!important}
+.nox-playlist-row:hover{background:#eee8dd!important;border-color:rgba(40,37,31,.1)!important}
+.nox-user-playlist-hero{background:#e9e2d5!important}
+.nox-user-playlist-copy h1{color:#292820!important}
+.nox-user-playlist-copy>p,.nox-playlist-meta{color:#716b60!important}
+.nox-playlist-eyebrow,.nox-playlist-section-heading>div>span{color:#bd4d32!important}
+.nox-playlist-empty-state{background:#fffdf8!important;border-color:rgba(40,37,31,.17)!important}
+.nox-playlist-empty-state h3{color:#292820!important}.nox-playlist-empty-state p{color:#777166!important}
+.nox-player{color:#282720!important}
+.nox-player:not(.h-\\[100dvh\\]){background:#faf7f0!important;border-top:1px solid rgba(40,37,31,.15)!important}
+.nox-player button{color:#3b3931!important}
+.nox-player button:hover{color:#d95c3d!important}
+.nox-player input[type=range]{accent-color:#d95c3d!important}
+.nox-player .fixed{background:#f3f0e9!important}
+input,select,textarea{background:#fffdf8!important;color:#292820!important;border-color:rgba(40,37,31,.2)!important;accent-color:#d95c3d!important}
+input:focus,select:focus,textarea:focus{border-color:#d95c3d!important}
+body .text-gray-400{color:#777166!important}body .text-gray-300{color:#625e55!important}
+body .text-white{color:#292820!important}body .text-gray-200{color:#39372f!important}
+body .border-white\\/10{border-color:rgba(40,37,31,.14)!important}
+@media(max-width:650px){.nox-home-footer{width:calc(100% - 30px);margin-top:42px;align-items:flex-start;flex-direction:column;padding-bottom:120px}.nox-home-footer nav{gap:18px}}
