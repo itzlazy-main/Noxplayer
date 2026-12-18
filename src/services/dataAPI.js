@@ -10,7 +10,8 @@ async function fetchSaavn(path, options = {}) {
   // Browser requests stay same-origin; the Next.js route handles upstream
   // failover server-side and avoids browser-to-provider network restrictions.
   if (typeof window !== "undefined") {
-    const response = await fetch(`/api/catalog${path}`, options);
+    const proxyPath = path.replace(/^\/api(?=\/)/, "");
+    const response = await fetch(`/api/catalog${proxyPath}`, options);
     if (!response.ok) throw new Error(`Catalogue request failed (${response.status})`);
     return response;
   }
