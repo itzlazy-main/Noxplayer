@@ -1,77 +1,111 @@
-[![Project Banner](https://github-production-user-asset-6210df.s3.amazonaws.com/99420590/256470702-de779111-e63e-4ecc-93d1-e79edadf19ed.png)](https://hayasaka.8man.in/)
+# LAZYNOX MUSIC
 
-https://hayasaka.8man.in
+**Your sound. Your space.**
 
-This is a free music streaming web application built with Next.js and powered by the [savan API](https://github.com/sumitkolhe/jiosaavn-api). The app allows users to search and stream music from a vast collection of songs available on the Saavn platform.
+LAZYNOX MUSIC is a music discovery and streaming web app built with **Next.js** and **React**. Search for tracks, explore music, build playlists, save favourites, and listen through a responsive player.
 
+> This project is based on [Hayasaka](https://github.com/himanshu8443/hayasaka), an open-source music streaming project. Original licensing and attribution are retained.
 
 ## Features
 
-- Search and stream music from vast collection.
-- Play, pause, skip, and control the playback of songs.
-- Create your own playlists.
-- Add songs to your favorite.
-- Auto add similar songs to queue.
-- Display song details such as title, artist, album, and album artwork.
-- Responsive and mobile-friendly design for a great user experience.
-- Minimalistic and intuitive user interface.
+- Search and discover songs.
+- Stream music with play, pause, seek, next, and previous controls.
+- Browse song, album, and artist details.
+- Create and manage playlists.
+- Save favourite tracks.
+- Queue tracks and continue listening.
+- Responsive layout for mobile and desktop.
+- Account sign-in and registration.
+- Dark LAZYNOX visual theme.
 
----
+Music catalogue and playback data are provided through the Saavn API configured for the project.
 
-![image](https://github.com/himanshu8443/hayasaka/assets/99420590/158bc035-463e-403b-a23a-db17b83ab7b0)
+## Tech stack
 
----
+- Next.js
+- React
+- Tailwind CSS
+- Redux Toolkit
+- NextAuth
+- MongoDB / Mongoose
 
-![image](https://github.com/himanshu8443/hayasaka/assets/99420590/864aec2b-8d60-4278-a475-9f7ee6ae7680)
+## Run locally
 
----
+### 1. Clone the repository
 
-## Installation
+```bash
+git clone https://github.com/itzlazy-main/Noxplayer.git
+cd Noxplayer
+```
 
-1. Clone the repository to your local machine.
+### 2. Install dependencies
 
-   ```sh
-   git clone https://github.com/himanshu8443/hayasaka.git
-   ```
+```bash
+npm install
+```
 
-2. Install the required packages.
+### 3. Configure environment variables
 
-   ```sh
-   cd hayasaka
-   ```
+Create a file named `.env.local` in the project root.
 
-   ```sh
-   npm install
-   ```
+```env
+MONGODB_URL=your_mongodb_connection_string
+DB_NAME=lazynox_music
+JWT_SECRET=your_long_random_secret
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=your_long_random_secret
+NEXT_PUBLIC_SAAVN_API=https://saavn.dev
+```
 
-3. Set up the environment variables:
-   Create env file in root dir.
+For Google sign-in, configure these optional variables:
 
-   ```
-    MONGODB_URL = MongoDB connection string
-    DB_NAME = database name
+```env
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+```
 
-   JWT_SECRET = JWT secret
-   NEXTAUTH_URL= next auth url (http://localhost:3000 or your domain)
+For email features such as password reset, configure your SMTP credentials:
 
+```env
+MAIL_HOST=smtp.gmail.com
+MAIL_USER=your_email_address
+MAIL_PASS=your_email_app_password
+```
 
-   GOOGLE_CLIENT_ID = Google client id  (https://analytify.io/get-google-client-id-and-client-secret)
-   GOOGLE_CLIENT_SECRET = Google client secret
+Keep `.env.local` private. Never commit database credentials, OAuth secrets, email passwords, or other private keys to GitHub.
 
+### 4. Start the development server
 
-   MAIL_HOST = mail host (smtp.gmail.com)
-   MAIL_USER = mail user (your gmail address)
-   MAIL_PASS = mail password (google app password)
+```bash
+npm run dev
+```
 
-   NEXT_PUBLIC_SAAVN_API = "https://saavn.dev" # Saavn API URL create your own API from https://github.com/sumitkolhe/jiosaavn-api
-   ```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-4. Start the development server.
+### 5. Create a production build
 
-   ```sh
-   npm run dev
-   ```
+```bash
+npm run build
+npm run start
+```
 
-5. Open the project in your browser at [`http://localhost:3000`](http://localhost:3000) to view your project.
+## Deployment
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The project can be deployed on [Vercel](https://vercel.com/).
+
+1. Import `itzlazy-main/Noxplayer` into Vercel.
+2. Add the environment variables from the setup section in **Project Settings → Environment Variables**.
+3. Set `NEXTAUTH_URL` to your deployed website's canonical URL.
+4. Deploy the project.
+
+A successful deployment still requires valid database, authentication, and API configuration.
+
+## Project
+
+- **Repository:** https://github.com/itzlazy-main/Noxplayer
+- **Original project:** https://github.com/himanshu8443/hayasaka
+- **Original author:** Hayasaka contributors
+
+## License
+
+This project retains the original **MIT License**. See [LICENSE](./LICENSE) for the license terms and attribution.
