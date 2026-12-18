@@ -69,7 +69,7 @@ const Sidebar = ({ showNav, setShowNav }) => {
             DMCA
           </Link>
           <a
-            href="https://github.com/himanshu8443/hayasaka"
+            href="https://github.com/itzlazy-main/Noxplayer"
             target="_blank"
             rel="noreferrer"
             className="hover:text-white transition-colors flex items-center gap-1.5"
