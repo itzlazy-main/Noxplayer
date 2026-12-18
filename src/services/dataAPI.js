@@ -4,7 +4,7 @@ const SAAVN_APIS = [...new Set([
   process.env.NEXT_PUBLIC_SAAVN_API,
   "https://saavn.sumit.co",
   "https://saavn.bycomsolutions.com",
-].filter(Boolean).map((url) => url.replace(/\\/+$/, "")))];
+].filter(Boolean).map((url) => url.replace(/\/+$/, "")))];
 
 async function fetchSaavn(path, options = {}) {
   let lastError;
