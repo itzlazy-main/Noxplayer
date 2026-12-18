@@ -1,7 +1,7 @@
 import Link from "next/link";
 import HomeClient from "./HomeClient";
 import { homePageData } from "@/services/dataAPI";
-import { GITHUB_URL, SITE_NAME, SITE_URL } from "@/utils/siteConfig";
+import { SITE_NAME, SITE_URL } from "@/utils/siteConfig";
 import { extractCatalogLinks, slimHomePageData } from "@/utils/catalogLinks";
 
 export const revalidate = 3600;
@@ -29,22 +29,12 @@ export default async function Home() {
       <footer className="w-11/12 mx-auto mt-14 pt-6 border-t border-white/10 text-sm text-gray-400 pb-6 flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="max-w-2xl">
-            {SITE_NAME} is a free, open-source music streaming web app built
-            with Next.js. Browse charts, explore albums and artists, and create
-            custom playlists.
+            A quieter place to discover, collect and listen. Explore new sounds, revisit favourites and build a library that feels like yours.
           </p>
           <div className="flex items-center gap-5 flex-shrink-0">
             <Link href="/about" className="hover:text-white transition-colors">
               About
             </Link>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              GitHub
-            </a>
             <Link href="/dmca" className="hover:text-white transition-colors">
               DMCA
             </Link>
