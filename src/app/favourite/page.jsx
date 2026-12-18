@@ -37,10 +37,10 @@ const page = () => {
     redirect("/login");
   }
   return (
-    <div className="mx-auto relative flex flex-col w-11/12 text-white min-h-screen ">
-      <h1 className="text-6xl font-semibold mt-10">Favourites</h1>
+    <div className="nox-library-page mx-auto relative flex flex-col w-11/12 max-w-6xl text-white min-h-screen pt-8 pb-32">
+      <div className="border-b border-white/10 pb-7 mt-5"><span className="text-[10px] tracking-[.3em] font-bold text-[#9acba7]">YOUR PERSONAL COLLECTION</span><h1 className="text-4xl sm:text-6xl font-bold tracking-tight mt-3">Saved tracks<span className="text-[#9acba7]">.</span></h1><p className="text-sm text-gray-400 mt-2">The music you want to come back to.</p></div>
       <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <h2 className="text-3xl font-semibold">Songs</h2>
+        <h2 className="text-xl font-semibold tracking-wide">FAVOURITES <span className="text-sm font-normal text-gray-500">/ Songs</span></h2>
         {favouriteSongs?.length > 0 && (
           <div className="self-start sm:self-auto">
             <BulkDownloadButton songList={favouriteSongs} />
@@ -48,7 +48,7 @@ const page = () => {
         )}
       </div>
       {favouriteSongs?.length <= 0 && loading === false ? (
-        <h1 className="text-xl font-semibold mt-10">No Favourite Songs</h1>
+        <div className="nox-empty-state mt-10 rounded-2xl border border-white/10 bg-[#101713] p-8"><p className="text-lg font-semibold">Your collection is waiting.</p><p className="text-sm text-gray-400 mt-2">Save a track while listening and it will appear here.</p></div>
       ) : (
         <SongsList SongData={favouriteSongs} loading={loading} />
       )}
