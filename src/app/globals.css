@@ -486,3 +486,30 @@ body,.gradient{background:radial-gradient(ellipse at 76% 0%,rgba(69,104,77,.13),
 .nox-loading-row{min-height:100px}
 @media(max-width:700px){.nox-hero{width:calc(100% - 28px);min-height:450px;margin:14px auto 34px;padding:27px 23px;align-items:flex-start}.nox-hero-content{max-width:100%}.nox-greeting{margin-top:27px}.nox-hero h1{font-size:clamp(48px,13vw,70px)}.nox-hero-art{width:190px;right:-35px;top:auto;bottom:24px;transform:none;opacity:.48}.nox-hero-index{left:23px;bottom:24px}.nox-content{width:calc(100% - 32px)}.nox-section-aside{display:none}.nox-api-state{align-items:flex-start;flex-direction:column}.nox-chart-grid{max-height:350px}}
 @media(prefers-reduced-motion:no-preference){.nox-art-disc{animation:nox-disc-drift 11s ease-in-out infinite}@keyframes nox-disc-drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(4deg)}}}
+
+
+/* NOXPLAYER cross-section visual system */
+:root{--nox-accent:#83c99b;--nox-accent-strong:#4ca875;--nox-panel:#101713;--nox-line:rgba(174,211,184,.13);--nox-muted:#9aa89e}
+html,body{background:#080d0a!important;color:#edf4ee}
+body,.gradient{background:radial-gradient(ellipse at 50% -20%,rgba(69,125,86,.17),transparent 46%),#080d0a!important}
+a,button{transition:color .18s ease,border-color .18s ease,background-color .18s ease,transform .18s ease}
+button:active{transform:scale(.985)}
+.lazynox-wordmark{gap:11px;letter-spacing:.08em}
+.nox-brand-mark{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 3px 10px rgba(89,166,113,.12))}
+.lazynox-wordmark small{color:var(--nox-accent);letter-spacing:.38em}
+.nox-home{padding-bottom:36px}
+.nox-hero{border-color:var(--nox-line)!important;background:linear-gradient(118deg,#111b14 0%,#0b120d 58%,#17251b 100%)!important;border-radius:30px!important}
+.nox-hero h1 span{color:#a4d6b1}
+.nox-primary-action,.nox-retry{background:#b7dfc1!important;color:#0b160e!important;border:1px solid #b7dfc1!important}
+.nox-primary-action:hover,.nox-retry:hover{background:#d0edd7!important}
+.nox-secondary-action{border-color:var(--nox-line)!important;background:rgba(255,255,255,.035)!important}
+.nox-section-label,.nox-kicker,.nox-section-aside{color:#9acba7!important}
+.nox-api-state{background:#101713!important;border:1px solid var(--nox-line)!important;border-radius:18px!important}
+.nox-content{color:#edf4ee}
+aside{background:#0b110d!important;border-color:var(--nox-line)!important}
+nav a:hover{color:#b7dfc1}
+input,select,textarea{accent-color:#83c99b}
+input:focus,select:focus,textarea:focus{border-color:rgba(131,201,155,.55)!important;outline:none}
+.loader,.loading::after{color:#83c99b;background:#83c99b}
+::-webkit-scrollbar-thumb{background:#345541}
+@media(prefers-reduced-motion:no-preference){.nox-hero,.nox-api-state{animation:nox-enter .55s ease both}@keyframes nox-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}}
