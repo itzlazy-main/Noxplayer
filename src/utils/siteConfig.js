@@ -20,7 +20,7 @@ export const SITE_HOST = (() => {
 export const SITE_NAME = "LAZYNOX MUSIC";
 export const SITE_BRAND = "LAZYNOX MUSIC";
 export const SITE_TAGLINE = "Your sound. Your space.";
-export const GITHUB_URL = "https://github.com/himanshu8443/hayasaka";
+export const GITHUB_URL = "https://github.com/itzlazy-main/Noxplayer";
 
 export const DEFAULT_TITLE = `${SITE_NAME} — ${SITE_TAGLINE}`;
 export const DEFAULT_DESCRIPTION =
