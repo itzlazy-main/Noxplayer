@@ -7,6 +7,14 @@ const SAAVN_APIS = [...new Set([
 ].filter(Boolean).map((url) => url.replace(/\/+$/, "")))];
 
 async function fetchSaavn(path, options = {}) {
+  // Browser requests stay same-origin; the Next.js route handles upstream
+  // failover server-side and avoids browser-to-provider network restrictions.
+  if (typeof window !== "undefined") {
+    const response = await fetch(`/api/catalog${path}`, options);
+    if (!response.ok) throw new Error(`Catalogue request failed (${response.status})`);
+    return response;
+  }
+
   let lastError;
   for (const baseUrl of SAAVN_APIS) {
     const controller = new AbortController();
