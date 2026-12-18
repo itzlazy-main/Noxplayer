@@ -1,8 +1,8 @@
 {
   "id": "lazynox-music",
-  "name": "LAZYNOX MUSIC",
-  "short_name": "LAZYNOX",
-  "description": "Discover music, explore artists and albums, and build playlists with LAZYNOX MUSIC.",
+  "name": "NOXPLAYER",
+  "short_name": "NOX",
+  "description": "Discover music, explore artists and albums, and build playlists with NOXPLAYER.",
   "lang": "en",
   "dir": "ltr",
   "theme_color": "#090d0a",
