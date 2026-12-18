@@ -7,7 +7,7 @@ const API_HOSTS = [
   "https://saavn.sumit.co",
 ];
 
-const ALLOWED_PATH = /^\/(modules|songs(?:\/[^/]+(?:\/suggestions)?)?|albums|playlists|artists(?:\/[^/]+\/(?:songs|albums))?)$/;
+const ALLOWED_PATH = /^\/(modules|search(?:\/(?:songs|albums|artists|playlists))?|songs(?:\/[^/]+(?:\/suggestions)?)?|albums|playlists|artists(?:\/[^/]+\/(?:songs|albums))?)$/;
 
 export async function GET(request, { params }) {
   const resolvedParams = await params;
