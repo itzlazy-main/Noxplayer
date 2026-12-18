@@ -66,7 +66,7 @@ const ArtistClient = ({
   const albumsList = Array.isArray(artistAlbums) ? artistAlbums : [];
 
   return (
-    <div className="w-11/12 m-auto">
+    <div className="nox-detail-page nox-artist-page w-11/12 m-auto">
       <div className=" mt-16 flex flex-col lg:flex-row ">
         {loading ? (
           <div
