@@ -26,6 +26,7 @@ const page = ({ params }) => {
   const [query, setQuery] = useState(rawQuery);
   const [searchedData, setSearchedData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [searchError, setSearchError] = useState(false);
   const { currentSongs } = useSelector((state) => state.player);
 
   useEffect(() => {
@@ -35,14 +36,32 @@ const page = ({ params }) => {
   }, [rawQuery]);
 
   useEffect(() => {
+    let cancelled = false;
     const fetchData = async () => {
+      setLoading(true);
+      setSearchError(false);
       dispatch(setProgress(70));
-      const response = await getSearchedData(query);
-      setSearchedData(response);
-      setLoading(false);
-      dispatch(setProgress(100));
+      try {
+        const response = await getSearchedData(query);
+        if (cancelled) return;
+        setSearchedData(response);
+        setSearchError(!response);
+      } catch (error) {
+        if (!cancelled) {
+          setSearchedData(null);
+          setSearchError(true);
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+          dispatch(setProgress(100));
+        }
+      }
     };
     fetchData();
+    return () => {
+      cancelled = true;
+    };
   }, [query]);
 
   const handlePlayClick = async (song) => {
@@ -142,7 +161,7 @@ const page = ({ params }) => {
                 ))}
               </div>
             ) : (
-              <p className="text-gray-400 mt-2">No songs found</p>
+              <p className="text-gray-400 mt-2">{searchError ? "Search service is temporarily unavailable. Please try again." : "No songs found"}</p>
             )}
           </div>
 
