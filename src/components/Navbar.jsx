@@ -25,7 +25,7 @@ const Navbar = () => {
             className={`flex justify-center items-center transition-all duration-300 ${mobileSearchOpen ? "opacity-0 pointer-events-none w-0 overflow-hidden md:opacity-100 md:pointer-events-auto md:w-auto md:overflow-visible" : "opacity-100"}`}
           >
             <Link href="/" onClick={() => dispatch(setProgress(100))} className="lazynox-wordmark" aria-label="LAZYNOX MUSIC home">
-              <span className="lazynox-mark">▶</span>
+              <img src="/nox-mark.svg" alt="" className="nox-brand-mark" />
               <span><strong>LAZYNOX</strong><small>M U S I C</small></span>
             </Link>
           </div>
