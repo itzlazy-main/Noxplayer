@@ -243,7 +243,7 @@ export async function getArtistAlbums(id, page) {
 export async function getSearchedData(query) {
   try {
     const response = await fetch(
-      `${SAAVN_API}/api/search?query=${query}`,
+      `${SAAVN_API}/api/search?query=${encodeURIComponent(query.trim())}`,
     );
     if (!response.ok) return null;
     const data = await response.json();
