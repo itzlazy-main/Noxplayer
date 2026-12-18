@@ -108,14 +108,16 @@ const page = ({ params }) => {
     : [];
 
   return (
-    <div>
-      <div className="w-11/12 m-auto mt-16">
-        <div className="mt-10 text-gray-200">
-          <h1 className="text-3xl font-bold">
-            Search results for "{decodeURIComponent(query || "").replaceAll("%20", " ")}"
-          </h1>
-          <div className="mt-10 text-gray-200">
-            <h2 className="text-lg lg:text-4xl font-semibold">Songs</h2>
+    <main className="nox-search-page">
+      <div className="nox-search-shell w-11/12 m-auto mt-16">
+        <div className="nox-search-content mt-10 text-gray-200">
+          <header className="nox-search-heading">
+            <span className="nox-section-label">DISCOVER SOMETHING NEW</span>
+            <h1>Results for <em>“{decodeURIComponent(query || "").replaceAll("%20", " ")}”</em></h1>
+            <p>Tracks, artists, albums and playlists picked from your search.</p>
+          </header>
+          <section className="nox-search-section mt-10 text-gray-200">
+            <h2 className="text-lg lg:text-4xl font-semibold">Songs <span> / TRACKS</span></h2>
             {loading ? (
               <SongListSkeleton />
             ) : songResults.length > 0 ? (
@@ -163,9 +165,9 @@ const page = ({ params }) => {
             ) : (
               <p className="text-gray-400 mt-2">{searchError ? "Search service is temporarily unavailable. Please try again." : "No songs found"}</p>
             )}
-          </div>
+          </section>
 
-          <div className="mt-10 text-gray-200">
+          <section className="nox-search-section mt-10 text-gray-200">
             <SwiperLayout title={"Albums"}>
               {albumResults.map((album, index) => (
                 <SwiperSlide key={album?.id || index}>
@@ -173,8 +175,8 @@ const page = ({ params }) => {
                 </SwiperSlide>
               ))}
             </SwiperLayout>
-          </div>
-          <div className="mt-10 text-gray-200">
+          </section>
+          <section className="nox-search-section mt-10 text-gray-200">
             <SwiperLayout title={"Artists"}>
               {artistResults.map((artist, index) => (
                 <SwiperSlide key={artist?.id || index}>
@@ -202,8 +204,8 @@ const page = ({ params }) => {
                 </SwiperSlide>
               ))}
             </SwiperLayout>
-          </div>
-          <div className="mt-10 text-gray-200">
+          </section>
+          <section className="nox-search-section mt-10 text-gray-200">
             <SwiperLayout title={"Playlists"}>
               {playlistResults.map((playlist, index) => (
                 <SwiperSlide key={playlist?.id || index}>
@@ -211,10 +213,10 @@ const page = ({ params }) => {
                 </SwiperSlide>
               ))}
             </SwiperLayout>
-          </div>
+          </section>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 
