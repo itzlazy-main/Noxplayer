@@ -56,7 +56,7 @@ const AlbumClient = ({ albumId: propAlbumId, initialAlbumData = null }) => {
     : null;
 
   return (
-    <div className="w-11/12 m-auto mt-16">
+    <div className="nox-detail-page nox-album-page w-11/12 m-auto mt-16">
       <div className=" flex flex-col lg:flex-row items-center">
         {loading ? (
           <div
