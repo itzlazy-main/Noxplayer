@@ -30,7 +30,7 @@ const Sidebar = ({ showNav, setShowNav }) => {
         <div className="flex justify-center items-center">
           <Link href="/">
             <span onClick={() => { setShowNav(false); dispatch(setProgress(100)); }} className="lazynox-wordmark cursor-pointer">
-              <img src="/nox-mark.svg" alt="" className="nox-brand-mark" /><span><strong>LAZYNOX</strong><small>M U S I C</small></span>
+              <img src="/nox-mark.svg" alt="" className="nox-brand-mark" /><span><strong>NOXPLAYER</strong><small>M U S I C</small></span>
             </span>
           </Link>
         </div>
