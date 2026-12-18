@@ -51,33 +51,10 @@ const Sidebar = ({ showNav, setShowNav }) => {
         <SettingsLink setShowNav={setShowNav} />
       </div>
 
-      {/* Footer */}
-      <div className="px-5 py-4 pb-24 border-t border-white/10 flex items-center justify-between text-sm text-gray-400 flex-shrink-0">
-        <div className="flex gap-5">
-          <Link
-            href="/about"
-            onClick={() => setShowNav(false)}
-            className="hover:text-white transition-colors"
-          >
-            About
-          </Link>
-          <Link
-            href="/dmca"
-            onClick={() => setShowNav(false)}
-            className="hover:text-white transition-colors"
-          >
-            DMCA
-          </Link>
-          <a
-            href="https://github.com/itzlazy-main/Noxplayer"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-white transition-colors flex items-center gap-1.5"
-          >
-            <FaGithub size={15} />
-            <span>GitHub</span>
-          </a>
-        </div>
+      {/* Minimal utility footer */}
+      <div className="nox-sidebar-footer px-5 py-4 pb-24 border-t border-white/10 flex items-center justify-between flex-shrink-0">
+        <Link href="/about" onClick={() => setShowNav(false)} className="hover:text-white transition-colors">About NOXPLAYER</Link>
+        <Link href="/dmca" onClick={() => setShowNav(false)} className="hover:text-white transition-colors">Content policy</Link>
       </div>
     </aside>
   );
