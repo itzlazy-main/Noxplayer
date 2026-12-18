@@ -39,23 +39,48 @@ async function fetchSaavn(path, options = {}) {
 
 // home page data
 export async function homePageData(language) {
+  const lang = Array.isArray(language) ? language.join(",") : language?.toString() || "english";
+
+  // The modules endpoint is not consistently available on public JioSaavn API
+  // deployments. Keep it as the preferred source, then build a usable discovery
+  // feed from the documented song-search endpoint if modules are unavailable.
   try {
-    const lang = Array.isArray(language) ? language.join(",") : language?.toString() || "";
     const response = await fetchSaavn(
       `/api/modules?language=${encodeURIComponent(lang)}`,
-      {
-        next: {
-          revalidate: 86400,
-        },
-      },
+      { next: { revalidate: 3600 } },
     );
-    if (!response.ok) return null;
-    const data = await response.json();
-    return data?.data;
+    const payload = await response.json();
+    if (response.ok && payload?.data) return payload.data;
   } catch (error) {
-    console.log("homePageData error:", error);
-    return null;
+    console.warn("Home modules endpoint unavailable; using song search fallback:", error);
   }
+
+  for (const query of ["trending songs", "top songs"]) {
+    try {
+      const response = await fetchSaavn(
+        `/api/search/songs?query=${encodeURIComponent(query)}&page=0&limit=20`,
+      );
+      if (!response.ok) continue;
+      const payload = await response.json();
+      const results = Array.isArray(payload?.data?.results)
+        ? payload.data.results
+        : Array.isArray(payload?.data)
+        ? payload.data
+        : [];
+      if (results.length) {
+        return {
+          trending: { songs: results, albums: [] },
+          charts: [],
+          albums: [],
+          playlists: [],
+        };
+      }
+    } catch (error) {
+      console.warn(`Home fallback search failed for "${query}":`, error);
+    }
+  }
+
+  return null;
 }
 
 // get song data
