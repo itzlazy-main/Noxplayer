@@ -513,3 +513,62 @@ input:focus,select:focus,textarea:focus{border-color:rgba(131,201,155,.55)!impor
 .loader,.loading::after{color:#83c99b;background:#83c99b}
 ::-webkit-scrollbar-thumb{background:#345541}
 @media(prefers-reduced-motion:no-preference){.nox-hero,.nox-api-state{animation:nox-enter .55s ease both}@keyframes nox-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}}
+
+
+
+/* NOXPLAYER playlist refresh */
+.nox-create-playlist{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid rgba(157,201,168,.22);border-radius:9px;background:rgba(157,201,168,.07);color:#b7dfc1;font-size:11px;font-weight:700;transition:all .2s ease}
+.nox-create-playlist:hover{background:rgba(157,201,168,.15);border-color:rgba(157,201,168,.42);transform:translateY(-1px)}
+.nox-playlist-row{display:flex;align-items:center;gap:9px;padding:8px 9px;border:1px solid transparent;border-radius:13px;transition:background .22s ease,border-color .22s ease,transform .22s ease}
+.nox-playlist-row:hover{background:rgba(255,255,255,.045);border-color:rgba(174,211,184,.1);transform:translateX(2px)}
+.playlist-art{position:relative;display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:11px;color:#eaf4eb;box-shadow:inset 0 1px rgba(255,255,255,.12),0 5px 14px rgba(0,0,0,.2);transition:transform .25s ease,filter .25s ease}
+.nox-playlist-row:hover .playlist-art{transform:rotate(-5deg) scale(1.06);filter:brightness(1.13)}
+.playlist-art:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,255,255,.18),transparent 55%);pointer-events:none}
+.playlist-art svg{position:relative;z-index:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.28))}
+.playlist-art--moss{background:linear-gradient(145deg,#668b6d,#203b2b)}
+.playlist-art--ember{background:linear-gradient(145deg,#b77b61,#57352d)}
+.playlist-art--ocean{background:linear-gradient(145deg,#6b9b9a,#24494a)}
+.playlist-art--plum{background:linear-gradient(145deg,#88779e,#41354f)}
+.playlist-art--rose{background:linear-gradient(145deg,#a9787c,#50383f)}
+.playlist-art--empty{background:linear-gradient(145deg,#496c53,#17291d)}
+.nox-playlist-delete{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;color:#78857c;opacity:.72;transition:all .2s ease}
+.nox-playlist-delete:hover{background:rgba(191,91,91,.13);color:#e39a9a}
+.nox-empty-playlists{display:flex;align-items:center;gap:11px;padding:12px 10px;border:1px dashed rgba(174,211,184,.14);border-radius:13px}
+.nox-user-playlist{position:relative;width:min(1160px,calc(100% - 48px));min-height:75vh;margin:32px auto 80px;color:#edf4ee}
+.nox-playlist-back{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;color:#9eada2;font-size:12px;transition:color .2s ease}
+.nox-playlist-back:hover{color:#d5ead9}
+.nox-user-playlist-hero{position:relative;isolation:isolate;display:flex;align-items:center;gap:clamp(24px,5vw,58px);min-height:310px;overflow:hidden;padding:clamp(24px,5vw,54px);border:1px solid rgba(174,211,184,.14);border-radius:25px;background:linear-gradient(112deg,#142019 0%,#0d1510 60%,#1c2a20 100%);box-shadow:0 24px 70px rgba(0,0,0,.24)}
+.nox-user-playlist-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 84% 45%,rgba(144,193,151,.14),transparent 36%),linear-gradient(90deg,transparent,rgba(255,255,255,.018))}
+.nox-user-playlist-art{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 clamp(150px,22vw,220px);width:clamp(150px,22vw,220px);aspect-ratio:1;overflow:hidden;border:1px solid rgba(226,245,229,.22);border-radius:22px;background:linear-gradient(145deg,#304d37,#101a13);box-shadow:0 20px 50px rgba(0,0,0,.34)}
+.nox-playlist-collage{display:grid;width:100%;height:100%;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px}
+.nox-playlist-collage img{width:100%;height:100%;object-fit:cover;min-width:0;min-height:0}
+.nox-playlist-collage img:only-child{grid-column:1/-1;grid-row:1/-1}
+.nox-playlist-placeholder{display:flex;flex-direction:column;align-items:center;gap:13px;color:#b8d8bd}
+.nox-playlist-placeholder span{font-size:9px;letter-spacing:.34em;font-weight:800}
+.nox-playlist-art-glint{position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.17),transparent 38%,transparent 70%,rgba(255,255,255,.04));pointer-events:none}
+.nox-user-playlist-copy{position:relative;z-index:2;max-width:560px}
+.nox-playlist-eyebrow{display:flex;align-items:center;gap:8px;color:#a9d1b0;font-size:9px;font-weight:800;letter-spacing:.22em}
+.nox-user-playlist-copy h1{margin:15px 0 10px;color:#f1f6f1;font-size:clamp(32px,5.2vw,58px);font-weight:700;line-height:1.03;letter-spacing:-.06em;overflow-wrap:anywhere}
+.nox-user-playlist-copy>p{max-width:420px;color:#a4b1a7;font-size:13px;line-height:1.75}
+.nox-playlist-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;color:#9eafa2;font-size:11px}
+.nox-playlist-meta span{display:inline-flex;align-items:center;gap:7px}
+.nox-playlist-orbit{position:absolute;z-index:-1;width:280px;height:280px;border:1px solid rgba(174,211,184,.09);border-radius:50%;right:-70px;top:50%;transform:translateY(-50%)}
+.nox-playlist-orbit-two{width:210px;height:210px;right:-35px;border-style:dashed}
+.nox-user-playlist-tracks{margin-top:42px}
+.nox-playlist-section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}
+.nox-playlist-section-heading>div>span{color:#8fb89a;font-size:9px;font-weight:800;letter-spacing:.24em}
+.nox-playlist-section-heading h2{margin:5px 0 0;color:#edf4ee;font-size:28px;font-weight:650;letter-spacing:-.04em}
+.nox-playlist-section-heading>span{color:#78887d;font-size:9px;letter-spacing:.18em}
+.nox-playlist-empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;padding:30px;border:1px dashed rgba(174,211,184,.17);border-radius:18px;background:rgba(255,255,255,.018);text-align:center;color:#9bc5a4}
+.nox-playlist-empty-state h3{margin-top:15px;color:#e5eee7;font-size:15px;font-weight:650}
+.nox-playlist-empty-state p{margin-top:7px;color:#91a096;font-size:12px}
+@media(max-width:650px){.nox-user-playlist{width:calc(100% - 28px);margin:18px auto 70px}.nox-user-playlist-hero{flex-direction:column;align-items:flex-start;gap:22px;padding:22px;min-height:0;border-radius:20px}.nox-user-playlist-art{width:148px;flex-basis:148px;border-radius:17px}.nox-user-playlist-copy h1{font-size:clamp(31px,9vw,44px)}.nox-user-playlist-copy>p{font-size:12px}.nox-playlist-orbit{right:-170px}.nox-playlist-meta{gap:12px}.nox-user-playlist-tracks{margin-top:32px}.nox-playlist-delete{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.nox-user-playlist-hero{animation:nox-playlist-arrive .55s cubic-bezier(.2,.7,.2,1) both}.nox-user-playlist-art{animation:nox-playlist-art-float 8s ease-in-out infinite}@keyframes nox-playlist-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes nox-playlist-art-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}}
+
+/* Temporary NOXPLAYER Christmas atmosphere — remove after the holiday season */
+:root{--nox-holiday-red:#b97976;--nox-holiday-gold:#c9b77b}
+body:before{content:"✦  WINTER EDITION  ✦";position:fixed;z-index:40;top:82px;right:18px;padding:7px 11px;border:1px solid rgba(201,183,123,.24);border-radius:999px;background:rgba(16,25,18,.78);backdrop-filter:blur(12px);color:#d6c99d;font-size:8px;font-weight:800;letter-spacing:.2em;pointer-events:none}
+body:after{content:"";position:fixed;z-index:39;inset:-100% 0 0;pointer-events:none;opacity:.42;background-image:radial-gradient(2px 2px at 20px 30px,rgba(245,250,246,.85) 98%,transparent),radial-gradient(1.5px 1.5px at 80px 120px,rgba(245,250,246,.72) 98%,transparent),radial-gradient(2px 2px at 160px 70px,rgba(245,250,246,.75) 98%,transparent),radial-gradient(1px 1px at 220px 180px,rgba(245,250,246,.7) 98%,transparent);background-size:260px 220px;animation:nox-snowfall 24s linear infinite}
+@keyframes nox-snowfall{to{transform:translateY(50%)}}
+@media(max-width:640px){body:before{top:74px;right:10px;font-size:7px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){body:after{animation:none;opacity:.16}}
