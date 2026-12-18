@@ -60,25 +60,32 @@ const Home = ({ initialData = null }) => {
   return (
     <main className="nox-home">
       <OnlineStatus />
-      <section className="nox-hero">
-        <div className="nox-hero-content">
-          <div className="nox-kicker"><span className="nox-kicker-dot" /> A QUIETER WAY TO DISCOVER MUSIC</div>
+      <section className="nox-hero nox-hero-v2">
+        <div className="nox-hero-content nox-hero-content-v2">
+          <span className="nox-kicker"><span className="nox-kicker-dot" /> NOXPLAYER / LISTENING ROOM</span>
           <p className="nox-greeting">{salutation}.</p>
-          <h1>Find your<br /><span>own frequency.</span></h1>
-          <p className="nox-hero-description">A space for the tracks you love and the ones you haven’t found yet.</p>
+          <h1>Let the music<br/><span>find you.</span></h1>
+          <p className="nox-hero-description">A little less noise. A little more of what moves you.</p>
           <div className="nox-hero-actions">
-            <Link href="/search/trending%20songs" className="nox-primary-action"><FiHeadphones /> Explore music <FiArrowUpRight /></Link>
-            <Link href="/favourite" className="nox-secondary-action">Your collection</Link>
+            <Link href="/search/trending%20songs" className="nox-primary-action"><FiHeadphones/> Explore the sound <FiArrowUpRight/></Link>
+            <Link href="/favourite" className="nox-secondary-action">Open your library <span>↗</span></Link>
           </div>
+          <div className="nox-hero-footnote"><span>01 — YOUR PERSONAL SOUNDTRACK</span><span>PLAY / PAUSE / REPEAT</span></div>
         </div>
-        <div className="nox-hero-art" aria-hidden="true">
-          <div className="nox-art-ring nox-art-ring-one" /><div className="nox-art-ring nox-art-ring-two" />
-          <div className="nox-art-disc"><span>n.</span></div><div className="nox-art-caption">PLAY YOUR WAY / 001</div>
+        <div className="nox-hero-art nox-hero-art-v2" aria-label="A selection of album artwork">
+          <div className="nox-cover-stage">
+            {trendingSongs.slice(0,4).map((song,index)=><div className={`nox-cover-tile nox-cover-tile-${index+1}`} key={song?.id || index}>
+              <img src={song?.image?.[2]?.url || song?.image?.[1]?.url || song?.image?.[0]?.url || "/icon-512x512.png"} alt="" />
+            </div>)}
+            {!trendingSongs.length && <div className="nox-cover-fallback">n.</div>}
+            <div className="nox-cover-center"><span>NOW</span><strong>PLAYING</strong><i>✳</i></div>
+          </div>
+          <span className="nox-art-caption">A SOUND OF YOUR OWN</span>
         </div>
-        <div className="nox-hero-index">01 <span>/</span> DISCOVER</div>
+        <div className="nox-hero-index">NO. 001 <span>/</span> DISCOVER</div>
       </section>
       <div className="nox-content">
-        <div className="nox-section-intro"><div><span className="nox-section-label">MADE FOR YOUR MOMENT</span><h2>Your listening space</h2></div><span className="nox-section-aside">CURATED FOR YOU</span></div>
+        <div className="nox-section-intro nox-section-intro-v2"><div><span className="nox-section-label">YOUR SPACE, YOUR PACE</span><h2>Find your next favourite.</h2></div><span className="nox-section-aside">SCROLL TO EXPLORE ↓</span></div>
         <ListenAgain />
         {error && !loading && <div className="nox-api-state"><div><strong>Music catalogue is taking a break.</strong><p>We couldn’t reach the music service. Your library is still here — try loading discovery again.</p></div><button onClick={() => loadMusic(true)} className="nox-retry"><FiRefreshCw /> Retry</button></div>}
         {loading && !hasMusic && <div className="nox-loading-row"><SongCardSkeleton /></div>}
