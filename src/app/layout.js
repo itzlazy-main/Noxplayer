@@ -53,8 +53,8 @@ export const metadata = {
     : undefined,
   // Versioned favicon URL forces browsers to refresh the old Hayasaka tab icon.
   icons: {
-    icon: [{ url: "/icon.svg?v=1", type: "image/svg+xml", sizes: "any" }],
-    shortcut: [{ url: "/icon.svg?v=1", type: "image/svg+xml" }],
+    icon: [{ url: "/icon.svg?v=christmas-2026", type: "image/svg+xml", sizes: "any" }, { url: "/favicon.svg?v=christmas-2026", type: "image/svg+xml" }],
+    shortcut: [{ url: "/favicon.svg?v=christmas-2026", type: "image/svg+xml" }],
   },
   manifest: "/manifest.json",
   openGraph: {
