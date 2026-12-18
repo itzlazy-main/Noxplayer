@@ -26,7 +26,7 @@ const Navbar = () => {
           >
             <Link href="/" onClick={() => dispatch(setProgress(100))} className="lazynox-wordmark" aria-label="LAZYNOX MUSIC home">
               <img src="/nox-mark.svg" alt="" className="nox-brand-mark" />
-              <span><strong>LAZYNOX</strong><small>M U S I C</small></span>
+              <span><strong>NOXPLAYER</strong><small>M U S I C</small></span>
             </Link>
           </div>
         </div>
