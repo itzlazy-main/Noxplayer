@@ -777,3 +777,27 @@ input[type="range"] { accent-color:var(--nox-accent); }
  .nox-search-heading:after { opacity:.5;right:-180px; }
  .nox-search-section > h2 { font-size:22px!important; }
 }
+
+
+/* Album and artist detail layouts */
+.nox-detail-page { max-width:1320px!important;padding:10px 0 150px; }
+.nox-detail-page > .flex:first-child { align-items:center!important;gap:clamp(22px,4vw,54px)!important;padding:clamp(18px,3vw,34px)!important;border:1px solid var(--nox-border);border-radius:12px;background:linear-gradient(125deg,#151f18,#0e1510 72%); }
+.nox-detail-page > .flex:first-child > img,
+.nox-detail-page > .flex:first-child > div.relative > img { width:clamp(180px,24vw,290px)!important;height:clamp(180px,24vw,290px)!important;object-fit:cover;border-radius:9px!important;box-shadow:0 20px 50px rgba(0,0,0,.4); }
+.nox-detail-page > .flex:first-child > div:not(.relative) { margin:0!important;min-width:0; }
+.nox-detail-page h1 { font-size:clamp(30px,5vw,58px)!important;font-weight:650!important;line-height:1.04!important;letter-spacing:-.06em!important;color:#f0f4f0!important; }
+.nox-detail-page h2,.nox-detail-page h3 { color:#b4c2b7!important; }
+.nox-detail-page .mt-10 > h2 { margin-bottom:18px;font-size:23px!important;font-weight:650!important; }
+.nox-detail-page .group.border-b-\[1px\] { min-height:66px;padding:9px 12px;margin-top:0!important;border-color:var(--nox-border)!important;border-radius:7px; }
+.nox-detail-page .group.border-b-\[1px\]:hover { background:rgba(165,200,173,.055); }
+.nox-detail-page .group img { border-radius:7px; }
+.nox-detail-page .rounded-lg { border-radius:10px!important; }
+.nox-artist-page > .mt-10 { margin-top:38px!important; }
+.nox-artist-page > .mt-16 > div.relative > img { object-fit:cover; }
+@media(max-width:700px) {
+ .nox-detail-page { width:calc(100% - 28px)!important;margin-top:14px!important; }
+ .nox-detail-page > .flex:first-child { flex-direction:column!important;align-items:flex-start!important;padding:18px!important; }
+ .nox-detail-page > .flex:first-child > img,
+ .nox-detail-page > .flex:first-child > div.relative > img { width:min(68vw,250px)!important;height:min(68vw,250px)!important; }
+ .nox-detail-page > .flex:first-child > div { margin:0!important; }
+}
