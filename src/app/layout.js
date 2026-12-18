@@ -8,7 +8,7 @@ import { Toaster } from "react-hot-toast";
 import AuthProvider from "./AuthProvider";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
 import { serializeJsonLd } from "@/utils/structuredData";
-import { Poppins } from "next/font/google";
+import { Manrope, Space_Grotesk } from "next/font/google";
 import {
   SITE_URL,
   SITE_NAME,
@@ -21,11 +21,8 @@ import {
   absoluteUrl,
 } from "@/utils/siteConfig";
 
-const poppins = Poppins({
-  weight: "500",
-  subsets: ["latin-ext"],
-  display: "swap",
-});
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 const googleSiteVerification =
   process.env.NEXT_PUBLIC_GSC_VERIFICATION ||
@@ -192,7 +189,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
       </head>
-      <body className={poppins.className}>
+      <body className={`${manrope.variable} ${spaceGrotesk.variable} nox-app-body`}>
         <AnalyticsScripts />
         <Providers>
           <AuthProvider>
