@@ -52,11 +52,10 @@ export const metadata = {
     ? { google: googleSiteVerification }
     : undefined,
   // Versioned favicon URL forces browsers to refresh the old Hayasaka tab icon.
-  icons: [
-    { rel: "icon", url: "/favicon.svg?v=4", type: "image/svg+xml", sizes: "any" },
-    { rel: "shortcut icon", url: "/favicon.svg?v=4", type: "image/svg+xml" },
-    { rel: "apple-touch-icon", url: "/icon-192x192.png" },
-  ],
+  icons: {
+    icon: [{ url: "/icon.svg?v=1", type: "image/svg+xml", sizes: "any" }],
+    shortcut: [{ url: "/icon.svg?v=1", type: "image/svg+xml" }],
+  },
   manifest: "/manifest.json",
   openGraph: {
     type: "website",
