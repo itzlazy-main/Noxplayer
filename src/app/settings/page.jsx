@@ -59,10 +59,10 @@ const SettingsPage = () => {
   };
 
   return (
-    <div className="w-11/12 max-w-2xl mt-14 sm:mt-16 mx-auto text-white min-h-screen pb-32">
+    <div className="nox-settings-page w-11/12 max-w-3xl mt-10 sm:mt-14 mx-auto text-white min-h-screen pb-32">
       {/* Page Title */}
-      <div className="mb-6">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+      <div className="mb-8 border-b border-white/10 pb-6">
+        <span className="text-[10px] tracking-[.3em] font-bold text-[#9acba7]">PERSONALISE YOUR LISTENING</span><h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mt-3">
           Settings
         </h1>
         <p className="text-sm text-gray-400 mt-1">
@@ -71,7 +71,7 @@ const SettingsPage = () => {
       </div>
 
       {/* Settings Card */}
-      <div className="bg-[#030d1a]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.5)] p-5 sm:p-7 space-y-6">
+      <div className="nox-settings-card bg-[#101713] backdrop-blur-xl border border-white/10 rounded-[26px] shadow-xl p-5 sm:p-8 space-y-6">
         {/* Auto-open Fullscreen Player */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-1">
           <div className="space-y-1">
