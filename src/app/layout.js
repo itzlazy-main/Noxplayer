@@ -51,7 +51,7 @@ export const metadata = {
   verification: googleSiteVerification
     ? { google: googleSiteVerification }
     : undefined,
-  // Versioned favicon URL forces browsers to refresh the old Hayasaka tab icon.
+  // Versioned NOXPLAYER icons keep browser and PWA branding in sync.
   icons: {
     icon: [{ url: "/icon.svg?v=christmas-2026", type: "image/svg+xml", sizes: "any" }, { url: "/favicon.svg?v=christmas-2026", type: "image/svg+xml" }],
     shortcut: [{ url: "/favicon.svg?v=christmas-2026", type: "image/svg+xml" }],
