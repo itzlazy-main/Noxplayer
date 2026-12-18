@@ -13,7 +13,6 @@ import {
   SITE_URL,
   SITE_NAME,
   SITE_TAGLINE,
-  GITHUB_URL,
   DEFAULT_TITLE,
   DEFAULT_DESCRIPTION,
   DEFAULT_KEYWORDS,
@@ -148,7 +147,6 @@ const jsonLd = {
       image: { "@id": `${SITE_URL}/#logo` },
       foundingDate: "2023",
       slogan: SITE_TAGLINE,
-      sameAs: [GITHUB_URL],
     },
     {
       "@type": "WebApplication",
