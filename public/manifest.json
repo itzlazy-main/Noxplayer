@@ -18,7 +18,7 @@
   ],
   "icons": [
     {
-      "src": "/nox-mark.svg",
+      "src": "/icon.svg?v=1",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
