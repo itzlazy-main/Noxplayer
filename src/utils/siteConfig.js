@@ -2,7 +2,7 @@
 // Forks/clones should override NEXT_PUBLIC_SITE_URL in their own environment.
 
 const rawSiteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://hayasaka.8man.in"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://noxplayer.dyn.la"
 ).replace(/\/+$/, "");
 
 export const SITE_URL = rawSiteUrl.startsWith("http")
@@ -13,7 +13,7 @@ export const SITE_HOST = (() => {
   try {
     return new URL(SITE_URL).host;
   } catch {
-    return "hayasaka.8man.in";
+    return "noxplayer.dyn.la";
   }
 })();
 
