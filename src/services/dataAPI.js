@@ -1,12 +1,39 @@
-// Use the public Saavn API by default; deployments can override this value.
-const SAAVN_API = (process.env.NEXT_PUBLIC_SAAVN_API || "https://saavn.sumit.co").replace(/\/+$/, "");
+// Public catalogue endpoints. The secondary host is another deployment of the
+// same open-source API and is tried only if the primary cannot be reached.
+const SAAVN_APIS = [...new Set([
+  process.env.NEXT_PUBLIC_SAAVN_API,
+  "https://saavn.sumit.co",
+  "https://saavn.bycomsolutions.com",
+].filter(Boolean).map((url) => url.replace(/\\/+$/, "")))];
+
+async function fetchSaavn(path, options = {}) {
+  let lastError;
+  for (const baseUrl of SAAVN_APIS) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+      const response = await fetch(`${baseUrl}${path}`, {
+        ...options,
+        signal: controller.signal,
+        headers: { Accept: "application/json", ...options.headers },
+      });
+      if (!response.ok) throw new Error(`Catalogue request failed (${response.status})`);
+      return response;
+    } catch (error) {
+      lastError = error;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  throw lastError || new Error("All music catalogue endpoints are unavailable");
+}
 
 // home page data
 export async function homePageData(language) {
   try {
     const lang = Array.isArray(language) ? language.join(",") : language?.toString() || "";
-    const response = await fetch(
-      `${SAAVN_API}/api/modules?language=${encodeURIComponent(lang)}`,
+    const response = await fetchSaavn(
+      `/api/modules?language=${encodeURIComponent(lang)}`,
       {
         next: {
           revalidate: 86400,
@@ -25,8 +52,8 @@ export async function homePageData(language) {
 // get song data
 export async function getSongData(id) {
   try {
-    const response = await fetch(
-      `${SAAVN_API}/api/songs/${id}`,
+    const response = await fetchSaavn(
+      `/api/songs/${id}`,
     );
     if (!response.ok) return null;
     const data = await response.json();
@@ -41,8 +68,8 @@ export async function getSongData(id) {
 // get album data
 export async function getAlbumData(id) {
   try {
-    const response = await fetch(
-      `${SAAVN_API}/api/albums?id=${id}`,
+    const response = await fetchSaavn(
+      `/api/albums?id=${id}`,
       { next: { revalidate: 86400 } },
     );
     if (!response.ok) return null;
@@ -57,8 +84,8 @@ export async function getAlbumData(id) {
 // get playlist data
 export async function getplaylistData(id) {
   try {
-    const response = await fetch(
-      `${SAAVN_API}/api/playlists?id=${id}&limit=50`,
+    const response = await fetchSaavn(
+      `/api/playlists?id=${id}&limit=50`,
       { next: { revalidate: 86400 } },
     );
     if (!response.ok) return null;
@@ -194,8 +221,8 @@ export async function getlyricsData(songOrId) {
 // get artist data
 export async function getArtistData(id) {
   try {
-    const response = await fetch(
-      `${SAAVN_API}/api/artists?id=${id}`,
+    const response = await fetchSaavn(
+      `/api/artists?id=${id}`,
       { next: { revalidate: 86400 } },
     );
     if (!response.ok) return null;
@@ -210,8 +237,8 @@ export async function getArtistData(id) {
 // get artist songs
 export async function getArtistSongs(id, page) {
   try {
-    const response = await fetch(
-      `${SAAVN_API}/api/artists/${id}/songs?page=${page}&`,
+    const response = await fetchSaavn(
+      `/api/artists/${id}/songs?page=${page}&`,
       { next: { revalidate: 86400 } },
     );
     if (!response.ok) return null;
@@ -226,8 +253,8 @@ export async function getArtistSongs(id, page) {
 // get artist albums
 export async function getArtistAlbums(id, page) {
   try {
-    const response = await fetch(
-      `${SAAVN_API}/api/artists/${id}/albums?page=${page}`,
+    const response = await fetchSaavn(
+      `/api/artists/${id}/albums?page=${page}`,
       { next: { revalidate: 86400 } },
     );
     if (!response.ok) return null;
@@ -248,8 +275,8 @@ export async function getSearchedData(query) {
 
     const encodedQuery = encodeURIComponent(cleanQuery);
     const [globalResult, songsResult] = await Promise.allSettled([
-      fetch(`${SAAVN_API}/api/search?query=${encodedQuery}`),
-      fetch(`${SAAVN_API}/api/search/songs?query=${encodedQuery}&page=0&limit=20`),
+      fetchSaavn(`/api/search?query=${encodedQuery}`),
+      fetchSaavn(`/api/search/songs?query=${encodedQuery}&page=0&limit=20`),
     ]);
 
     let globalData = null;
@@ -374,8 +401,8 @@ export async function sendResetPasswordLink(email) {
 // get  recommended songs
 export async function getRecommendedSongs(artistId, songId) {
   try {
-    const response = await fetch(
-      `${SAAVN_API}/api/songs/${songId}/suggestions`,
+    const response = await fetchSaavn(
+      `/api/songs/${songId}/suggestions`,
     );
     if (!response.ok) return null;
     const data = await response.json();
