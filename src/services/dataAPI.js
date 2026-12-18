@@ -239,15 +239,49 @@ export async function getArtistAlbums(id, page) {
   }
 }
 
-// get search data
+// Search the song catalogue directly, then merge the global search categories.
+// The dedicated endpoint is more consistent for song results across API versions.
 export async function getSearchedData(query) {
   try {
-    const response = await fetch(
-      `${SAAVN_API}/api/search?query=${encodeURIComponent(query.trim())}`,
-    );
-    if (!response.ok) return null;
-    const data = await response.json();
-    return data?.data;
+    const cleanQuery = String(query || "").trim();
+    if (!cleanQuery) return null;
+
+    const encodedQuery = encodeURIComponent(cleanQuery);
+    const [globalResult, songsResult] = await Promise.allSettled([
+      fetch(`${SAAVN_API}/api/search?query=${encodedQuery}`),
+      fetch(`${SAAVN_API}/api/search/songs?query=${encodedQuery}&page=0&limit=20`),
+    ]);
+
+    let globalData = null;
+    if (globalResult.status === "fulfilled" && globalResult.value.ok) {
+      const payload = await globalResult.value.json();
+      globalData = payload?.data || null;
+    }
+
+    let songData = null;
+    if (songsResult.status === "fulfilled" && songsResult.value.ok) {
+      const payload = await songsResult.value.json();
+      songData = payload?.data || null;
+    }
+
+    const songList = Array.isArray(songData?.results)
+      ? songData.results
+      : Array.isArray(songData)
+      ? songData
+      : Array.isArray(globalData?.songs?.results)
+      ? globalData.songs.results
+      : Array.isArray(globalData?.songs)
+      ? globalData.songs
+      : [];
+
+    if (!globalData && !songData) return null;
+    return {
+      ...(globalData || {}),
+      songs: {
+        ...(globalData?.songs && !Array.isArray(globalData.songs) ? globalData.songs : {}),
+        results: songList,
+      },
+    };
   } catch (error) {
     console.log("getSearchedData error:", error);
     return null;
