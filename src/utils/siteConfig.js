@@ -17,8 +17,8 @@ export const SITE_HOST = (() => {
   }
 })();
 
-export const SITE_NAME = "LAZYNOX MUSIC";
-export const SITE_BRAND = "LAZYNOX MUSIC";
+export const SITE_NAME = "NOXPLAYER";
+export const SITE_BRAND = "NOXPLAYER";
 export const SITE_TAGLINE = "Your sound. Your space.";
 export const GITHUB_URL = "https://github.com/itzlazy-main/Noxplayer";
 
