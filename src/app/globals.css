@@ -801,3 +801,18 @@ input[type="range"] { accent-color:var(--nox-accent); }
  .nox-detail-page > .flex:first-child > div.relative > img { width:min(68vw,250px)!important;height:min(68vw,250px)!important; }
  .nox-detail-page > .flex:first-child > div { margin:0!important; }
 }
+
+
+/* Dedicated player component skin */
+.nox-player { color:#edf3ee; }
+.nox-player:not(.h-\[100dvh\]) { border-top:1px solid rgba(205,224,209,.13); }
+.nox-player button { border-radius:999px; }
+.nox-player button:hover { color:#c4dfca!important; }
+.nox-player input[type="range"] { accent-color:#a5c8ad; }
+.nox-player .bg-\[\#00e6e6\] { background:#a5c8ad!important; }
+.nox-player .text-\[\#00e6e6\] { color:#a5c8ad!important; }
+.nox-player .fixed { background:#0d140f!important; }
+@media(max-width:639px) {
+ .nox-player:not(.h-\[100dvh\]) { min-height:76px;padding-inline:10px!important; }
+ .nox-player:not(.h-\[100dvh\]) img { border-radius:7px; }
+}
