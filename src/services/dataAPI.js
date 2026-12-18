@@ -1,5 +1,5 @@
 // Use the public Saavn API by default; deployments can override this value.
-const SAAVN_API = (process.env.NEXT_PUBLIC_SAAVN_API || "https://saavn.dev").replace(/\/+$/, "");
+const SAAVN_API = (process.env.NEXT_PUBLIC_SAAVN_API || "https://saavn.sumit.co").replace(/\/+$/, "");
 
 // home page data
 export async function homePageData(language) {
