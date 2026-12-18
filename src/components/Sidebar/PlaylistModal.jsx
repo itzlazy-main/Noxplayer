@@ -52,7 +52,7 @@ const PlaylistModal = ({ show, setShow }) => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#0b1322] border border-white/15 rounded-2xl shadow-2xl w-full max-w-md p-6 animate-in zoom-in-95 duration-200 text-white"
+        className="bg-[#101a13] border border-white/15 rounded-2xl shadow-2xl w-full max-w-md p-6 animate-in zoom-in-95 duration-200 text-white"
       >
         {/* Modal Header */}
         <div className="flex items-center justify-between pb-4 border-b border-white/10">
@@ -87,7 +87,7 @@ const PlaylistModal = ({ show, setShow }) => {
               onBlur={handleBlur}
               placeholder="My Favorite Hits..."
               autoFocus
-              className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#00e6e6] focus:ring-1 focus:ring-[#00e6e6] transition-all"
+              className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#a5c9ad] focus:ring-1 focus:ring-[#a5c9ad] transition-all"
             />
           </div>
 
@@ -102,7 +102,7 @@ const PlaylistModal = ({ show, setShow }) => {
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 text-xs font-semibold rounded-xl bg-[#00e6e6] text-black hover:bg-[#00cccc] hover:shadow-[0_0_15px_rgba(0,230,230,0.3)] transition-all cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+              className="px-4 py-2 text-xs font-semibold rounded-xl bg-[#a5c9ad] text-black hover:bg-[#c0ddc6] hover:shadow-[0_0_15px_rgba(165,201,173,0.2)] transition-all cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
             >
               {loading ? (
                 <div className="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin" />
