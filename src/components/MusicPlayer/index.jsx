@@ -253,7 +253,7 @@ const MusicPlayer = () => {
 
   return (
     <div
-      className={`relative transition-all duration-100 flex flex-col hideScrollBar backdrop-blur-2xl ${
+      className={`nox-player relative transition-all duration-100 flex flex-col hideScrollBar backdrop-blur-2xl ${
         fullScreen
           ? "h-[100dvh] w-full justify-between overflow-y-auto min-[1180px]:overflow-hidden px-4 sm:px-6 lg:px-8"
           : "w-full h-20 px-3 sm:px-6 lg:px-8 justify-center overflow-visible"
