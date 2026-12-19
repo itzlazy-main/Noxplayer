@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import { BsPlayFill } from "react-icons/bs";
+import ArtworkImage from "@/components/ArtworkImage";
 import { useDispatch } from "react-redux";
 
 const AlbumClient = ({ albumId: propAlbumId, initialAlbumData = null }) => {
@@ -76,18 +77,7 @@ const AlbumClient = ({ albumId: propAlbumId, initialAlbumData = null }) => {
             </div>
           </div>
         ) : (
-          <img
-            className=" rounded-lg"
-            src={
-              albumData?.image?.[2]?.url ||
-              albumData?.image?.[1]?.url ||
-              albumData?.image?.[0]?.url ||
-              ""
-            }
-            alt={albumData?.name || albumData?.title || "Album cover"}
-            width={300}
-            height={300}
-          />
+          <ArtworkImage item={albumData} kind="album" alt={albumData?.name || albumData?.title || "Album artwork"} width={300} height={300} className="rounded-lg object-cover w-[300px] h-[300px]" />
         )}
 
         <div className=" lg:ml-10 text-gray-100 mt-12 flex flex-col gap-2">
