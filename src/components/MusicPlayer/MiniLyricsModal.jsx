@@ -206,7 +206,7 @@ const MiniLyricsModal = ({
                 No Lyrics Found
               </p>
               <p className="text-xs text-gray-500">
-                Couldn't find lyrics on lrclib.net
+                Couldn&apos;t find lyrics on lrclib.net
               </p>
             </div>
           )}
