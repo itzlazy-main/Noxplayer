@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { redirect, useParams } from "next/navigation";
-import { FiArrowLeft, FiDisc, FiMusic, FiHeadphones, FiClock } from "react-icons/fi";
+import { FiArrowLeft, FiList, FiMusic, FiHeadphones, FiClock } from "react-icons/fi";
 import SongsList from "@/components/SongsList";
 import BulkDownloadButton from "@/components/BulkDownloadButton";
 import { getSongData } from "@/services/dataAPI";
@@ -67,12 +67,12 @@ const PlaylistPage = ({ params }) => {
               {coverImages.map((src, index) => <img key={src + index} src={src} alt="" />)}
             </div>
           ) : (
-            <div className="nox-playlist-placeholder"><FiDisc size={68} strokeWidth={1.15} /><span>NOX MIX</span></div>
+            <div className="nox-playlist-placeholder"><FiList size={68} strokeWidth={1.15} /><span>NOX MIX</span></div>
           )}
           <span className="nox-playlist-art-glint" />
         </div>
         <div className="nox-user-playlist-copy">
-          <span className="nox-playlist-eyebrow"><FiMusic size={12} /> YOUR PERSONAL COLLECTION</span>
+          <span className="nox-playlist-eyebrow"><FiList size={12} /> YOUR PERSONAL COLLECTION</span>
           <h1>{playlist?.name || "Your playlist"}</h1>
           <p>A collection of tracks picked by you. Keep the music close.</p>
           <div className="nox-playlist-meta"><span><FiHeadphones size={13} /> {songs.length} {songs.length === 1 ? "track" : "tracks"}</span><span><FiClock size={13} /> Personal playlist</span></div>
