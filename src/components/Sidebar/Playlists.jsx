@@ -2,14 +2,14 @@
 import React, { useState, useEffect } from "react";
 import { FaPlus } from "react-icons/fa";
 import { MdOutlineDeleteOutline } from "react-icons/md";
-import { FiDisc, FiMusic, FiHeadphones, FiRadio, FiHeart } from "react-icons/fi";
+import { FiList, FiMusic, FiHeadphones, FiRadio, FiHeart } from "react-icons/fi";
 import Link from "next/link";
 import PlaylistModal from "./PlaylistModal";
 import { deletePlaylist, getUserPlaylists } from "@/services/playlistApi";
 import { toast } from "react-hot-toast";
 
 const playlistLooks = [
-  { Icon: FiDisc, art: "playlist-art--moss" },
+  { Icon: FiList, art: "playlist-art--moss" },
   { Icon: FiHeadphones, art: "playlist-art--ember" },
   { Icon: FiMusic, art: "playlist-art--ocean" },
   { Icon: FiRadio, art: "playlist-art--plum" },
