@@ -4,7 +4,7 @@ import User from "@/models/User";
 import bcrypt from "bcryptjs";
 import dbConnect from "@/utils/dbconnect";
 
-const secret = process.env.NEXTAUTH_SECRET || process.env.JWT_SECRET;
+const secret = process.env.JWT_SECRET || process.env.NEXTAUTH_SECRET;
 
 const options = {
   providers: [
