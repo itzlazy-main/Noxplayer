@@ -362,7 +362,7 @@ export async function addFavourite(id) {
   try {
     const response = await fetch("/api/favourite", {
       method: "POST",
-      body: JSON.stringify(id),
+      body: JSON.stringify({ id }),
       headers: {
         "Content-Type": "application/json",
       },
