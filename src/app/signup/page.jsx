@@ -6,7 +6,7 @@ import {useDispatch} from "react-redux";
 import {useRouter,redirect} from "next/navigation";
 import {useSession} from "next-auth/react";
 import {setProgress} from "@/redux/features/loadingBarSlice";
-import {FiArrowUpRight,FiEye,FiEyeOff,FiHeadphones} from "react-icons/fi";
+import {FiArrowLeft,FiArrowUpRight,FiEye,FiEyeOff,FiHeadphones,FiLock,FiMail,FiUser,FiCheckCircle} from "react-icons/fi";
 
 export default function SignupPage(){
  const {status}=useSession(),router=useRouter(),dispatch=useDispatch();
@@ -14,19 +14,35 @@ export default function SignupPage(){
  const [showPassword,setShowPassword]=useState(false),[busy,setBusy]=useState(false);
  const submit=async e=>{
   e.preventDefault();if(busy)return;setBusy(true);dispatch(setProgress(70));
-  try{const response=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,imageUrl:`https://api.dicebear.com/6.x/thumbs/svg?seed=${encodeURIComponent(form.userName)}`})});
+  try{
+   const response=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,imageUrl:`https://api.dicebear.com/6.x/thumbs/svg?seed=${encodeURIComponent(form.userName)}`})});
    const data=await response.json();if(!response.ok||data.success!==true)throw new Error(data?.message||"Could not create your account.");
    toast.success("Your account is ready.");router.push("/login");
   }catch(error){toast.error(error?.message||"Something went wrong. Please try again.");}
   finally{setBusy(false);dispatch(setProgress(100));}
  };
- if(status==="loading")return <main className="nox-auth-loading"><span className="loader"/></main>;
+ if(status==="loading")return <main className="nox-auth-v2-loading"><span/></main>;
  if(status==="authenticated")redirect("/");
- return <main className="nox-auth-page"><div className="nox-auth-aside"><Link href="/" className="nox-auth-brand"><span>N.</span> NOXPLAYER</Link><div className="nox-auth-manifesto"><span className="nox-eyebrow">MAKE ROOM FOR MUSIC</span><h1>Your next<br/><em>chapter.</em></h1><p>Create your space. Keep the music close.</p></div><span className="nox-auth-aside-foot"><FiHeadphones/> LISTEN BEYOND</span></div>
- <section className="nox-auth-main"><div className="nox-auth-card"><Link href="/" className="nox-auth-mobile-brand">N. <b>NOXPLAYER</b></Link><span className="nox-eyebrow">START LISTENING</span><h2>Create<br/>account<span>.</span></h2><p className="nox-auth-subtitle">A personal space for the music you love.</p>
- <form onSubmit={submit}><label htmlFor="signup-name">Username</label><input id="signup-name" name="userName" type="text" autoComplete="username" placeholder="Choose a username" value={form.userName} onChange={e=>setForm({...form,userName:e.target.value})} required/>
- <label htmlFor="signup-email">Email address</label><input id="signup-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/>
- <label htmlFor="signup-password">Password</label><div className="nox-password-field"><input id="signup-password" name="password" type={showPassword?"text":"password"} autoComplete="new-password" placeholder="Create a password" value={form.password} onChange={e=>setForm({...form,password:e.target.value})} required minLength={8}/><button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?"Hide password":"Show password"}>{showPassword?<FiEyeOff/>:<FiEye/>}</button></div>
- <button className="nox-auth-submit" type="submit" disabled={busy}>{busy?"Creating account…":"Create account"} <FiArrowUpRight/></button></form>
- <p className="nox-auth-switch">Already have an account? <Link href="/login">Sign in <FiArrowUpRight/></Link></p></div></section></main>;
+ return <main className="nox-auth-v2 nox-auth-v2-signup">
+  <section className="nox-auth-v2-story">
+   <Link href="/" className="nox-auth-v2-brand"><span className="nox-auth-v2-symbol">N.</span><span>NOXPLAYER<small>LISTEN BEYOND</small></span></Link>
+   <div className="nox-auth-v2-art" aria-hidden="true"><div className="nox-auth-v2-disc"><span> N </span><i/><b/></div><div className="nox-auth-v2-orbit nox-auth-v2-orbit-one"/><div className="nox-auth-v2-orbit nox-auth-v2-orbit-two"/><span className="nox-auth-v2-art-label">SOUND • SPACE • YOU</span></div>
+   <div className="nox-auth-v2-story-copy"><span className="nox-auth-v2-kicker"><i/> YOUR NEXT CHAPTER STARTS HERE</span><h1>Make room<br/>for <em>more.</em></h1><p>Build your own corner of music. Save the tracks, artists and moments that stay with you.</p></div>
+   <div className="nox-auth-v2-story-foot"><span>02 / 02</span><span>ANOTHER WAY TO FEEL MUSIC <FiHeadphones/></span></div>
+  </section>
+  <section className="nox-auth-v2-panel">
+   <div className="nox-auth-v2-panel-top"><Link href="/" className="nox-auth-v2-back"><FiArrowLeft/> Back to home</Link><span>ALREADY A MEMBER? <Link href="/login">SIGN IN <FiArrowUpRight/></Link></span></div>
+   <div className="nox-auth-v2-form-wrap">
+    <div className="nox-auth-v2-heading"><span className="nox-auth-v2-step">JOIN THE LISTENING ROOM / 02</span><h2>Create<br/>account<span>.</span></h2><p>Three details. Then you're in.</p></div>
+    <form className="nox-auth-v2-form" onSubmit={submit}>
+     <label htmlFor="signup-name">USERNAME</label><div className="nox-auth-v2-input"><FiUser/><input id="signup-name" name="userName" type="text" autoComplete="username" placeholder="Choose a username" value={form.userName} onChange={e=>setForm({...form,userName:e.target.value})} required/></div>
+     <label htmlFor="signup-email">EMAIL ADDRESS</label><div className="nox-auth-v2-input"><FiMail/><input id="signup-email" name="email" type="email" autoComplete="email" placeholder="name@example.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/></div>
+     <label htmlFor="signup-password">PASSWORD</label><div className="nox-auth-v2-input"><FiLock/><input id="signup-password" name="password" type={showPassword?"text":"password"} autoComplete="new-password" placeholder="At least 8 characters" value={form.password} onChange={e=>setForm({...form,password:e.target.value})} required minLength={8}/><button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?"Hide password":"Show password"}>{showPassword?<FiEyeOff/>:<FiEye/>}</button></div>
+     <button className="nox-auth-v2-submit" type="submit" disabled={busy}><span>{busy?"Creating your account…":"Create my account"}</span><FiArrowUpRight/></button>
+    </form>
+    <div className="nox-auth-v2-secure"><FiCheckCircle/> Free to join. Your music space starts here.</div>
+   </div>
+   <footer className="nox-auth-v2-footer"><span>© NOXPLAYER</span><span>MADE FOR THE LOVE OF MUSIC</span></footer>
+  </section>
+ </main>;
 }
