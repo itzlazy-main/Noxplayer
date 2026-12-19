@@ -1,230 +1,118 @@
 import { NextResponse } from "next/server";
-import { getToken } from "next-auth/jwt";
-import User from "@/models/User";
-import dbConnect from "@/utils/dbconnect";
 import Playlist from "@/models/Playlist";
 import auth from "@/utils/auth";
 
-
-// add song to playlist
-export async function POST(req){
-    const { playlistID, song } = await req.json();
-    try {
-        const user = await auth(req);
-        if (!user) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "User not logged in",
-                    data: null
-                },
-                { status: 404 }
-            );
-        }
-        await dbConnect();
-        if (!user) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "User not found",
-                    data: null
-                },
-                { status: 404 }
-            );
-        }
-        const playlist = await Playlist.findById(playlistID);
-        if (!playlist) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Playlist not found",
-                    data: null
-                },
-                { status: 404 }
-            );
-        }
-        if (playlist.user.toString() !== user._id.toString()) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Unauthorized",
-                    data: null
-                },
-                { status: 401 }
-            );
-        }
-        // check if song already exists in playlist
-        const songExists = playlist.songs.find((s) => s === song);
-        if (songExists) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Song already exists in playlist",
-                    data: null
-                },
-                { status: 400 }
-            );
-        }
-         await Playlist.findByIdAndUpdate(playlistID, {
-            $push: {
-                songs: song
-            }
-        });
-        return NextResponse.json(
-            {
-                success: true,
-                message: "Song added to playlist",
-                data: null
-            },
-            { status: 200 }
-        );
-    } catch (e) {
-        console.error(e);
-        return NextResponse.json(
-            {
-                success: false,
-                message: "Something went wrong",
-                data: null
-            },
-            { status: 500 }
-        );
-    }
+function songIdentity(value) {
+  if (typeof value === "string" || typeof value === "number") {
+    return String(value);
+  }
+  if (!value || typeof value !== "object") return "";
+  return String(
+    value.id ||
+    value.songId ||
+    value.encodeId ||
+    value.url ||
+    value.downloadUrl?.[0]?.url ||
+    ""
+  );
 }
 
-
-// delete song from playlist
-export async function DELETE(req){
-    const { playlistID, song } = await req.json();
-    try {
-        const user = await auth(req);
-        if (!user) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "User not logged in",
-                    data: null
-                },
-                { status: 404 }
-            );
-        }
-        await dbConnect();
-        const playlist = await Playlist.findById(playlistID);
-        if (!playlist) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Playlist not found",
-                    data: null
-                },
-                { status: 404 }
-            );
-        }
-        if (playlist.user.toString() !== user._id.toString()) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Unauthorized",
-                    data: null
-                },
-                { status: 401 }
-            );
-        }
-        // check if song exists in playlist
-        const songExists = playlist.songs.find((s) => s === song);
-        if (!songExists) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Song does not exist in playlist",
-                    data: null
-                },
-                { status: 400 }
-            );
-        }
-        await Playlist.findByIdAndUpdate(playlistID, {
-            $pull: {
-                songs: song
-            }
-        });
-        return NextResponse.json(
-            {
-                success: true,
-                message: "Song deleted from playlist",
-                data: playlist.songs
-            },
-            { status: 200 }
-        );
-    } catch (e) {
-        console.error(e);
-        return NextResponse.json(
-            {
-                success: false,
-                message: "Something went wrong",
-                data: null
-            },
-            { status: 500 }
-        );
-    }
+function sameSong(left, right) {
+  const leftId = songIdentity(left);
+  const rightId = songIdentity(right);
+  if (leftId && rightId) return leftId === rightId;
+  try {
+    return JSON.stringify(left) === JSON.stringify(right);
+  } catch {
+    return false;
+  }
 }
 
+function response(success, message, data = null, status = 200) {
+  return NextResponse.json({ success, message, data }, { status });
+}
 
-// get songs of playlist
-export async function GET(req){
-    const { searchParams } = new URL(req.url);
-    const playlistID = searchParams.get("playlist");
-    // console.log('playlistID', playlistID);
-    // console.log('searchParams', searchParams);
-    try {
-        const user = await auth(req);
-        if (!user) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "User not logged in",
-                    data: null
-                },
-                { status: 404 }
-            );
-        }
-        await dbConnect();
-        const playlist = await Playlist.findById(playlistID);
-        if (!playlist) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Playlist not found",
-                    data: null
-                },
-                { status: 404 }
-            );
-        }
-        if (playlist.user.toString() !== user._id.toString()) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Unauthorized",
-                    data: null
-                },
-                { status: 401 }
-            );
-        }
-        return NextResponse.json(
-            {
-                success: true,
-                message: "Songs of playlist",
-                data: playlist
-            },
-            { status: 200 }
-        );
-    } catch (e) {
-        console.error(e);
-        return NextResponse.json(
-            {
-                success: false,
-                message: "Something went wrong",
-                data: null
-            },
-            { status: 500 }
-        );
+// Add a song to a playlist owned by the signed-in user.
+export async function POST(request) {
+  try {
+    const user = await auth(request);
+    if (!user) return response(false, "User not logged in", null, 401);
+
+    const { playlistID, song } = await request.json();
+    if (!playlistID || !song) {
+      return response(false, "Playlist and song are required", null, 400);
     }
+
+    const playlist = await Playlist.findById(playlistID);
+    if (!playlist) return response(false, "Playlist not found", null, 404);
+    if (playlist.user.toString() !== user._id.toString()) {
+      return response(false, "Unauthorized", null, 403);
+    }
+
+    const songs = Array.isArray(playlist.songs) ? playlist.songs : [];
+    if (songs.some((item) => sameSong(item, song))) {
+      return response(false, "Song already exists in playlist", null, 409);
+    }
+
+    playlist.songs.push(song);
+    await playlist.save();
+    return response(true, "Song added to playlist", playlist.songs);
+  } catch (error) {
+    console.error("Add playlist song failed:", error);
+    return response(false, "Something went wrong", null, 500);
+  }
+}
+
+// Remove a song from a playlist owned by the signed-in user.
+export async function DELETE(request) {
+  try {
+    const user = await auth(request);
+    if (!user) return response(false, "User not logged in", null, 401);
+
+    const { playlistID, song } = await request.json();
+    if (!playlistID || !song) {
+      return response(false, "Playlist and song are required", null, 400);
+    }
+
+    const playlist = await Playlist.findById(playlistID);
+    if (!playlist) return response(false, "Playlist not found", null, 404);
+    if (playlist.user.toString() !== user._id.toString()) {
+      return response(false, "Unauthorized", null, 403);
+    }
+
+    const songs = Array.isArray(playlist.songs) ? playlist.songs : [];
+    const songIndex = songs.findIndex((item) => sameSong(item, song));
+    if (songIndex === -1) {
+      return response(false, "Song does not exist in playlist", null, 404);
+    }
+
+    playlist.songs.splice(songIndex, 1);
+    await playlist.save();
+    return response(true, "Song removed from playlist", playlist.songs);
+  } catch (error) {
+    console.error("Delete playlist song failed:", error);
+    return response(false, "Something went wrong", null, 500);
+  }
+}
+
+// Get songs from a playlist owned by the signed-in user.
+export async function GET(request) {
+  try {
+    const user = await auth(request);
+    if (!user) return response(false, "User not logged in", null, 401);
+
+    const playlistID = new URL(request.url).searchParams.get("playlist");
+    if (!playlistID) return response(false, "Playlist id is required", null, 400);
+
+    const playlist = await Playlist.findById(playlistID);
+    if (!playlist) return response(false, "Playlist not found", null, 404);
+    if (playlist.user.toString() !== user._id.toString()) {
+      return response(false, "Unauthorized", null, 403);
+    }
+
+    return response(true, "Songs of playlist", playlist);
+  } catch (error) {
+    console.error("Get playlist songs failed:", error);
+    return response(false, "Something went wrong", null, 500);
+  }
 }
