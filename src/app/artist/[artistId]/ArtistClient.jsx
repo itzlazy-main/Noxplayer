@@ -13,6 +13,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { SwiperSlide } from "swiper/react";
 import { useParams } from "next/navigation";
+import ArtworkImage from "@/components/ArtworkImage";
 
 const ArtistClient = ({
   artistId: propArtistId,
@@ -87,17 +88,13 @@ const ArtistClient = ({
           </div>
         ) : (
           <div className=" relative">
-            <img
-              src={
-                artistDetails?.image?.[2]?.url ||
-                artistDetails?.image?.[1]?.url ||
-                artistDetails?.image?.[0]?.url ||
-                ""
-              }
-              alt={artistDetails?.name || "Artist"}
-              width={300}
-              height={300}
-              className="lg:w-[400px] lg:h-[400px] rounded-lg object-cover"
+            <ArtworkImage
+              item={artistDetails}
+              kind="artist"
+              alt={artistDetails?.name || "Artist portrait"}
+              width={400}
+              height={400}
+              className="lg:w-[400px] lg:h-[400px] w-[300px] h-[300px] rounded-lg object-cover"
             />
             <div className="absolute lg:w-[400px] w-[300px] inset-0 bg-gradient-to-t from-black via-transparent"></div>
           </div>
