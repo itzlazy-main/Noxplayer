@@ -149,10 +149,10 @@ const Lyrics = ({
   const handleAutoAdd = (checked) => {
     if (checked) {
       dispatch(setAutoAdd(true));
-      localStorage.setItem("autoAdd", "true");
+      try { localStorage.setItem("autoAdd", "true"); } catch { /* storage may be unavailable */ }
     } else {
       dispatch(setAutoAdd(false));
-      localStorage.setItem("autoAdd", "false");
+      try { localStorage.setItem("autoAdd", "false"); } catch { /* storage may be unavailable */ }
     }
   };
 
