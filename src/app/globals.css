@@ -1192,3 +1192,11 @@ html,body{max-width:100%;overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
   .nox-home .swiper-slide,.nox-hero-v2,.nox-cover-tile{animation:none!important;transition:none!important}
 }
+
+@media(max-width:760px){
+  .nox-menu-trigger,.nox-mobile-search{display:grid!important}
+  .nox-primary-nav,.nox-search-slot{display:none!important}
+  .nox-header-inner{width:calc(100% - 24px)!important;gap:10px!important}
+  .nox-header-left{min-width:0!important;flex:1}
+  .nox-header-actions{min-width:0!important;gap:8px!important}
+}
