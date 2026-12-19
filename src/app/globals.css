@@ -992,7 +992,7 @@ body:after{display:none!important}
 .nox-library-page h2,.nox-settings-page h2,.nox-detail-page h2,.nox-detail-page h3,.nox-playlist-section-heading h2{color:#37342d!important}
 .nox-library-page p,.nox-settings-page p,.nox-detail-page p,.nox-playlist-section-heading>span{color:#777166!important}
 .nox-detail-page> .flex:first-child,.nox-search-heading,.nox-about-hero,.nox-user-playlist-hero{background:#e9e2d5!important;border-color:rgba(40,37,31,.14)!important;box-shadow:0 16px 44px rgba(64,50,34,.06)!important}
-.nox-detail-page .group.border-b-\\[1px\\],.nox-search-section .group.border-b-\\[1px\\]{border-color:rgba(40,37,31,.13)!important}
+.nox-detail-page .group[class~="border-b-[1px]"],.nox-search-section .group[class~="border-b-[1px]"]{border-color:rgba(40,37,31,.13)!important}
 .nox-detail-page .group p,.nox-search-section .group p{color:#302e28!important}
 .nox-search-heading h1 em,.nox-about-hero h1 em{color:#d95c3d!important}
 .nox-search-heading p,.nox-about-hero p,.nox-about-feature p{color:#716b60!important}
@@ -1007,7 +1007,7 @@ body:after{display:none!important}
 .nox-playlist-empty-state{background:#fffdf8!important;border-color:rgba(40,37,31,.17)!important}
 .nox-playlist-empty-state h3{color:#292820!important}.nox-playlist-empty-state p{color:#777166!important}
 .nox-player{color:#282720!important}
-.nox-player:not(.h-\\[100dvh\\]){background:#faf7f0!important;border-top:1px solid rgba(40,37,31,.15)!important}
+.nox-player:not([class~="h-[100dvh]"]){background:#faf7f0!important;border-top:1px solid rgba(40,37,31,.15)!important}
 .nox-player button{color:#3b3931!important}
 .nox-player button:hover{color:#d95c3d!important}
 .nox-player input[type=range]{accent-color:#d95c3d!important}
