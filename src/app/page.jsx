@@ -11,15 +11,20 @@ export const metadata = {
   },
 };
 
-
 export default async function Home() {
-  const initialData = await homePageData(["english"]);
+  let initialData = null;
 
-  const slimInitialData = slimHomePageData(initialData);
+  try {
+    const response = await homePageData(["english"]);
+    initialData = slimHomePageData(response);
+  } catch (error) {
+    // Keep the discovery route available when the upstream catalogue is down.
+    console.error("Unable to load homepage catalogue:", error);
+  }
 
   return (
     <div>
-      <HomeClient initialData={slimInitialData} />
+      <HomeClient initialData={initialData} />
     </div>
   );
 }
