@@ -1,82 +1,33 @@
 "use client";
-import React from "react";
-import { useState } from "react";
+import React,{useState} from "react";
 import Link from "next/link";
-import { signIn } from "next-auth/react";
-import { toast } from "react-hot-toast";
-import { redirect } from "next/navigation";
-import { useDispatch } from "react-redux";
-import { setProgress } from "@/redux/features/loadingBarSlice";
-import { useSession } from "next-auth/react";
-import { FaGoogle } from "react-icons/fa";
+import {signIn,useSession} from "next-auth/react";
+import {redirect} from "next/navigation";
+import {toast} from "react-hot-toast";
+import {useDispatch} from "react-redux";
+import {setProgress} from "@/redux/features/loadingBarSlice";
+import {FaGoogle} from "react-icons/fa";
+import {FiArrowUpRight,FiEye,FiEyeOff,FiHeadphones} from "react-icons/fi";
 
-const page = () => {
-  const { status } = useSession();
-  const dispatch = useDispatch();
-  const [formData, setFormData] = useState({ email: "", password: "" });
-
-  const onchange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handelSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      dispatch(setProgress(70));
-      const res = await signIn("credentials", {
-        redirect: false,
-        email: formData.email,
-        password: formData.password,
-      });
-      if (!res.error) toast.success("Logged in successfully");
-      else toast.error("Invalid credentials");
-    } catch (error) {
-      toast.error(error?.message);
-    } finally {
-      dispatch(setProgress(100));
-    }
-  };
-
-  if (status === "loading") {
-    return <div className="w-screen h-screen flex justify-center items-center"><span className="loader"></span></div>;
-  }
-  if (status === "authenticated") redirect("/");
-
-  return (
-    <div className="w-11/12 mx-auto mt-32 min-h-screen">
-      <div className="flex justify-center items-center">
-        <div className="container flex justify-center flex-col items-center w-screen sm:w-[90vw] lg:w-1/2">
-          <h1 className="text-4xl text-cyan-400 font-medium mb-8">Login</h1>
-          <form onSubmit={handelSubmit} className="text-white flex flex-col text-base lg:text-xl gap-2 font-medium">
-            <div className="flex gap-4 items-end mb-3">
-              <label className="mr-9 lg:mr-11" htmlFor="email">Email</label>
-              <input onChange={onchange} value={formData.email} id="email" name="email" type="email" placeholder="Email" required className="appearance-none bg-black border-b border-white focus:outline-none text-base lg:text-lg" />
-            </div>
-            <div className="flex gap-4 items-end">
-              <label htmlFor="password">Password</label>
-              <input onChange={onchange} value={formData.password} id="password" name="password" type="password" placeholder="Password" required className="appearance-none bg-black border-b border-white focus:outline-none text-base lg:text-lg" />
-            </div>
-            <div className="w-full flex justify-center">
-              <button type="submit" className="relative inline-block px-4 py-2 font-medium group">
-                <span className="absolute inset-0 w-full h-full transition duration-200 ease-out transform translate-x-1 translate-y-1 bg-cyan-500 group-hover:-translate-x-0 group-hover:-translate-y-0"></span>
-                <span className="absolute inset-0 w-full h-full bg-black border-2 border-white group-hover:bg-zinc-900"></span>
-                <span className="relative text-white group-hover:text-cyan-400">Login</span>
-              </button>
-            </div>
-            <div className="flex justify-center items-center">
-              <hr className="w-1/2 mx-2 border-white" /><p className="text-xs text-white">or</p><hr className="w-1/2 mx-2 border-white" />
-            </div>
-            <div className="w-full flex justify-center">
-              <button onClick={() => signIn("google")} type="button" className="flex items-center gap-[.7px] hover:border-[#00e6e6] justify-center px-4 py-2 group font-medium border-2 border-white rounded-sm">
-                <FaGoogle className="group-hover:text-[#00e6e6]" />Google
-              </button>
-            </div>
-            <p className="w-full flex justify-center gap-2">Don't have an account? <Link href="/signup" className="text-cyan-400 font-semibold">Sign Up</Link></p>
-          </form>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-export default page;
+export default function LoginPage(){
+ const {status}=useSession(),dispatch=useDispatch();
+ const [form,setForm]=useState({email:"",password:""});
+ const [showPassword,setShowPassword]=useState(false),[busy,setBusy]=useState(false);
+ const submit=async e=>{
+  e.preventDefault();if(busy)return;setBusy(true);dispatch(setProgress(70));
+  try{const result=await signIn("credentials",{redirect:false,email:form.email.trim(),password:form.password});
+   if(result?.error)toast.error("Email or password is incorrect.");
+   else{toast.success("Welcome back.");window.location.assign("/");}
+  }catch(error){toast.error(error?.message||"Unable to sign in. Please try again.");}
+  finally{setBusy(false);dispatch(setProgress(100));}
+ };
+ if(status==="loading")return <main className="nox-auth-loading"><span className="loader"/></main>;
+ if(status==="authenticated")redirect("/");
+ return <main className="nox-auth-page"><div className="nox-auth-aside"><Link href="/" className="nox-auth-brand"><span>N.</span> NOXPLAYER</Link><div className="nox-auth-manifesto"><span className="nox-eyebrow">YOUR SOUND. YOUR SPACE.</span><h1>Find your<br/><em>frequency.</em></h1><p>A quieter place for the music that moves you.</p></div><span className="nox-auth-aside-foot"><FiHeadphones/> LISTEN BEYOND</span></div>
+ <section className="nox-auth-main"><div className="nox-auth-card"><Link href="/" className="nox-auth-mobile-brand">N. <b>NOXPLAYER</b></Link><span className="nox-eyebrow">GOOD TO HAVE YOU BACK</span><h2>Welcome<br/>back<span>.</span></h2><p className="nox-auth-subtitle">Sign in to continue to your music.</p>
+ <form onSubmit={submit}><label htmlFor="login-email">Email address</label><input id="login-email" type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/>
+ <label htmlFor="login-password">Password</label><div className="nox-password-field"><input id="login-password" type={showPassword?"text":"password"} autoComplete="current-password" placeholder="Enter your password" value={form.password} onChange={e=>setForm({...form,password:e.target.value})} required/><button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?"Hide password":"Show password"}>{showPassword?<FiEyeOff/>:<FiEye/>}</button></div>
+ <button className="nox-auth-submit" type="submit" disabled={busy}>{busy?"Signing in…":"Sign in"} <FiArrowUpRight/></button></form>
+ <div className="nox-auth-divider"><span/>OR CONTINUE WITH<span/></div><button type="button" className="nox-google-button" onClick={()=>signIn("google")}><FaGoogle/> Continue with Google</button>
+ <p className="nox-auth-switch">New to NOXPLAYER? <Link href="/signup">Create an account <FiArrowUpRight/></Link></p></div></section></main>;
+}
