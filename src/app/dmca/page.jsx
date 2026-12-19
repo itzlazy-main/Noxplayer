@@ -1,91 +1,53 @@
+import Link from "next/link";
 import { SITE_NAME, SITE_URL, ORG_CONTACT_EMAIL } from "@/utils/siteConfig";
 import { buildBreadcrumbJsonLd, serializeJsonLd } from "@/utils/structuredData";
 
 export const metadata = {
   title: "DMCA & Copyright Policy",
-  description: `${SITE_NAME} is a music search engine using open source APIs. Read our DMCA takedown policy and learn how to submit a copyright infringement notice.`,
+  description: `${SITE_NAME} is a music search engine using open source APIs. Read our copyright and takedown policy.`,
   alternates: { canonical: `${SITE_URL}/dmca` },
   robots: { index: true, follow: true },
 };
 
-const Page = () => {
+export default function DmcaPage() {
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     ...buildBreadcrumbJsonLd([
       { name: "Home", url: SITE_URL },
-      { name: "DMCA", url: `${SITE_URL}/dmca` },
+      { name: "Copyright policy", url: `${SITE_URL}/dmca` },
     ]),
   };
 
   return (
-    <div className="w-11/12 mt-20 mx-auto text-white min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
-      />
-      <h1 className="mt-4 text-3xl font-bold">Disclaimer</h1>
-      <p className="mt-4 text-lg">
-        {SITE_NAME} is a music search engine using open source APIs and does not
-        upload or host any files on its server. If you are a valid owner of any
-        content listed here and want to remove it, please send us a
-        DMCA-formatted takedown notice at{" "}
-        <a href={`mailto:${ORG_CONTACT_EMAIL}`} className="text-cyan-400">
-          {ORG_CONTACT_EMAIL}
-        </a>
-        . We will remove your content as soon as possible.
+    <main className="nox-dmca-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }} />
+      <span className="nox-dmca-kicker">NOXPLAYER / TRANSPARENCY</span>
+      <h1>Copyright &amp;<br />content policy<span style={{ color: "var(--nox-accent)" }}>.</span></h1>
+      <p className="nox-dmca-intro">
+        We respect the work of artists, labels and rights holders. This page explains how content is indexed and how to contact us about a copyright concern.
       </p>
-
-      <h2 className="text-2xl mt-5 font-bold">
-        DMCA takedown request requirements
-      </h2>
-      <p className="mt-4 text-lg">
-        We take the intellectual property rights of others seriously and require
-        that our users do the same. The Digital Millennium Copyright Act (DMCA)
-        established a process for addressing claims of copyright infringement.
-        If you own a copyright or have authority to act on behalf of a copyright
-        owner and want to report a claim that a third party is infringing that
-        material on or through {SITE_NAME}, please submit a DMCA report to the
-        email above and we will take appropriate action.
-      </p>
-      <h3 className="mt-4 text-xl font-bold">
-        To submit a DMCA request, please provide:
-      </h3>
-      <ul className="list-disc list-item">
-        <li>
-          Identification of the material that is claimed to be infringing or to
-          be the subject of infringing activity, with information reasonably
-          sufficient to permit us to locate the material. URLs in the body of
-          the email are best.
-        </li>
-        <li>
-          Information reasonably sufficient to permit us to contact the
-          complaining party, such as an address, telephone number, and email
-          address.
-        </li>
-        <li>
-          A statement that the complaining party has a good faith belief that
-          use of the material in the manner complained of is not authorized by
-          the copyright owner, its agent, or the law.
-        </li>
-        <li>
-          A statement that the information in the notification is accurate, and
-          under penalty of perjury, that the complaining party is authorized to
-          act on behalf of the owner of an exclusive right that is allegedly
-          infringed. (Note: under Section 512(f), any person who knowingly and
-          materially misrepresents that material or activity is infringing may
-          be subject to liability for damages.)
-        </li>
-        <li>
-          A physical or electronic signature of a person authorized to act on
-          behalf of the owner of an exclusive right that is allegedly infringed.
-        </li>
+      <div className="nox-dmca-rule" />
+      <h2>How NOXPLAYER works</h2>
+      <p>{SITE_NAME} is a music discovery and search interface that uses third-party open APIs. We do not upload or host audio files on our own servers. Media availability and delivery are handled by the relevant third-party services.</p>
+      <h2>Submit a copyright notice</h2>
+      <p>If you are a rights holder or an authorised representative and believe that material surfaced through NOXPLAYER infringes your rights, contact us with enough information to identify the material and review your request.</p>
+      <div className="nox-dmca-callout">
+        <span className="nox-dmca-kicker">CONTACT</span>
+        <p>Send your notice to <a href={`mailto:${ORG_CONTACT_EMAIL}`}>{ORG_CONTACT_EMAIL}</a>.</p>
+      </div>
+      <h2>Information to include</h2>
+      <ul>
+        <li>Your name and contact information, including a working email address.</li>
+        <li>Identification of the copyrighted work you believe is affected.</li>
+        <li>The exact URL or search result details that help us locate the material.</li>
+        <li>A clear explanation of your relationship to the rights holder and why you believe the use is unauthorised.</li>
+        <li>A statement that the information in your notice is accurate and that you are authorised to submit it.</li>
+        <li>Your physical or electronic signature.</li>
       </ul>
-      <p className="mt-4 text-xl font-bold">
-        {SITE_NAME} does not store any files on our server, we only link to
-        media hosted on third-party services.
-      </p>
-    </div>
+      <h2>Review and response</h2>
+      <p>We will review complete notices and take appropriate action where material is within our control. Because audio is supplied by third-party services, some requests may need to be directed to the service that hosts or provides the media.</p>
+      <div className="nox-dmca-rule" />
+      <p>For general questions, return to <Link href="/">NOXPLAYER</Link>.</p>
+    </main>
   );
-};
-
-export default Page;
+}
