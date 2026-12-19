@@ -1,30 +1,23 @@
 import React from "react";
 import Link from "next/link";
+import { FiArrowUpRight, FiDisc } from "react-icons/fi";
 import { SITE_NAME } from "@/utils/siteConfig";
 
 export const metadata = {
   title: "Page Not Found",
-  description: `The page you are looking for does not exist on ${SITE_NAME}. Head back to the home page and keep listening.`,
+  description: `The page you are looking for does not exist on ${SITE_NAME}. Head back and keep listening.`,
   robots: { index: false, follow: true },
 };
 
-const NotFound = () => {
+export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center h-screen overflow-hidden text-white px-6 text-center">
-      <h1 className="text-9xl font-bold">404</h1>
-      <h2 className="text-2xl font-bold mt-2">Page Not Found</h2>
-      <p className="mt-3 max-w-md text-gray-300">
-        The page you are looking for moved, renamed, or never existed on{" "}
-        {SITE_NAME}.
-      </p>
-      <Link
-        href="/"
-        className="mt-6 bg-[#00e6e6] text-black px-5 py-2 rounded-lg font-medium"
-      >
-        Back to Home
-      </Link>
-    </div>
+    <main className="nox-status-page">
+      <span className="nox-status-icon"><FiDisc /></span>
+      <span className="nox-dmca-kicker">NOXPLAYER / LOST IN THE MIX</span>
+      <h1>404<span>.</span></h1>
+      <h2>We can’t find that page.</h2>
+      <p>The link may be old, or the page may have moved. Let’s get you back to the music.</p>
+      <div className="nox-status-actions"><Link href="/">Back to listening <FiArrowUpRight /></Link></div>
+    </main>
   );
-};
-
-export default NotFound;
+}
