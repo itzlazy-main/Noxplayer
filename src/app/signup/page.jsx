@@ -4,7 +4,7 @@ import Link from "next/link";
 import {toast} from "react-hot-toast";
 import {useDispatch} from "react-redux";
 import {useRouter,redirect} from "next/navigation";
-import {useSession} from "next-auth/react";
+import {useSession,signIn,getSession} from "next-auth/react";
 import {setProgress} from "@/redux/features/loadingBarSlice";
 import {FiArrowLeft,FiArrowUpRight,FiEye,FiEyeOff,FiHeadphones,FiLock,FiMail,FiUser,FiCheckCircle} from "react-icons/fi";
 
@@ -17,7 +17,17 @@ export default function SignupPage(){
   try{
    const response=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,imageUrl:`https://api.dicebear.com/6.x/thumbs/svg?seed=${encodeURIComponent(form.userName)}`})});
    const data=await response.json();if(!response.ok||data.success!==true)throw new Error(data?.message||"Could not create your account.");
-   toast.success("Your account is ready.");router.push("/login");
+   const loginResult = await signIn("credentials", { redirect: false, email: form.email.trim(), password: form.password });
+   if (loginResult?.ok && !loginResult?.error) {
+     const session = await getSession();
+     if (session?.user?.email) {
+       toast.success("Account created and signed in.");
+       window.location.assign("/");
+       return;
+     }
+   }
+   toast.success("Account created. Please sign in.");
+   router.push("/login");
   }catch(error){toast.error(error?.message||"Something went wrong. Please try again.");}
   finally{setBusy(false);dispatch(setProgress(100));}
  };
