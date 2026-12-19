@@ -27,6 +27,8 @@ const page = ({ params }) => {
   const [searchedData, setSearchedData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [searchError, setSearchError] = useState(false);
+  const [activeFilter, setActiveFilter] = useState("All");
+  const filters = ["All", "Songs", "Albums", "Artists", "Playlists"];
   const { currentSongs } = useSelector((state) => state.player);
 
   useEffect(() => {
@@ -110,13 +112,18 @@ const page = ({ params }) => {
   return (
     <main className="nox-search-page">
       <div className="nox-search-shell w-11/12 m-auto mt-16">
-        <div className="nox-search-content mt-10 text-gray-200">
+        <div className="nox-search-content mt-10 text-gray-200" data-active-filter={activeFilter}>
           <header className="nox-search-heading">
             <span className="nox-section-label">DISCOVER SOMETHING NEW</span>
             <h1>Results for <em>“{decodeURIComponent(query || "").replaceAll("%20", " ")}”</em></h1>
             <p>Tracks, artists, albums and playlists picked from your search.</p>
           </header>
-          <section className="nox-search-section mt-10 text-gray-200">
+          <nav className="nox-search-filters" aria-label="Filter search results">
+            {filters.map((filter) => (
+              <button key={filter} type="button" className={`nox-search-filter ${activeFilter === filter ? "is-active" : ""}`} aria-pressed={activeFilter === filter} onClick={() => setActiveFilter(filter)}>{filter}</button>
+            ))}
+          </nav>
+          <section data-search-category="songs" className="nox-search-section mt-10 text-gray-200">
             <h2 className="text-lg lg:text-4xl font-semibold">Songs <span> / TRACKS</span></h2>
             {loading ? (
               <SongListSkeleton />
@@ -167,7 +174,7 @@ const page = ({ params }) => {
             )}
           </section>
 
-          <section className="nox-search-section mt-10 text-gray-200">
+          <section data-search-category="albums" className="nox-search-section mt-10 text-gray-200">
             <SwiperLayout title={"Albums"}>
               {albumResults.map((album, index) => (
                 <SwiperSlide key={album?.id || index}>
@@ -176,7 +183,7 @@ const page = ({ params }) => {
               ))}
             </SwiperLayout>
           </section>
-          <section className="nox-search-section mt-10 text-gray-200">
+          <section data-search-category="artists" className="nox-search-section mt-10 text-gray-200">
             <SwiperLayout title={"Artists"}>
               {artistResults.map((artist, index) => (
                 <SwiperSlide key={artist?.id || index}>
@@ -205,7 +212,7 @@ const page = ({ params }) => {
               ))}
             </SwiperLayout>
           </section>
-          <section className="nox-search-section mt-10 text-gray-200">
+          <section data-search-category="playlists" className="nox-search-section mt-10 text-gray-200">
             <SwiperLayout title={"Playlists"}>
               {playlistResults.map((playlist, index) => (
                 <SwiperSlide key={playlist?.id || index}>
