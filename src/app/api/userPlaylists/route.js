@@ -1,122 +1,116 @@
 import { NextResponse } from "next/server";
-import dbConnect from "@/utils/dbconnect";
 import Playlist from "@/models/Playlist";
 import UserData from "@/models/UserData";
 import auth from "@/utils/auth";
 
-
-// Create a new playlist
-export async function POST(req){
-    const { name } = await req.json();
-    try {
-        await dbConnect();
-        const user = await auth(req);
-        if (!user) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "User not logged in",
-                    data: null
-                },
-                { status: 404 }
-            );
-        }
-        const  playlist = await Playlist.create({
-            name,
-            user: user._id
-        });
-
-        const userData = await UserData.findById(user.userData);
-        userData.playlists.push(playlist._id);
-        await userData.save();
-        return NextResponse.json(
-            {
-                success: true,
-                message: "Playlist created",
-                data: {
-                    playlist
-                }
-            }
-        );
-    } catch (e) {
-        console.error(e);
-        return NextResponse.json(
-            {
-                success: false,
-                message: "Something went wrong",
-                data: null
-            },
-            { status: 500 }
-        );
-    }
-}
-
-// delete a playlist
-export async function DELETE(req){
-    const { playlistId } = await req.json();
-    try {
-        await dbConnect();
-        const user = await auth(req);
-        if (!user) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "User not logged in",
-                    data: null
-                },
-                { status: 404 }
-            );
-        }
-        const playlist = await Playlist.findById(playlistId);
-        if (!playlist) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Playlist not found",
-                    data: null
-                },
-                { status: 404 }
-            );
-        }
-        if (playlist.user.toString() !== user._id.toString()) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "You are not authorized to delete this playlist",
-                    data: null
-                },
-                { status: 401 }
-            );
-        }
-        await Playlist.deleteOne({ _id: playlistId });
-        const userData = await UserData.findById(user.userData);
-        userData.playlists = userData.playlists.filter((playlist) => playlist.toString() !== playlistId);
-        await userData.save();
-        return NextResponse.json(
-            {
-                success: true,
-                message: "Playlist deleted",
-                data: null
-            }
-        );
-    } catch (e) {
-        console.error(e);
-        return NextResponse.json(
-            {
-                success: false,
-                message: "Something went wrong",
-                data: null
-            },
-            { status: 500 }
-        );
-    }
-}
-
-
-// Get the signed-in user's playlists.
-export async function GET(req) {
+export async function POST(request) {
   try {
-    const user = await auth(req);
+    const user = await auth(request);
+    if (!user) {
+      return NextResponse.json(
+        { success: false, message: "User not logged in", data: null },
+        { status: 401 }
+      );
+    }
+
+    const body = await request.json();
+    const name = String(body?.name || "").trim();
+    if (!name) {
+      return NextResponse.json(
+        { success: false, message: "Playlist name is required", data: null },
+        { status: 400 }
+      );
+    }
+
+    const userData = await UserData.findById(user.userData);
+    if (!userData) {
+      return NextResponse.json(
+        { success: false, message: "User data not found", data: null },
+        { status: 404 }
+      );
+    }
+
+    const playlist = await Playlist.create({ name, user: user._id });
+    userData.playlists.push(playlist._id);
+    await userData.save();
+
+    return NextResponse.json(
+      { success: true, message: "Playlist created", data: { playlist } },
+      { status: 201 }
+    );
+  } catch (error) {
+    console.error("Create playlist failed:", error);
+    return NextResponse.json(
+      { success: false, message: "Something went wrong", data: null },
+      { status: 500 }
+    );
+  }
+}
+
+export async function DELETE(request) {
+  try {
+    const user = await auth(request);
+    if (!user) {
+      return NextResponse.json(
+        { success: false, message: "User not logged in", data: null },
+        { status: 401 }
+      );
+    }
+
+    const body = await request.json();
+    const playlistId = body?.playlistId;
+    if (!playlistId) {
+      return NextResponse.json(
+        { success: false, message: "Playlist id is required", data: null },
+        { status: 400 }
+      );
+    }
+
+    const playlist = await Playlist.findById(playlistId);
+    if (!playlist) {
+      return NextResponse.json(
+        { success: false, message: "Playlist not found", data: null },
+        { status: 404 }
+      );
+    }
+    if (playlist.user.toString() !== user._id.toString()) {
+      return NextResponse.json(
+        { success: false, message: "You are not authorized to delete this playlist", data: null },
+        { status: 403 }
+      );
+    }
+
+    const userData = await UserData.findById(user.userData);
+    if (!userData) {
+      return NextResponse.json(
+        { success: false, message: "User data not found", data: null },
+        { status: 404 }
+      );
+    }
+
+    await Playlist.deleteOne({ _id: playlistId });
+    userData.playlists = userData.playlists.filter(
+      (id) => id.toString() !== playlistId.toString()
+    );
+    await userData.save();
+
+    return NextResponse.json({
+      success: true,
+      message: "Playlist deleted",
+      data: null,
+    });
+  } catch (error) {
+    console.error("Delete playlist failed:", error);
+    return NextResponse.json(
+      { success: false, message: "Something went wrong", data: null },
+      { status: 500 }
+    );
+  }
+}
+
+export async function GET(request) {
+  try {
+    const user = await auth(request);
     if (!user) {
       return NextResponse.json(
         { success: false, message: "User not logged in", data: null },
