@@ -23,15 +23,25 @@ const AlbumClient = ({ albumId: propAlbumId, initialAlbumData = null }) => {
     if (lastFetchedIdRef.current === albumId && albumData) return;
     lastFetchedIdRef.current = albumId;
 
+    let cancelled = false;
     const fetchData = async () => {
       setLoading(true);
       dispatch(setProgress(50));
-      const response = await getAlbumData(albumId);
-      dispatch(setProgress(100));
-      setAlbumData(response);
-      setLoading(false);
+      try {
+        const response = await getAlbumData(albumId);
+        if (!cancelled) setAlbumData(response || null);
+      } catch (error) {
+        console.error("Unable to load album catalogue:", error);
+        if (!cancelled) setAlbumData(null);
+      } finally {
+        if (!cancelled) {
+          dispatch(setProgress(100));
+          setLoading(false);
+        }
+      }
     };
     fetchData();
+    return () => { cancelled = true; };
   }, [albumId]);
 
   const handlePlayClick = (song, index) => {
