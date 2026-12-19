@@ -109,6 +109,12 @@ const page = ({ params }) => {
     : Array.isArray(searchedData?.playlists)
     ? searchedData.playlists
     : [];
+  let displayQuery = query || "";
+  try {
+    displayQuery = decodeURIComponent(displayQuery).replaceAll("%20", " ");
+  } catch {
+    // Keep the raw route value if it contains malformed percent encoding.
+  }
 
   return (
     <main className="nox-search-page">
@@ -116,7 +122,7 @@ const page = ({ params }) => {
         <div className="nox-search-content mt-10 text-gray-200" data-active-filter={activeFilter.toLowerCase()}>
           <header className="nox-search-heading">
             <span className="nox-section-label">DISCOVER SOMETHING NEW</span>
-            <h1>Results for <em>“{decodeURIComponent(query || "").replaceAll("%20", " ")}”</em></h1>
+            <h1>Results for <em>“{displayQuery}”</em></h1>
             <p>Tracks, artists, albums and playlists picked from your search.</p>
           </header>
           <nav className="nox-search-filters" aria-label="Filter search results">
