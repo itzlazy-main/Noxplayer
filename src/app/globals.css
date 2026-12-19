@@ -1896,3 +1896,93 @@ html[data-theme="light"] .nox-auth-v2-panel{background:#f3f2eb}
  .nox-auth-v2-form-wrap{margin:30px auto}.nox-auth-v2-heading h2{font-size:44px}
 }
 @media(prefers-reduced-motion:reduce){.nox-auth-v2 *{animation:none!important;transition:none!important}}
+
+
+/* =========================================================
+   NOXPLAYER cross-device polish — December 2026
+   Search overlay, readable section headings and touch targets.
+   ========================================================= */
+.nr-section .flex.justify-between h2{
+  font-size:clamp(22px,2.4vw,30px)!important;
+  line-height:1.15!important;
+  letter-spacing:-.045em!important;
+}
+.nr-header-inner{min-width:0}
+.nr-header-brand,.nr-header-tools{min-width:0}
+.nr-header-tools{flex-shrink:0}
+.nr-search{min-width:0}
+.nr-search-wrap{min-width:0}
+.nr-nav a:focus-visible,.nr-drawer-nav a:focus-visible,
+.nr-button:focus-visible,.nr-notice-trigger:focus-visible{
+  outline:2px solid var(--nox-accent)!important;
+  outline-offset:3px!important;
+}
+.nr-button,.nr-drawer-nav a,.nr-notice-trigger,
+.nox-search-mobile-trigger,.nox-search-form button{
+  -webkit-tap-highlight-color:transparent;
+}
+.nox-search-form input{font-size:16px!important}
+.nox-search-form button{min-width:34px;min-height:34px}
+.nox-search-mobile-trigger{width:42px;height:42px}
+.nox-search-backdrop{cursor:default}
+.nox-player{padding-bottom:env(safe-area-inset-bottom)}
+.nr-settings,.nox-library-page,.nox-search-shell,.nox-detail-page,
+.nox-user-playlist,.nox-about-shell{scroll-margin-top:96px}
+.nr-section .swiper-slide{height:auto}
+.nr-section .swiper-slide>*{height:100%}
+.nr-state button,.nr-button,.nr-theme-picker button,
+.nr-drawer-head>button{min-height:44px}
+@media(max-width:980px){
+  .nr-header-inner{width:calc(100% - 32px)!important;gap:12px!important}
+  .nr-header-brand{flex:1 1 auto}
+  .nr-header-tools{flex:0 1 auto}
+  .nr-search .nox-search-form{width:clamp(190px,30vw,285px)!important}
+  .nr-hero{min-height:440px!important}
+  .nr-hero h1{font-size:clamp(50px,7vw,78px)!important}
+  .nr-artwork{min-width:0}
+  .nr-main{width:calc(100% - 48px)!important}
+}
+@media(max-width:650px){
+  .nr-header-inner{width:calc(100% - 22px)!important}
+  .nr-search{display:block!important}
+  .nox-search-wrap{position:static!important}
+  .nox-search-mobile-trigger{display:grid!important}
+  .nox-search-form{display:none!important}
+  .nox-search-wrap.is-open{
+    position:fixed!important;inset:0!important;z-index:120!important;
+    display:flex!important;align-items:flex-start!important;
+    width:100vw!important;height:100dvh!important;
+    padding:calc(env(safe-area-inset-top) + 12px) 12px 0!important;
+    background:var(--nox-bg)!important;
+  }
+  .nox-search-wrap.is-open .nox-search-form{
+    position:relative!important;z-index:2!important;
+    display:flex!important;width:100%!important;max-width:none!important;
+    height:50px!important;flex:1 1 auto!important;
+  }
+  .nox-search-wrap.is-open .nox-search-mobile-trigger{display:none!important}
+  .nox-search-wrap.is-open .nox-search-close{display:grid!important}
+  .nox-search-wrap.is-open .nox-search-backdrop{
+    position:fixed!important;inset:0!important;z-index:1!important;
+    display:block!important;border:0!important;background:var(--nox-bg)!important;
+  }
+  .nr-header-tools .nox-notice-trigger{width:42px;height:42px}
+  .nr-hero{grid-template-columns:minmax(0,1fr)!important}
+  .nr-hero h1{font-size:clamp(48px,13vw,70px)!important}
+  .nr-artwork{height:245px!important;min-height:245px!important}
+  .nr-main{width:calc(100% - 28px)!important}
+  .nr-section .swiper-slide{width:clamp(145px,43vw,170px)!important}
+  .nr-settings-panel{padding:19px 15px!important}
+  .nr-setting-row{grid-template-columns:34px minmax(0,1fr)!important;gap:11px!important}
+  .nr-setting-control{grid-column:2!important;justify-content:flex-start!important}
+}
+@media(max-width:390px){
+  .nr-logo b{font-size:10px!important;letter-spacing:.1em!important}
+  .nr-header-tools{gap:5px!important}
+  .nr-menu,.nox-notice-trigger,.nox-search-mobile-trigger{width:38px!important;height:38px!important}
+  .nr-hero{padding:24px 17px 20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .nr-cover,.nr-button,.nr-section .swiper-slide>*,
+  .nox-search-form,.nox-notice-panel{transition:none!important;animation:none!important}
+}
