@@ -954,7 +954,7 @@ body:after{display:none!important}
 .nox-drawer-close{color:#39372f!important;border-color:rgba(40,37,31,.16)!important}
 .nox-drawer-links a{color:#5e5a51!important}
 .nox-drawer-links a:hover{background:#f2e5dc!important;border-color:#ead0c3!important;color:#b74c32!important}
-.nox-drawer-links a :global(svg){color:#d95c3d!important}
+.nox-drawer-links a svg{color:#d95c3d!important}
 .nox-drawer-divider{background:rgba(40,37,31,.12)!important}
 .nox-drawer-legal a{color:#777166!important}
 .nox-drawer-legal a:hover{color:#c34f33!important}
