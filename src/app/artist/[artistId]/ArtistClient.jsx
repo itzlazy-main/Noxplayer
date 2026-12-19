@@ -41,21 +41,38 @@ const ArtistClient = ({
     if (lastFetchedIdRef.current === artistId && artistDetails?.name) return;
     lastFetchedIdRef.current = artistId;
 
+    let cancelled = false;
     const fetchData = async () => {
       setLoading(true);
       dispatch(setProgress(30));
-      const details = await getArtistData(artistId);
-      dispatch(setProgress(60));
-      setArtistDetails(details || {});
-      const songs = await getArtistSongs(artistId, 1);
-      dispatch(setProgress(90));
-      setArtistSongs(songs);
-      const albums = await getArtistAlbums(artistId, 1);
-      setArtistAlbums(albums?.albums || (Array.isArray(albums) ? albums : []));
-      dispatch(setProgress(100));
-      setLoading(false);
+      try {
+        const details = await getArtistData(artistId);
+        if (cancelled) return;
+        dispatch(setProgress(60));
+        setArtistDetails(details || {});
+        const songs = await getArtistSongs(artistId, 1);
+        if (cancelled) return;
+        dispatch(setProgress(80));
+        setArtistSongs(songs || []);
+        const albums = await getArtistAlbums(artistId, 1);
+        if (cancelled) return;
+        setArtistAlbums(albums?.albums || (Array.isArray(albums) ? albums : []));
+      } catch (error) {
+        console.error("Unable to load artist catalogue:", error);
+        if (!cancelled) {
+          setArtistDetails({});
+          setArtistSongs([]);
+          setArtistAlbums([]);
+        }
+      } finally {
+        if (!cancelled) {
+          dispatch(setProgress(100));
+          setLoading(false);
+        }
+      }
     };
     fetchData();
+    return () => { cancelled = true; };
   }, [artistId]);
 
   const songsList = Array.isArray(artistSongs?.songs)
