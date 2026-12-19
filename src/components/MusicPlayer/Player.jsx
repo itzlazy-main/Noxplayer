@@ -77,8 +77,8 @@ const Player = ({
     if ("mediaSession" in navigator && mediaMetaData) {
       navigator.mediaSession.metadata = new window.MediaMetadata(mediaMetaData);
 
-      navigator.mediaSession.setActionHandler("play", () => handlePlayPause());
-      navigator.mediaSession.setActionHandler("pause", () => handlePlayPause());
+      navigator.mediaSession.setActionHandler("play", () => handlePlayPause(null, true));
+      navigator.mediaSession.setActionHandler("pause", () => handlePlayPause(null, false));
       navigator.mediaSession.setActionHandler("previoustrack", () => handlePrevSong());
       navigator.mediaSession.setActionHandler("nexttrack", () => handleNextSong());
       navigator.mediaSession.setActionHandler("seekbackward", () => {
