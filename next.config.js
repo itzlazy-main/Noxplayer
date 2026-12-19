@@ -2,11 +2,11 @@
 const allowedHost = (() => {
   try {
     const raw = (
-      process.env.NEXT_PUBLIC_SITE_URL || "https://hayasaka.8man.in"
+      process.env.NEXT_PUBLIC_SITE_URL || "https://noxplayer.dyn.la"
     ).trim();
     return new URL(raw.startsWith("http") ? raw : `https://${raw}`).host;
   } catch {
-    return "hayasaka.8man.in";
+    return "noxplayer.dyn.la";
   }
 })();
 
