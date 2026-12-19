@@ -439,10 +439,6 @@ body,.gradient{background:radial-gradient(ellipse at 50% -18%,rgba(22,105,65,.30
 .lazynox-hero-orb:before,.lazynox-hero-orb:after{content:"";position:absolute;inset:12%;border:1px solid rgba(112,224,163,.15);border-radius:50%;transform:rotate(-28deg) scaleX(1.35)}
 .lazynox-hero-orb:after{transform:rotate(45deg) scaleX(1.35)}
 .lazynox-hero-orb span{color:#8af0b8;font-size:clamp(54px,8vw,92px);text-shadow:0 8px 35px rgba(32,200,121,.24)}
-[class*="bg-"]{background-color:#080e0a!important}
-[class*="text-"],[style*="#00e6e6"]{color:#39d889!important}
-[class*="bg-"]{background:#25c779!important;color:#04130a!important}
-[class*="border-"]{border-color:rgba(57,216,137,.55)!important}
 .fixed.bottom-0.left-0.right-0{background:rgba(7,13,9,.88)!important;border:1px solid rgba(105,184,133,.16);border-bottom:0;backdrop-filter:blur(24px) saturate(130%);-webkit-backdrop-filter:blur(24px) saturate(130%);box-shadow:0 -12px 42px rgba(0,0,0,.25)}
 input,select,textarea{background-color:rgba(8,15,10,.9)!important;border-color:rgba(120,170,139,.22)!important;color:#f4f7f4!important}
 input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(57,216,137,.65)!important;box-shadow:0 0 0 3px rgba(57,216,137,.09)}
@@ -599,12 +595,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { 
 
 /* Global shell and navigation */
 body > div > header, body > div > nav { border-color:var(--nox-border); }
-body [class*="bg-"] { background:#0b100d!important; }
 body [class*="border-white"] { border-color:var(--nox-border)!important; }
 body .text-gray-400 { color:#98a59b!important; }
 body .text-gray-300 { color:#b9c4bb!important; }
-body .text-cyan-400,body [class*="text-"] { color:var(--nox-accent)!important; }
-body .bg-cyan-500,body [class*="bg-"] { background:var(--nox-accent)!important;color:#0b130d!important; }
 body [class~="hover:text-cyan-400"]:hover { color:var(--nox-accent-strong)!important; }
 body .container { background:linear-gradient(145deg,#131b15,#0d120f)!important;border:1px solid var(--nox-border)!important;border-radius:16px!important;box-shadow:0 24px 80px rgba(0,0,0,.32)!important; }
 aside.fixed { background:rgba(11,16,13,.97)!important;border-color:var(--nox-border)!important;backdrop-filter:blur(22px); }
@@ -1124,8 +1117,6 @@ html[data-theme="light"] .nox-api-state p,html[data-theme="light"] .nox-settings
 html[data-theme="light"] .nox-settings-page [class*="border-white"],html[data-theme="light"] .nox-settings-card [class*="bg-white"]{border-color:var(--nox-border)!important;background-color:var(--nox-border)!important}
 html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#fffefa!important;border-color:var(--nox-border)!important;color:#202820!important}
 html[data-theme="light"] .fixed.bottom-0.left-0.right-0{background:rgba(250,250,245,.92)!important;border-color:var(--nox-border)!important;box-shadow:0 -12px 42px rgba(35,55,38,.08)!important}
-html[data-theme="light"] [class*="bg-"]{background-color:#fffefa!important}
-html[data-theme="light"] [class*="text-white"],html[data-theme="light"] [class*="text-gray-"],html[data-theme="light"] [class*="text-"]{color:var(--nox-text)!important}
 html[data-theme="light"] [class*="border-white"]{border-color:var(--nox-border)!important}
 html[data-theme="light"] .nox-drawer-scrim{background:rgba(30,40,32,.3)!important}
 .nox-theme-control{display:flex;align-items:center;gap:8px;padding:5px;border:1px solid var(--nox-border);border-radius:999px;background:var(--nox-surface-raised)}
@@ -1199,4 +1190,32 @@ html,body{max-width:100%;overflow-x:clip}
   .nox-header-inner{width:calc(100% - 24px)!important;gap:10px!important}
   .nox-header-left{min-width:0!important;flex:1}
   .nox-header-actions{min-width:0!important;gap:8px!important}
+}
+
+
+/* Repair: keep component colours scoped; make the appearance switch obvious */
+.nox-theme-control{
+  position:relative;z-index:2;display:inline-flex!important;align-items:center;gap:6px;
+  min-width:190px;min-height:48px;padding:5px!important;
+  border:1px solid var(--nox-border)!important;border-radius:999px!important;
+  background:var(--nox-surface-raised)!important;visibility:visible!important;opacity:1!important;
+}
+.nox-theme-choice{
+  flex:1;min-height:38px!important;padding:0 14px!important;border-radius:999px!important;
+  display:inline-flex!important;align-items:center;justify-content:center;gap:7px;
+  color:var(--nox-text)!important;background:transparent!important;
+  font-size:13px!important;font-weight:700!important;white-space:nowrap;
+  cursor:pointer;visibility:visible!important;opacity:1!important;
+}
+.nox-theme-choice[aria-pressed="true"]{
+  background:var(--nox-accent)!important;color:#102016!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.12);
+}
+html[data-theme="light"] .nox-theme-control{background:#eeeee7!important;border-color:rgba(37,57,42,.18)!important}
+html[data-theme="light"] .nox-theme-choice{color:#26372a!important}
+html[data-theme="light"] .nox-theme-choice[aria-pressed="true"]{background:#397d50!important;color:#fff!important}
+.nox-settings-page .nox-settings-card{overflow:visible}
+@media(max-width:640px){
+ .nox-settings-page .nox-settings-card{padding:20px!important}
+ .nox-settings-page .nox-theme-control{width:100%;max-width:260px}
 }
