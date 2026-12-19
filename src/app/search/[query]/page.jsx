@@ -19,9 +19,9 @@ import SongListSkeleton from "@/components/SongListSkeleton";
 import { setProgress } from "@/redux/features/loadingBarSlice";
 import { useParams } from "next/navigation";
 
-const page = ({ params }) => {
+const SearchPage = () => {
   const routeParams = useParams();
-  const rawQuery = routeParams?.query || params?.query || "";
+  const rawQuery = routeParams?.query || "";
   const dispatch = useDispatch();
   const [query, setQuery] = useState(rawQuery);
   const [searchedData, setSearchedData] = useState(null);
@@ -234,4 +234,4 @@ const page = ({ params }) => {
   );
 };
 
-export default page;
+export default SearchPage;
