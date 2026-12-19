@@ -12,6 +12,7 @@ import {FiArrowUpRight,FiRefreshCw,FiHeadphones,FiTrendingUp,FiDisc,FiRadio} fro
 import SongBar from "./SongBar";
 import OnlineStatus from "./OnlineStatus";
 import ListenAgain from "./ListenAgain";
+import ArtworkImage from "../ArtworkImage";
 
 export default function Home({initialData=null}){
  const [data,setData]=useState(initialData),[loading,setLoading]=useState(!initialData),[error,setError]=useState(false),[greeting,setGreeting]=useState("Good music, good day.");
@@ -26,7 +27,7 @@ export default function Home({initialData=null}){
   <OnlineStatus/>
   <section className="nr-hero">
    <div className="nr-hero-copy"><div className="nr-overline"><span/> NOXPLAYER — YOUR DAILY LISTENING ROOM</div><p className="nr-greeting">{greeting}</p><h1>Soundtrack<br/><em>your moment.</em></h1><p className="nr-lede">Discover new favourites, revisit old ones, and make every listen yours.</p><div className="nr-hero-actions"><Link href="/search/trending%20songs" className="nr-button nr-button-primary"><FiHeadphones/> Explore music <FiArrowUpRight/></Link><Link href="/favourite" className="nr-button nr-button-quiet">Your collection <FiArrowUpRight/></Link></div><div className="nr-hero-meta"><span>CURATED FOR YOUR EARS</span><span>01 / DISCOVER</span></div></div>
-   <div className="nr-artwork" aria-label="Featured music artwork">{covers.map((s,i)=><div className={"nr-cover nr-cover-"+i} key={s?.id||i}><img src={s?.image?.[2]?.url||s?.image?.[1]?.url||s?.image?.[0]?.url||"/icon-512x512.png"} alt=""/></div>)}<div className="nr-art-stamp"><span>PRESS</span><b>PLAY</b><i>✳</i></div></div>
+   <div className="nr-artwork" aria-label="Featured music artwork">{covers.map((s,i)=><div className={"nr-cover nr-cover-"+i} key={s?.id||i}><ArtworkImage item={s} kind={s?.type === "album" ? "album" : "song"} alt={s?.name || s?.title || "Featured music"} /></div>)}<div className="nr-art-stamp"><span>PRESS</span><b>PLAY</b><i>✳</i></div></div>
    <span className="nr-hero-side">A QUIETER WAY TO DISCOVER MUSIC</span>
   </section>
   <div className="nr-main">
