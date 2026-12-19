@@ -1,4 +1,5 @@
 import PlayButton from "@/components/PlayButton";
+import Link from "next/link";
 import SongList from "@/components/SongsList";
 import { getplaylistData, homePageData } from "@/services/dataAPI";
 import { buildPlaylistJsonLd, serializeJsonLd } from "@/utils/structuredData";
@@ -26,7 +27,7 @@ const page = async ({ params }) => {
         <section className="my-16 rounded-2xl border border-white/10 bg-[#101713] p-8" role="status">
           <h1 className="text-2xl font-semibold text-white">This playlist is unavailable.</h1>
           <p className="mt-2 text-sm text-gray-400">The catalogue may be temporarily offline, or this playlist may no longer exist.</p>
-          <a href="/" className="mt-5 inline-flex rounded-lg border border-white/15 px-4 py-2 text-white">Back to home</a>
+          <Link href="/" className="mt-5 inline-flex rounded-lg border border-white/15 px-4 py-2 text-white">Back to home</Link>
         </section>
       ) : <>
       <div className=" flex flex-col lg:flex-row items-center">
