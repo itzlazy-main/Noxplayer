@@ -32,7 +32,7 @@ function ThemeModeControl() {
     const saved = window.localStorage.getItem("nox-theme");
     const initial = saved === "light" ? "light" : "dark";
     setMode(initial);
-    document.documentElement.dataset.theme = initial;
+    document.documentElement.dataset.theme = initial;\n    document.documentElement.style.colorScheme = initial;
   }, []);
   const choose = (next) => {
     setMode(next);
