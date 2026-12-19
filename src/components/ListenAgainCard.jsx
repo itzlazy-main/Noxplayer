@@ -8,6 +8,7 @@ import {
 } from "@/redux/features/playerSlice";
 import { BiHeadphone } from "react-icons/bi";
 import { useSelector } from "react-redux";
+import ArtworkImage from "./ArtworkImage";
 
 const ListenAgainCard = ({ song, index, SongData }) => {
   const { activeSong } = useSelector((state) => state.player);
@@ -39,13 +40,7 @@ const ListenAgainCard = ({ song, index, SongData }) => {
         <div className="flex items-center gap-5">
           <div className=" relative mb-2">
             <div className="group w-12 h-12 md:w-14 md:h-14 relative">
-              <img
-                src={song?.image?.[2]?.url || song?.image?.[1]?.url || song?.image?.[2]?.link || ""}
-                alt={song?.name}
-                width={50}
-                height={50}
-                className="rounded-lg object-cover w-12 h-12 md:w-14 md:h-14"
-              />
+              <ArtworkImage item={song} kind="song" alt={song?.name || "Song artwork"} width={56} height={56} className="rounded-lg object-cover w-12 h-12 md:w-14 md:h-14" />
             </div>
             {activeSong?.id === song?.id ? (
               <BiHeadphone
