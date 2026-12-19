@@ -255,7 +255,7 @@ const Lyrics = ({
                 No Lyrics Found
               </p>
               <p className="text-xs text-gray-500">
-                We couldn't find lyrics for this song on lrclib.net
+                We couldn&apos;t find lyrics for this song on lrclib.net
               </p>
             </div>
           )
