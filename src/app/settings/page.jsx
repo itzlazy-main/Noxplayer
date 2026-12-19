@@ -25,6 +25,26 @@ const LYRICS_OPTIONS = [
   { value: "none", label: "Do not embed" },
 ];
 
+
+function ThemeModeControl() {
+  const [mode,setMode] = React.useState("dark");
+  React.useEffect(() => {
+    const saved = window.localStorage.getItem("nox-theme");
+    const initial = saved === "light" ? "light" : "dark";
+    setMode(initial);
+    document.documentElement.dataset.theme = initial;
+  }, []);
+  const choose = (next) => {
+    setMode(next);
+    document.documentElement.dataset.theme = next;
+    window.localStorage.setItem("nox-theme", next);
+  };
+  return <div className="nox-theme-control" role="group" aria-label="Color theme">
+    <button type="button" className="nox-theme-choice" aria-pressed={mode === "light"} onClick={() => choose("light")}>☀ Light</button>
+    <button type="button" className="nox-theme-choice" aria-pressed={mode === "dark"} onClick={() => choose("dark")}>☾ Dark</button>
+  </div>;
+}
+
 const SettingsPage = () => {
   const dispatch = useDispatch();
   const {
@@ -72,6 +92,14 @@ const SettingsPage = () => {
 
       {/* Settings Card */}
       <div className="nox-settings-card bg-[#101713] backdrop-blur-xl border border-white/10 rounded-[26px] shadow-xl p-5 sm:p-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-1">
+          <div className="space-y-1">
+            <h2 className="text-base font-medium text-white">Appearance</h2>
+            <p className="text-xs sm:text-sm text-gray-400">Choose the look of NOXPLAYER across every page</p>
+          </div>
+          <ThemeModeControl />
+        </div>
+        <div className="h-px bg-white/10" />
         {/* Auto-open Fullscreen Player */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-1">
           <div className="space-y-1">
