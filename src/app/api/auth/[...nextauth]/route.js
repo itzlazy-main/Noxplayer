@@ -12,22 +12,24 @@ const options = {
       clientId: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
     }),
-
     CredentialsProvider({
       name: "Credentials",
-      credentials: {},
+      credentials: {
+        email: { label: "Email", type: "email" },
+        password: { label: "Password", type: "password" },
+      },
       async authorize(credentials) {
         try {
+          if (!credentials?.email || !credentials?.password) return null;
           await dbConnect();
-          console.log("credentials");
-          const { email, password } = credentials;
+          const email = String(credentials.email).trim().toLowerCase();
           const user = await User.findOne({ email });
-          if (user && (await bcrypt.compare(password, user.password))) {
-            return user;
-          }
-          return null;
-        } catch (e) {
-          console.error(e);
+          if (!user?.password) return null;
+          return (await bcrypt.compare(credentials.password, user.password))
+            ? user
+            : null;
+        } catch (error) {
+          console.error("Credentials authorization failed:", error);
           return null;
         }
       },
@@ -39,50 +41,38 @@ const options = {
     error: "/",
   },
   session: {
-    jwt: true,
+    strategy: "jwt",
     maxAge: 30 * 24 * 60 * 60,
   },
-  secret: process.env.JWT_SECRET,
-
+  secret: process.env.JWT_SECRET || process.env.NEXTAUTH_SECRET,
   callbacks: {
-    // async session({ session}) {
-    //     const  sessionUser  = await User.findOne({ email: session.user.email });
-    //     if (sessionUser) {
-    //         session.user.id = sessionUser._id;
-    //         session.userName = sessionUser.userName;
-    //         session.imageUrl = sessionUser.imageUrl;
-    //         session.isVerified = sessionUser.isVerified;
-    //     }
-    //     return session;
-    // },
-
     async signIn({ account, profile }) {
-      if (account.provider === "google") {
-        try {
-          await dbConnect();
-          const { name, email, picture } = profile;
-          const userDB = await User.findOne({ email });
-          if (!userDB) {
-            const userData = await UserData.create({});
-            const newUser = await User.create({
-              userName: name,
-              email,
-              imageUrl: picture,
-              userData: userData._id,
-              isVerified: profile.email_verified,
-            });
-            return newUser;
-          }
-          return userDB;
-        } catch (e) {
-          console.error(e);
-          return null;
-        }
+      if (account?.provider !== "google") return true;
+
+      try {
+        await dbConnect();
+        const email = String(profile?.email || "").trim().toLowerCase();
+        if (!email) return false;
+
+        const existingUser = await User.findOne({ email });
+        if (existingUser) return true;
+
+        const userData = await UserData.create({});
+        await User.create({
+          userName: profile?.name || email.split("@")[0],
+          email,
+          imageUrl: profile?.picture || "",
+          userData: userData._id,
+          isVerified: Boolean(profile?.email_verified),
+        });
+        return true;
+      } catch (error) {
+        console.error("Google sign-in user sync failed:", error);
+        return false;
       }
-      return true;
     },
   },
 };
 
-const handler = (req, res) => NextAuth(req, res, options);
+const handler = NextAuth(options);
 export { handler as GET, handler as POST };
