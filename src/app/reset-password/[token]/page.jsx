@@ -1,78 +1,83 @@
-'use client'
-import { setProgress } from '@/redux/features/loadingBarSlice';
-import { resetPassword } from '@/services/dataAPI';
-import React from 'react'
-import { toast } from 'react-hot-toast';
-import { useDispatch } from 'react-redux';
-import { redirect } from 'next/navigation';
-import { useRouter, useParams } from 'next/navigation';
+"use client";
 
-const page = ({params}) => {
-    const routeParams = useParams();
-    const token = routeParams?.token || params?.token;
-    const Router = useRouter();
-    const dispatch = useDispatch();
-    const [formData, setFormData] = React.useState({
-        password: '',
-        confirmPassword: ''
-    });
-    const onchange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
-    const handelSubmit = async (e) => {
-        e.preventDefault();
-        if (formData.password !== formData.confirmPassword) {
-            toast.error('Password and Confirm Password are not same');
-            return;
-        }
-        const { password, confirmPassword } = formData;
-        try{
-            dispatch(setProgress(70));
-        const res = await resetPassword(password, confirmPassword, token);
-        if (res.success === true) {
-            toast.success('Password reset successfully');
-            Router.push('/login');
-        }
-        else {
-            toast.error('Invalid Token');
-        }
-        } catch (error) {
-            toast.error(error?.message || 'Something went wrong');
-        } finally {
-            dispatch(setProgress(100));
-        }
+import React from "react";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
+import { toast } from "react-hot-toast";
+import { useDispatch } from "react-redux";
+import { setProgress } from "@/redux/features/loadingBarSlice";
+import { resetPassword } from "@/services/dataAPI";
+import { FiArrowUpRight, FiEye, FiEyeOff, FiHeadphones } from "react-icons/fi";
 
-    };
-    
+export default function ResetPasswordPage() {
+  const { token } = useParams();
+  const router = useRouter();
+  const dispatch = useDispatch();
+  const [form, setForm] = React.useState({ password: "", confirmPassword: "" });
+  const [visible, setVisible] = React.useState(false);
+  const [busy, setBusy] = React.useState(false);
+
+  const update = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
+
+  const submit = async (event) => {
+    event.preventDefault();
+    if (busy) return;
+    if (form.password.length < 8) {
+      toast.error("Use at least 8 characters for your password.");
+      return;
+    }
+    if (form.password !== form.confirmPassword) {
+      toast.error("Passwords do not match.");
+      return;
+    }
+
+    setBusy(true);
+    dispatch(setProgress(70));
+    try {
+      const result = await resetPassword(form.password, form.confirmPassword, token);
+      if (!result?.success) throw new Error(result?.message || "This reset link is invalid or expired.");
+      toast.success("Password updated. Sign in with your new password.");
+      router.replace("/login");
+    } catch (error) {
+      toast.error(error?.message || "Unable to reset your password.");
+    } finally {
+      setBusy(false);
+      dispatch(setProgress(100));
+    }
+  };
 
   return (
-    <div className=' w-11/12 mx-auto mt-32 min-h-screen'>
-    <div className=" flex justify-center items-center">
-        <div className="container flex justify-center flex-col items-center w-[90vw] lg:w-1/2">
-            <h1 className=" text-4xl text-cyan-400 font-medium mb-8">Reset Password</h1>
-            <form onSubmit={handelSubmit} className="text-white flex flex-col items-end text-base lg:text-xl gap-5 font-medium">
-                <div className=" flex gap-4 items-end">
-                    <label className="" htmlFor='password'>New Password</label>
-                    <input onChange={onchange} value={formData.password} name='password' type="password" placeholder="Password" required className=' appearance-none bg-black border-b border-white focus:outline-none text-base lg:text-lg' />
-                </div>
-                <div className=" flex gap-4 items-end">
-                <label className="" htmlFor='confirmPassword'>Confirm Password</label>
-                <input onChange={onchange} value={formData.confirmPassword} name='confirmPassword' type="password" placeholder="Confirm Password" required className=' appearance-none bg-black border-b border-white focus:outline-none text-base lg:text-lg' />
-            </div>
-                <div className=" w-full flex justify-center">
-                    <button type='submit' className="relative inline-block px-4 py-2 font-medium group">
-                        <span className="absolute inset-0 w-full h-full transition duration-200 ease-out transform translate-x-1 translate-y-1 bg-cyan-500 group-hover:-translate-x-0 group-hover:-translate-y-0"></span>
-                        <span className="absolute inset-0 w-full h-full bg-black border-2 border-white group-hover:bg-"></span>
-                        <span className="relative text-white group-hover:text-cyan-400">Save</span>
-                    </button>
-                </div>
-               
-            </form>
+    <main className="nox-auth-page">
+      <aside className="nox-auth-aside">
+        <Link href="/" className="nox-auth-brand"><span>N.</span> NOXPLAYER</Link>
+        <div className="nox-auth-manifesto">
+          <span className="nox-eyebrow">A FRESH START</span>
+          <h1>Back to<br /><em>your music.</em></h1>
+          <p>Choose a new password to return to your listening space.</p>
         </div>
-    </div>
-
-</div>
-  )
+        <span className="nox-auth-aside-foot"><FiHeadphones /> LISTEN BEYOND</span>
+      </aside>
+      <section className="nox-auth-main">
+        <div className="nox-auth-card">
+          <Link href="/" className="nox-auth-mobile-brand">N. <b>NOXPLAYER</b></Link>
+          <span className="nox-eyebrow">ACCOUNT RECOVERY</span>
+          <h2>New<br />password<span>.</span></h2>
+          <p className="nox-auth-subtitle">Create a new password with at least eight characters.</p>
+          <form onSubmit={submit}>
+            <label htmlFor="new-password">New password</label>
+            <div className="nox-password-field">
+              <input id="new-password" name="password" type={visible ? "text" : "password"} autoComplete="new-password" minLength={8} value={form.password} onChange={update} required />
+              <button type="button" onClick={() => setVisible((value) => !value)} aria-label={visible ? "Hide password" : "Show password"}>{visible ? <FiEyeOff /> : <FiEye />}</button>
+            </div>
+            <label htmlFor="confirm-new-password">Confirm new password</label>
+            <div className="nox-password-field">
+              <input id="confirm-new-password" name="confirmPassword" type={visible ? "text" : "password"} autoComplete="new-password" minLength={8} value={form.confirmPassword} onChange={update} required />
+            </div>
+            <button className="nox-auth-submit" type="submit" disabled={busy}>{busy ? "Updating password…" : "Save new password"} <FiArrowUpRight /></button>
+          </form>
+          <p className="nox-auth-switch">Need another reset link? <Link href="/forgot-password">Request one <FiArrowUpRight /></Link></p>
+        </div>
+      </section>
+    </main>
+  );
 }
-
-export default page

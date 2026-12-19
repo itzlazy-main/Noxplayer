@@ -2,19 +2,23 @@
 import React, { useState, useEffect } from "react";
 import { FaPlus } from "react-icons/fa";
 import { MdOutlineDeleteOutline } from "react-icons/md";
-import { FiList, FiMusic, FiHeadphones, FiRadio, FiHeart } from "react-icons/fi";
+import { FiMusic } from "react-icons/fi";
 import Link from "next/link";
 import PlaylistModal from "./PlaylistModal";
 import { deletePlaylist, getUserPlaylists } from "@/services/playlistApi";
 import { toast } from "react-hot-toast";
 
-const playlistLooks = [
-  { Icon: FiList, art: "playlist-art--moss" },
-  { Icon: FiHeadphones, art: "playlist-art--ember" },
-  { Icon: FiMusic, art: "playlist-art--ocean" },
-  { Icon: FiRadio, art: "playlist-art--plum" },
-  { Icon: FiHeart, art: "playlist-art--rose" },
-];
+function playlistArtwork(playlist) {
+  const seed = String(playlist?._id || playlist?.name || "nox");
+  let hash = 0;
+  for (let index = 0; index < seed.length; index += 1) hash = (hash * 31 + seed.charCodeAt(index)) | 0;
+  const hue = Math.abs(hash) % 360;
+  const hue2 = (hue + 42 + (Math.abs(hash) % 55)) % 360;
+  return {
+    background: `linear-gradient(145deg, hsl(${hue} 38% 32%), hsl(${hue2} 42% 11%))`,
+    boxShadow: `inset 0 0 18px hsl(${hue2} 65% 65% / .14)`,
+  };
+}
 
 const Playlists = ({ setShowNav }) => {
   const [show, setShow] = useState(false);
@@ -53,13 +57,13 @@ const Playlists = ({ setShowNav }) => {
       </div>
 
       <div className="flex flex-col gap-1.5 max-h-64 overflow-y-auto hideScrollBar px-3 mt-3">
-        {playlists.length > 0 ? playlists.map((playlist, index) => {
-          const look = playlistLooks[index % playlistLooks.length];
-          const Icon = look.Icon;
+        {playlists.length > 0 ? playlists.map((playlist) => {
+          const artworkStyle = playlistArtwork(playlist);
+          const initials = String(playlist?.name || "N").trim().slice(0, 1).toUpperCase();
           return (
             <div key={playlist._id} className="nox-playlist-row group">
               <Link href={`/myPlaylists/${playlist._id}`} onClick={() => setShowNav(false)} className="flex items-center gap-3 min-w-0 flex-1">
-                <span className={`playlist-art ${look.art}`}><Icon size={17} strokeWidth={1.8} /></span>
+                <span className="playlist-art" style={artworkStyle} aria-hidden="true"><span className="font-display text-sm font-extrabold text-white">{initials}</span></span>
                 <span className="min-w-0">
                   <span className="block text-[13px] font-semibold text-[#e2e9e3] truncate">{playlist.name}</span>
                   <span className="block mt-0.5 text-[10px] text-[#829087]">Personal mix</span>

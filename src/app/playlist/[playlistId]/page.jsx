@@ -1,4 +1,5 @@
 import PlayButton from "@/components/PlayButton";
+import Link from "next/link";
 import SongList from "@/components/SongsList";
 import { getplaylistData, homePageData } from "@/services/dataAPI";
 import { buildPlaylistJsonLd, serializeJsonLd } from "@/utils/structuredData";
@@ -6,7 +7,12 @@ import { buildPlaylistJsonLd, serializeJsonLd } from "@/utils/structuredData";
 const page = async ({ params }) => {
   const resolvedParams = await params;
   const playlistId = resolvedParams?.playlistId;
-  const playlistData = await getplaylistData(playlistId);
+  let playlistData = null;
+  try {
+    playlistData = await getplaylistData(playlistId);
+  } catch (error) {
+    console.error("Unable to load public playlist:", error);
+  }
   const jsonLd = buildPlaylistJsonLd(playlistData, playlistId);
 
   return (
@@ -17,6 +23,13 @@ const page = async ({ params }) => {
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
       )}
+      {!playlistData ? (
+        <section className="my-16 rounded-2xl border border-white/10 bg-[#101713] p-8" role="status">
+          <h1 className="text-2xl font-semibold text-white">This playlist is unavailable.</h1>
+          <p className="mt-2 text-sm text-gray-400">The catalogue may be temporarily offline, or this playlist may no longer exist.</p>
+          <Link href="/" className="mt-5 inline-flex rounded-lg border border-white/15 px-4 py-2 text-white">Back to home</Link>
+        </section>
+      ) : <>
       <div className=" flex flex-col lg:flex-row items-center">
         {false ? (
           <div
@@ -61,6 +74,7 @@ const page = async ({ params }) => {
         <h2 className="text-3xl font-bold">Songs</h2>
         <SongList SongData={playlistData?.songs} loading={false} />
       </div>
+      </>}
     </div>
   );
 };

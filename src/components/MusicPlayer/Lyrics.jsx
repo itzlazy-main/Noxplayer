@@ -2,6 +2,7 @@
 import { getlyricsData } from "@/services/dataAPI";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import QueueList from "./QueueList";
 import SongsList from "../SongsList";
 import { setAutoAdd } from "@/redux/features/playerSlice";
 import { IoMusicalNotesOutline } from "react-icons/io5";
@@ -148,10 +149,10 @@ const Lyrics = ({
   const handleAutoAdd = (checked) => {
     if (checked) {
       dispatch(setAutoAdd(true));
-      localStorage.setItem("autoAdd", "true");
+      try { localStorage.setItem("autoAdd", "true"); } catch { /* storage may be unavailable */ }
     } else {
       dispatch(setAutoAdd(false));
-      localStorage.setItem("autoAdd", "false");
+      try { localStorage.setItem("autoAdd", "false"); } catch { /* storage may be unavailable */ }
     }
   };
 
@@ -255,7 +256,7 @@ const Lyrics = ({
                 No Lyrics Found
               </p>
               <p className="text-xs text-gray-500">
-                We couldn't find lyrics for this song on lrclib.net
+                We couldn&apos;t find lyrics for this song on lrclib.net
               </p>
             </div>
           )

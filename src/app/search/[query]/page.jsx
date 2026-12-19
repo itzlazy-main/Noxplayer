@@ -19,9 +19,9 @@ import SongListSkeleton from "@/components/SongListSkeleton";
 import { setProgress } from "@/redux/features/loadingBarSlice";
 import { useParams } from "next/navigation";
 
-const page = ({ params }) => {
+const SearchPage = () => {
   const routeParams = useParams();
-  const rawQuery = routeParams?.query || params?.query || "";
+  const rawQuery = routeParams?.query || "";
   const dispatch = useDispatch();
   const [query, setQuery] = useState(rawQuery);
   const [searchedData, setSearchedData] = useState(null);
@@ -67,21 +67,22 @@ const page = ({ params }) => {
   }, [query]);
 
   const handlePlayClick = async (song) => {
-    if (song?.type === "song") {
-      const Data = await getSongData(song?.id);
-      const songData = Array.isArray(Data) ? Data[0] : Data;
-      dispatch(
-        setActiveSong({
-          song: songData,
-          data: currentSongs?.find((s) => s?.id === songData?.id)
-            ? currentSongs
-            : [...currentSongs, songData],
-          i: currentSongs?.find((s) => s?.id === songData?.id)
-            ? currentSongs?.findIndex((s) => s?.id === songData?.id)
-            : currentSongs?.length,
-        })
-      );
+    if (song?.type !== "song" || !song?.id) return;
+
+    try {
+      const data = await getSongData(song.id);
+      const songData = Array.isArray(data) ? data[0] : data;
+      if (!songData?.id) throw new Error("Track details are unavailable.");
+
+      const existingIndex = currentSongs?.findIndex((item) => item?.id === songData.id) ?? -1;
+      dispatch(setActiveSong({
+        song: songData,
+        data: existingIndex >= 0 ? currentSongs : [...(currentSongs || []), songData],
+        i: existingIndex >= 0 ? existingIndex : (currentSongs?.length || 0),
+      }));
       dispatch(playPause(true));
+    } catch (error) {
+      console.error("Unable to play search result:", error);
     }
   };
 
@@ -108,6 +109,12 @@ const page = ({ params }) => {
     : Array.isArray(searchedData?.playlists)
     ? searchedData.playlists
     : [];
+  let displayQuery = query || "";
+  try {
+    displayQuery = decodeURIComponent(displayQuery).replaceAll("%20", " ");
+  } catch {
+    // Keep the raw route value if it contains malformed percent encoding.
+  }
 
   return (
     <main className="nox-search-page">
@@ -115,7 +122,7 @@ const page = ({ params }) => {
         <div className="nox-search-content mt-10 text-gray-200" data-active-filter={activeFilter.toLowerCase()}>
           <header className="nox-search-heading">
             <span className="nox-section-label">DISCOVER SOMETHING NEW</span>
-            <h1>Results for <em>“{decodeURIComponent(query || "").replaceAll("%20", " ")}”</em></h1>
+            <h1>Results for <em>“{displayQuery}”</em></h1>
             <p>Tracks, artists, albums and playlists picked from your search.</p>
           </header>
           <nav className="nox-search-filters" aria-label="Filter search results">
@@ -123,7 +130,7 @@ const page = ({ params }) => {
               <button key={filter} type="button" className={`nox-search-filter ${activeFilter === filter ? "is-active" : ""}`} aria-pressed={activeFilter === filter} onClick={() => setActiveFilter(filter)}>{filter}</button>
             ))}
           </nav>
-          <section data-search-category="songs" className="nox-search-section mt-10 text-gray-200">
+          {(activeFilter === "All" || activeFilter === "Songs") && <section data-search-category="songs" className="nox-search-section mt-10 text-gray-200">
             <h2 className="text-lg lg:text-4xl font-semibold">Songs <span> / TRACKS</span></h2>
             {loading ? (
               <SongListSkeleton />
@@ -172,9 +179,9 @@ const page = ({ params }) => {
             ) : (
               <p className="text-gray-400 mt-2">{searchError ? "Search service is temporarily unavailable. Please try again." : "No songs found"}</p>
             )}
-          </section>
+          </section>}
 
-          <section data-search-category="albums" className="nox-search-section mt-10 text-gray-200">
+          {(activeFilter === "All" || activeFilter === "Albums") && <section data-search-category="albums" className="nox-search-section mt-10 text-gray-200">
             <SwiperLayout title={"Albums"}>
               {albumResults.map((album, index) => (
                 <SwiperSlide key={album?.id || index}>
@@ -182,8 +189,8 @@ const page = ({ params }) => {
                 </SwiperSlide>
               ))}
             </SwiperLayout>
-          </section>
-          <section data-search-category="artists" className="nox-search-section mt-10 text-gray-200">
+          </section>}
+          {(activeFilter === "All" || activeFilter === "Artists") && <section data-search-category="artists" className="nox-search-section mt-10 text-gray-200">
             <SwiperLayout title={"Artists"}>
               {artistResults.map((artist, index) => (
                 <SwiperSlide key={artist?.id || index}>
@@ -211,8 +218,8 @@ const page = ({ params }) => {
                 </SwiperSlide>
               ))}
             </SwiperLayout>
-          </section>
-          <section data-search-category="playlists" className="nox-search-section mt-10 text-gray-200">
+          </section>}
+          {(activeFilter === "All" || activeFilter === "Playlists") && <section data-search-category="playlists" className="nox-search-section mt-10 text-gray-200">
             <SwiperLayout title={"Playlists"}>
               {playlistResults.map((playlist, index) => (
                 <SwiperSlide key={playlist?.id || index}>
@@ -220,11 +227,11 @@ const page = ({ params }) => {
                 </SwiperSlide>
               ))}
             </SwiperLayout>
-          </section>
+          </section>}
         </div>
       </div>
     </main>
   );
 };
 
-export default page;
+export default SearchPage;

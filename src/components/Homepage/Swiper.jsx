@@ -44,10 +44,6 @@ const SwiperLayout = ({ children, title }) => {
           forceToAxis: true,
         }}
         freeMode={true}
-        navigation={{
-          nextEl: albumNext.current,
-          prevEl: ablumPrv.current,
-        }}
         onInit={(swiper) => {
           swiper.params.navigation.prevEl = ablumPrv.current;
           swiper.params.navigation.nextEl = albumNext.current;

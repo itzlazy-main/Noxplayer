@@ -12,6 +12,7 @@ import Downloader from "./Downloader";
 import { TbMicrophone2 } from "react-icons/tb";
 import { MdSkipNext, MdSkipPrevious, MdQueueMusic } from "react-icons/md";
 import { BsFillPauseFill, BsFillPlayFill } from "react-icons/bs";
+import SleepTimer from "./SleepTimer";
 
 const decodeHtml = (str) => {
   if (!str) return "";
@@ -329,7 +330,7 @@ const FullscreenTrack = ({
         onClick={(e) => e.stopPropagation()}
         className="min-[1180px]:hidden w-full flex items-center justify-center pt-2 pb-1 flex-shrink-0 z-20"
       >
-        <div className="flex items-center bg-white/10 rounded-full p-1 border border-white/10 backdrop-blur-xl shadow-lg">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-white/10 bg-white/10 p-1.5 shadow-lg backdrop-blur-xl">
           <button
             type="button"
             onClick={() => handleTabChange("song")}
@@ -365,6 +366,7 @@ const FullscreenTrack = ({
             <MdQueueMusic size={16} />
             Queue
           </button>
+          <SleepTimer appTime={appTime} duration={duration} activeSongId={activeSong?.id} />
         </div>
       </div>
     </div>

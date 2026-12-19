@@ -26,37 +26,54 @@ const SongCard = ({ song, isPlaying, activeSong }) => {
   };
 
   const handlePlayClick = async () => {
-    if (song?.type === "song") {
-      setLoading(true);
-      const Data = await getSongData(song?.id);
-      const songData = Array.isArray(Data) ? Data[0] : Data;
-      const primaryArtistsId =
-        songData?.primaryArtistsId ||
-        songData?.artists?.primary?.[0]?.id ||
-        songData?.id;
-      const recommendedSongs = await getRecommendedSongs(
-        primaryArtistsId,
-        songData?.id
-      );
-      // remove duplicate songs in recommendedSongs array and currentSongs array
-      const filteredRecommendedSongs =
-        recommendedSongs?.filter(
-          (song) => !currentSongs?.find((s) => s?.id === song?.id)
-        ) || [];
+    if (song?.type !== "song" || !song?.id || loading) return;
+
+    setLoading(true);
+    try {
+      const data = await getSongData(song.id);
+      const songData = Array.isArray(data) ? data[0] : data;
+      if (!songData?.id) {
+        throw new Error("Track details are unavailable.");
+      }
+
+      const existingIndex = currentSongs?.findIndex(
+        (item) => item?.id === songData.id
+      ) ?? -1;
+
+      let recommendedSongs = [];
+      if (autoAdd) {
+        const recommendations = await getRecommendedSongs(
+          songData?.primaryArtistsId ||
+            songData?.artists?.primary?.[0]?.id ||
+            songData.id,
+          songData.id
+        );
+        recommendedSongs = Array.isArray(recommendations)
+          ? recommendations.filter(
+              (recommended) =>
+                recommended?.id &&
+                recommended.id !== songData.id &&
+                !currentSongs?.some((item) => item?.id === recommended.id)
+            )
+          : [];
+      }
+
+      const nextQueue =
+        existingIndex >= 0
+          ? currentSongs
+          : [...(currentSongs || []), songData, ...recommendedSongs];
+
       dispatch(
         setActiveSong({
           song: songData,
-          data: currentSongs?.find((s) => s?.id === songData?.id)
-            ? currentSongs
-            : autoAdd
-            ? [...currentSongs, songData, ...filteredRecommendedSongs]
-            : [...currentSongs, songData],
-          i: currentSongs?.find((s) => s?.id === songData?.id)
-            ? currentSongs?.findIndex((s) => s?.id === songData?.id)
-            : currentSongs?.length,
+          data: nextQueue,
+          i: existingIndex >= 0 ? existingIndex : nextQueue.length - recommendedSongs.length - 1,
         })
       );
       dispatch(playPause(true));
+    } catch (error) {
+      console.error("Unable to start track playback:", error);
+    } finally {
       setLoading(false);
     }
   };

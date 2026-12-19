@@ -70,6 +70,10 @@ const BulkDownloadButton = ({ songList }) => {
     };
   }, [showMenu]);
 
+  useEffect(() => () => {
+    if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+  }, []);
+
   const handleBulkDownload = async (quality) => {
     setShowMenu(false);
 

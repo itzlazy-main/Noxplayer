@@ -1,26 +1,27 @@
-'use client';
-import { useEffect } from 'react';
-import { useSelector } from 'react-redux';
-const SongsHistory = () => {
+"use client";
+
+import { useEffect } from "react";
+import { useSelector } from "react-redux";
+
+const HISTORY_LIMIT = 30;
+
+export default function SongsHistory() {
   const { activeSong } = useSelector((state) => state.player);
 
-    useEffect(() => {
-        if (activeSong?.name) {
-        const storedSongHistory = localStorage?.getItem("songHistory");
-        const parsedSongHistory = storedSongHistory ? JSON.parse(storedSongHistory) : [];
-        if(parsedSongHistory?.find((song) => song?.id === activeSong?.id)){
-          const updatedHistory = parsedSongHistory.filter((song) => song?.id !== activeSong?.id);
-          const songHistory = [activeSong, ...updatedHistory];
-          localStorage.setItem("songHistory", JSON.stringify(songHistory));
-        }else{
-          if(parsedSongHistory?.length > 8) parsedSongHistory?.pop();
-          const songHistory = [activeSong,...parsedSongHistory];
-          localStorage.setItem("songHistory", JSON.stringify(songHistory));
-        }
-      }
-      }, [activeSong]);
+  useEffect(() => {
+    if (!activeSong?.id || !activeSong?.name) return;
 
-  return
+    try {
+      const stored = JSON.parse(localStorage.getItem("songHistory") || "[]");
+      const previous = Array.isArray(stored) ? stored : [];
+      const withoutCurrent = previous.filter((song) => song?.id !== activeSong.id);
+      const nextHistory = [activeSong, ...withoutCurrent].slice(0, HISTORY_LIMIT);
+      localStorage.setItem("songHistory", JSON.stringify(nextHistory));
+      window.dispatchEvent(new CustomEvent("nox:history-updated", { detail: nextHistory }));
+    } catch (error) {
+      console.warn("Could not update listening history:", error);
+    }
+  }, [activeSong]);
+
+  return null;
 }
-
-export default SongsHistory

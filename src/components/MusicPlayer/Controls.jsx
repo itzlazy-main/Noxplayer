@@ -38,31 +38,29 @@ const Controls = ({
         style={" sm:block hidden"}
         size={fullScreen ? 28 : 25}
       />
-      {!repeat ? (
-        <TbRepeat
-          title="Repeat"
+      {repeat === "one" ? (
+        <TbRepeatOnce
+          title="Repeat one (tap to change)"
+          aria-label="Repeat one"
           size={fullScreen ? 28 : 25}
-          color={"white"}
+          color="#00e6e6"
           onClick={(e) => {
             e.stopPropagation();
-            setRepeat((prev) => !prev);
+            setRepeat((prev) => prev === "one" ? "off" : "all");
           }}
-          className={`${
-            !fullScreen ? "hidden sm:block" : "m-2 sm:m-3"
-          } cursor-pointer hover:scale-110 transition-transform`}
+          className={"cursor-pointer hover:scale-110 transition-transform " + (!fullScreen ? "hidden sm:block" : "m-2 sm:m-3")}
         />
       ) : (
-        <TbRepeatOnce
-          title="Repeat Once"
+        <TbRepeat
+          title={repeat === "all" ? "Repeat all (tap to change)" : "Repeat off (tap to change)"}
+          aria-label={repeat === "all" ? "Repeat all" : "Repeat off"}
           size={fullScreen ? 28 : 25}
-          color={repeat ? "#00e6e6" : "white"}
+          color={repeat === "all" ? "#00e6e6" : "white"}
           onClick={(e) => {
             e.stopPropagation();
-            setRepeat((prev) => !prev);
+            setRepeat((prev) => prev === "all" ? "one" : "all");
           }}
-          className={`${
-            !fullScreen ? "hidden sm:block" : "m-2 sm:m-3"
-          } cursor-pointer hover:scale-110 transition-transform`}
+          className={"cursor-pointer hover:scale-110 transition-transform " + (!fullScreen ? "hidden sm:block" : "m-2 sm:m-3")}
         />
       )}
 

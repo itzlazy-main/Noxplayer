@@ -15,16 +15,22 @@ export default function Searchbar() {
   const [value, setValue] = useState("");
   const [open, setOpen] = useState(false);
   const inputRef = useRef(null);
+  const triggerRef = useRef(null);
   const router = useRouter();
   const dispatch = useDispatch();
 
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (!open) return;
+    inputRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; };
   }, [open]);
 
   const closeSearch = () => {
     setOpen(false);
     dispatch(setIsTyping(false));
+    requestAnimationFrame(() => triggerRef.current?.focus());
   };
 
   const submit = (event) => {
@@ -40,7 +46,7 @@ export default function Searchbar() {
 
   return (
     <div className={`nox-search-wrap ${open ? "is-open" : ""}`}>
-      <button type="button" className="nox-search-mobile-trigger" aria-label="Open music search" aria-expanded={open} onClick={() => setOpen(true)}>
+      <button ref={triggerRef} type="button" className="nox-search-mobile-trigger" aria-label="Open music search" aria-expanded={open} onClick={() => setOpen(true)}>
         <FiSearch aria-hidden="true" />
       </button>
       <form className="nox-search-form" role="search" onSubmit={submit}>
@@ -53,7 +59,7 @@ export default function Searchbar() {
           onChange={(event) => setValue(event.target.value)}
           onFocus={() => dispatch(setIsTyping(true))}
           onBlur={() => dispatch(setIsTyping(false))}
-          onKeyDown={(event) => { if (event.key === "Escape") closeSearch(); }}
+          onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); closeSearch(); } }}
           placeholder="Search songs, artists, albums…"
           autoComplete="off"
           enterKeyHint="search"
