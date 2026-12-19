@@ -83,8 +83,8 @@ const SongCard = ({ song, isPlaying, activeSong }) => {
   const cardBody = (
     <>
       <div className="relative w-full lg:h-[178px] group">
-        {song?.type === "album" && <span className="nox-card-type nox-card-type--album" aria-label="Album" title="Album"><FiDisc size={14} /></span>}
-        {song?.type === "playlist" && <span className="nox-card-type nox-card-type--playlist" aria-label="Playlist" title="Playlist"><FiLayers size={14} /></span>}
+        {song?.type === "album" && <span className="nox-card-type nox-card-type--album" aria-label="Album" title="Album"><FiDisc size={15} /><span>ALBUM</span></span>}
+        {song?.type === "playlist" && <span className="nox-card-type nox-card-type--playlist" aria-label="Playlist" title="Playlist"><FiLayers size={15} /><span>PLAYLIST</span></span>}
         <div
           className={`absolute inset-0 p-2 justify-center items-center bg-black bg-opacity-0 group-hover:flex ${
             activeSong?.id === song?.id
