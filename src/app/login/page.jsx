@@ -70,6 +70,7 @@ const page = () => {
               <input
                 onChange={onchange}
                 value={formData.email}
+                id="email"
                 name="email"
                 type="email"
                 placeholder="Email"
@@ -84,6 +85,7 @@ const page = () => {
               <input
                 onChange={onchange}
                 value={formData.password}
+                id="password"
                 name="password"
                 type="password"
                 placeholder="Password"
@@ -100,7 +102,7 @@ const page = () => {
                 className="relative inline-block px-4 py-2 font-medium group"
               >
                 <span className="absolute inset-0 w-full h-full transition duration-200 ease-out transform translate-x-1 translate-y-1 bg-cyan-500 group-hover:-translate-x-0 group-hover:-translate-y-0"></span>
-                <span className="absolute inset-0 w-full h-full bg-black border-2 border-white group-hover:bg-"></span>
+                <span className="absolute inset-0 w-full h-full bg-black border-2 border-white group-hover:bg-zinc-900"></span>
                 <span className="relative text-white group-hover:text-cyan-400">
                   Login
                 </span>
@@ -118,7 +120,7 @@ const page = () => {
                 className="flex items-center gap-[.7px] hover:border-[#00e6e6] justify-center px-4 py-2 group font-medium border-2 border-white rounded-sm"
               >
                 <FaGoogle className=" group-hover:text-[#00e6e6]" />
-                oogle
+                Google
               </button>
             </div>
             <p className=" w-full flex justify-center gap-2">
