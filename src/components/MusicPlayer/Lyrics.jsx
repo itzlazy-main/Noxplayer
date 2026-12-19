@@ -3,6 +3,7 @@ import { getlyricsData } from "@/services/dataAPI";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import QueueList from "./QueueList";
+import SongsList from "../SongsList";
 import { setAutoAdd } from "@/redux/features/playerSlice";
 import { IoMusicalNotesOutline } from "react-icons/io5";
 
