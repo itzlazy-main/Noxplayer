@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { moveQueueSong, nextSong, playPause, removeQueueSong } from "@/redux/features/playerSlice";
-import { FiArrowDown, FiArrowUp, FiGripVertical, FiPlay, FiX } from "react-icons/fi";
+import { FiArrowDown, FiArrowUp, FiGripVertical, FiX } from "react-icons/fi";
 
 const artistLabel = (song) => {
   if (typeof song?.artists === "string") return song.artists;
