@@ -3,6 +3,7 @@ import { FaPlayCircle } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import getPixels from "get-pixels";
 import { extractColors } from "extract-colors";
+import ArtworkImage from "../ArtworkImage";
 
 const SongBar = ({ playlist, i }) => {
   const [cardColor, setCardColor] = useState();
@@ -43,18 +44,7 @@ const SongBar = ({ playlist, i }) => {
       >
         <h3 className=" text-base text-white mr-3 font-extrabold">{i + 1}.</h3>
         <div className="flex-1 flex flex-row justify-between items-center">
-          <img
-            width={80}
-            height={80}
-            loading="lazy"
-            alt={playlist?.title || playlist?.name || "Playlist cover"}
-            srcSet={`${playlist?.image?.[0]?.url || playlist?.image?.[0]?.link || ""} 320w, ${
-              playlist?.image?.[1]?.url || playlist?.image?.[1]?.link || ""
-            } 480w, ${playlist?.image?.[2]?.url || playlist?.image?.[2]?.link || ""} 800w`}
-            sizes="(max-width: 320px) 280px, (max-width: 480px) 440px, 800px"
-            src={playlist?.image?.[1]?.url || playlist?.image?.[1]?.link || playlist?.image?.[2]?.url || ""}
-            className=" w-20 h-20 rounded-lg"
-          />
+          <ArtworkImage item={playlist} kind="playlist" width={80} height={80} alt={playlist?.title || playlist?.name || "Playlist artwork"} className="w-20 h-20 rounded-lg object-cover" />
           <div className="flex-1 flex flex-col justify-center mx-3">
             <p className="font-semibold text-base w-40 lg:text-xl text-white truncate md:w-full">
               {playlist?.title}
