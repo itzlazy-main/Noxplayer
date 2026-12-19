@@ -366,7 +366,7 @@ const FullscreenTrack = ({
             <MdQueueMusic size={16} />
             Queue
           </button>
-          <SleepTimer appTime={appTime} duration={duration} />
+          <SleepTimer appTime={appTime} duration={duration} activeSongId={activeSong?.id} />
         </div>
       </div>
     </div>
