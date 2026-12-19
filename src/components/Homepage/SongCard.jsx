@@ -11,6 +11,7 @@ import {
 import { getRecommendedSongs, getSongData } from "@/services/dataAPI";
 import { useSelector } from "react-redux";
 import { FiDisc, FiLayers } from "react-icons/fi";
+import ArtworkImage from "../ArtworkImage";
 
 const SongCard = ({ song, isPlaying, activeSong }) => {
   const [loading, setLoading] = useState(false);
@@ -101,20 +102,11 @@ const SongCard = ({ song, isPlaying, activeSong }) => {
             handlePlay={handlePlayClick}
           />
         </div>
-        <img
+        <ArtworkImage
+          item={song}
+          kind={song?.type === "album" ? "album" : song?.type === "playlist" ? "playlist" : "song"}
           width={200}
           height={200}
-          loading="lazy"
-          alt={
-            song?.name?.replaceAll("&#039;", "'")?.replaceAll("&amp;", "&") ||
-            song?.title ||
-            "Track cover"
-          }
-          srcSet={`${song?.image?.[0]?.url || song?.image?.[0]?.link || ""} 320w, ${
-            song?.image?.[1]?.url || song?.image?.[1]?.link || ""
-          } 480w, ${song?.image?.[2]?.url || song?.image?.[2]?.link || ""} 800w`}
-          sizes="(max-width: 320px) 280px, (max-width: 480px) 440px, 800px"
-          src={song?.image?.[1]?.url || song?.image?.[1]?.link || song?.image?.[2]?.url || ""}
           className="w-full h-full rounded-xl object-cover"
         />
       </div>
