@@ -1,32 +1,72 @@
 "use client";
-import React,{useState} from "react";
-import {useRouter} from "next/navigation";
-import {FiSearch,FiX,FiArrowRight} from "react-icons/fi";
-import {useDispatch} from "react-redux";
-import {setIsTyping} from "@/redux/features/loadingBarSlice";
 
-export default function Searchbar(){
- const [value,setValue]=useState("");
- const [open,setOpen]=useState(false);
- const router=useRouter();
- const dispatch=useDispatch();
- const submit=(event)=>{
-  event.preventDefault();
-  const query=value.trim();
-  if(!query)return;
-  dispatch(setIsTyping(false));
-  setOpen(false);
-  router.push(`/search/${encodeURIComponent(query)}`);
- };
- return <div className={`nox-search-wrap ${open?"is-open":""}`}>
-  <button type="button" className="nox-search-mobile-trigger" aria-label="Open search" onClick={()=>setOpen(true)}><FiSearch/></button>
-  <form className="nox-search-form" role="search" onSubmit={submit}>
-   <FiSearch className="nox-search-icon" aria-hidden="true"/>
-   <input aria-label="Search music" type="search" value={value} onChange={e=>setValue(e.target.value)} onFocus={()=>dispatch(setIsTyping(true))} onBlur={()=>dispatch(setIsTyping(false))} placeholder="Search songs, artists, albums…" autoComplete="off"/>
-   {value&&<button type="button" className="nox-search-clear" aria-label="Clear search" onClick={()=>setValue("")}><FiX/></button>}
-   <button type="submit" className="nox-search-submit" aria-label="Submit search"><FiArrowRight/></button>
-   <button type="button" className="nox-search-close" aria-label="Close search" onClick={()=>{setOpen(false);setValue("");dispatch(setIsTyping(false));}}><FiX/></button>
-  </form>
-  {open&&<button className="nox-search-backdrop" aria-label="Close search" onClick={()=>setOpen(false)}/>}
- </div>;
+import React, { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { FiSearch, FiX, FiArrowRight } from "react-icons/fi";
+import { useDispatch } from "react-redux";
+import { setIsTyping } from "@/redux/features/loadingBarSlice";
+
+/*
+ * Search-field interaction adapted from the MIT-licensed Spring Music Player
+ * header search pattern. Copyright (c) 2024 Satyam Rathor.
+ * See THIRD_PARTY_NOTICES.md for the required MIT notice.
+ */
+export default function Searchbar() {
+  const [value, setValue] = useState("");
+  const [open, setOpen] = useState(false);
+  const inputRef = useRef(null);
+  const router = useRouter();
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (open) inputRef.current?.focus();
+  }, [open]);
+
+  const closeSearch = () => {
+    setOpen(false);
+    dispatch(setIsTyping(false));
+  };
+
+  const submit = (event) => {
+    event.preventDefault();
+    const query = value.trim();
+    if (!query) {
+      inputRef.current?.focus();
+      return;
+    }
+    closeSearch();
+    router.push(`/search/${encodeURIComponent(query)}`);
+  };
+
+  return (
+    <div className={`nox-search-wrap ${open ? "is-open" : ""}`}>
+      <button type="button" className="nox-search-mobile-trigger" aria-label="Open music search" aria-expanded={open} onClick={() => setOpen(true)}>
+        <FiSearch aria-hidden="true" />
+      </button>
+      <form className="nox-search-form" role="search" onSubmit={submit}>
+        <FiSearch className="nox-search-icon" aria-hidden="true" />
+        <input
+          ref={inputRef}
+          aria-label="Search songs, artists, albums and playlists"
+          type="search"
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          onFocus={() => dispatch(setIsTyping(true))}
+          onBlur={() => dispatch(setIsTyping(false))}
+          onKeyDown={(event) => { if (event.key === "Escape") closeSearch(); }}
+          placeholder="Search songs, artists, albums…"
+          autoComplete="off"
+          enterKeyHint="search"
+        />
+        {value && (
+          <button type="button" className="nox-search-clear" aria-label="Clear search" onClick={() => { setValue(""); inputRef.current?.focus(); }}>
+            <FiX aria-hidden="true" />
+          </button>
+        )}
+        <button type="submit" className="nox-search-submit" aria-label="Submit search"><FiArrowRight aria-hidden="true" /></button>
+        <button type="button" className="nox-search-close" aria-label="Close search" onClick={closeSearch}><FiX aria-hidden="true" /></button>
+      </form>
+      {open && <button type="button" className="nox-search-backdrop" aria-label="Close search" onClick={closeSearch} />}
+    </div>
+  );
 }
