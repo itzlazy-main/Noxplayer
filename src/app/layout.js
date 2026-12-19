@@ -185,7 +185,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <script
-          dangerouslySetInnerHTML={{ __html: `try { var noxTheme = localStorage.getItem("nox-theme"); document.documentElement.dataset.theme = noxTheme === "light" ? "light" : "dark"; } catch (_) { document.documentElement.dataset.theme = "dark"; }` }}
+          dangerouslySetInnerHTML={{ __html: `try { var noxTheme = localStorage.getItem("nox-theme") === "light" ? "light" : "dark"; document.documentElement.dataset.theme = noxTheme; document.documentElement.style.colorScheme = noxTheme; } catch (_) { document.documentElement.dataset.theme = "dark"; document.documentElement.style.colorScheme = "dark"; }` }}
         />
         <script
           type="application/ld+json"
