@@ -10,6 +10,7 @@ import {
 } from "../../redux/features/playerSlice";
 import { getRecommendedSongs, getSongData } from "@/services/dataAPI";
 import { useSelector } from "react-redux";
+import { FiDisc, FiLayers } from "react-icons/fi";
 
 const SongCard = ({ song, isPlaying, activeSong }) => {
   const [loading, setLoading] = useState(false);
@@ -82,6 +83,8 @@ const SongCard = ({ song, isPlaying, activeSong }) => {
   const cardBody = (
     <>
       <div className="relative w-full lg:h-[178px] group">
+        {song?.type === "album" && <span className="nox-card-type nox-card-type--album" aria-label="Album" title="Album"><FiDisc size={14} /></span>}
+        {song?.type === "playlist" && <span className="nox-card-type nox-card-type--playlist" aria-label="Playlist" title="Playlist"><FiLayers size={14} /></span>}
         <div
           className={`absolute inset-0 p-2 justify-center items-center bg-black bg-opacity-0 group-hover:flex ${
             activeSong?.id === song?.id
@@ -112,11 +115,7 @@ const SongCard = ({ song, isPlaying, activeSong }) => {
           } 480w, ${song?.image?.[2]?.url || song?.image?.[2]?.link || ""} 800w`}
           sizes="(max-width: 320px) 280px, (max-width: 480px) 440px, 800px"
           src={song?.image?.[1]?.url || song?.image?.[1]?.link || song?.image?.[2]?.url || ""}
-          className={`${
-            song?.type === "playlist" && song?.subtitle === "JioSaavn"
-              ? "rounded-full"
-              : "rounded-lg"
-          } w-full h-full `}
+          className="w-full h-full rounded-xl object-cover"
         />
       </div>
 
