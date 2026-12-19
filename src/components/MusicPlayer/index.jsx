@@ -169,25 +169,24 @@ const MusicPlayer = () => {
     };
   }, [fullScreen]);
 
-  // Hotkey for play pause
-  const handleKeyPress = (event) => {
-    // Check if the pressed key is the spacebar (keyCode 32 or key " ")
-    if (!isTyping && (event.keyCode === 32 || event.key === " ")) {
-      event.preventDefault();
-      if (document.activeElement && typeof document.activeElement.blur === "function") {
-        document.activeElement.blur();
-      }
-      handlePlayPause();
-    }
-  };
+  // Space toggles playback only when focus is outside an interactive control.
+  // This prevents typing spaces in forms and activating focused buttons from
+  // unexpectedly starting or pausing music.
   useEffect(() => {
-    document.addEventListener("keydown", handleKeyPress);
+    const handleKeyPress = (event) => {
+      const target = event.target;
+      const isInteractive = target?.isContentEditable ||
+        ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(target?.tagName);
 
-    // Clean up the event listener when the component unmounts
-    return () => {
-      document.removeEventListener("keydown", handleKeyPress);
+      if (event.code !== "Space" || isTyping || isInteractive || !isActive) return;
+
+      event.preventDefault();
+      dispatch(playPause(!isPlaying));
     };
-  }, [handleKeyPress]);
+
+    document.addEventListener("keydown", handleKeyPress);
+    return () => document.removeEventListener("keydown", handleKeyPress);
+  }, [dispatch, isActive, isPlaying, isTyping]);
 
   const handlePlayPause = (e) => {
     e?.stopPropagation();
