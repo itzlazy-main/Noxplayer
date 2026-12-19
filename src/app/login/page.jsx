@@ -13,10 +13,7 @@ import { FaGoogle } from "react-icons/fa";
 const page = () => {
   const { status } = useSession();
   const dispatch = useDispatch();
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
+  const [formData, setFormData] = useState({ email: "", password: "" });
 
   const onchange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -31,11 +28,8 @@ const page = () => {
         email: formData.email,
         password: formData.password,
       });
-      if (!res.error) {
-        toast.success("Logged in successfully");
-      } else {
-        toast.error("Invalid credentials");
-      }
+      if (!res.error) toast.success("Logged in successfully");
+      else toast.error("Invalid credentials");
     } catch (error) {
       toast.error(error?.message);
     } finally {
@@ -43,93 +37,41 @@ const page = () => {
     }
   };
 
-  // redirect if user is authenticated
   if (status === "loading") {
-    return (
-      <div className=" w-screen h-screen flex justify-center items-center">
-        <span className="loader"></span>
-      </div>
-    );
+    return <div className="w-screen h-screen flex justify-center items-center"><span className="loader"></span></div>;
   }
-  if (status === "authenticated") {
-    redirect("/");
-  }
+  if (status === "authenticated") redirect("/");
+
   return (
-    <div className=" w-11/12 mx-auto mt-32 min-h-screen">
-      <div className=" flex justify-center items-center">
+    <div className="w-11/12 mx-auto mt-32 min-h-screen">
+      <div className="flex justify-center items-center">
         <div className="container flex justify-center flex-col items-center w-screen sm:w-[90vw] lg:w-1/2">
-          <h1 className=" text-4xl text-cyan-400 font-medium mb-8">Login</h1>
-          <form
-            onSubmit={handelSubmit}
-            className="text-white flex flex-col text-base lg:text-xl gap-2 font-medium"
-          >
-            <div className=" flex gap-4 items-end mb-3">
-              <label className=" mr-9 lg:mr-11" htmlFor="email">
-                Email
-              </label>
-              <input
-                onChange={onchange}
-                value={formData.email}
-                id="email"
-                name="email"
-                type="email"
-                placeholder="Email"
-                required
-                className=" appearance-none bg-black border-b border-white focus:outline-none text-base lg:text-lg"
-              />
+          <h1 className="text-4xl text-cyan-400 font-medium mb-8">Login</h1>
+          <form onSubmit={handelSubmit} className="text-white flex flex-col text-base lg:text-xl gap-2 font-medium">
+            <div className="flex gap-4 items-end mb-3">
+              <label className="mr-9 lg:mr-11" htmlFor="email">Email</label>
+              <input onChange={onchange} value={formData.email} id="email" name="email" type="email" placeholder="Email" required className="appearance-none bg-black border-b border-white focus:outline-none text-base lg:text-lg" />
             </div>
-            <div className=" flex gap-4 items-end">
-              <label className="" htmlFor="password">
-                Password
-              </label>
-              <input
-                onChange={onchange}
-                value={formData.password}
-                id="password"
-                name="password"
-                type="password"
-                placeholder="Password"
-                required
-                className=" appearance-none bg-black border-b border-white focus:outline-none text-base lg:text-lg"
-              />
+            <div className="flex gap-4 items-end">
+              <label htmlFor="password">Password</label>
+              <input onChange={onchange} value={formData.password} id="password" name="password" type="password" placeholder="Password" required className="appearance-none bg-black border-b border-white focus:outline-none text-base lg:text-lg" />
             </div>
-            <Link href={"/reset-password"}>
-              <p className=" text-xs text-[#00e6e6]">Forgot Password?</p>
-            </Link>
-            <div className=" w-full flex justify-center">
-              <button
-                type="submit"
-                className="relative inline-block px-4 py-2 font-medium group"
-              >
+            <div className="w-full flex justify-center">
+              <button type="submit" className="relative inline-block px-4 py-2 font-medium group">
                 <span className="absolute inset-0 w-full h-full transition duration-200 ease-out transform translate-x-1 translate-y-1 bg-cyan-500 group-hover:-translate-x-0 group-hover:-translate-y-0"></span>
                 <span className="absolute inset-0 w-full h-full bg-black border-2 border-white group-hover:bg-zinc-900"></span>
-                <span className="relative text-white group-hover:text-cyan-400">
-                  Login
-                </span>
+                <span className="relative text-white group-hover:text-cyan-400">Login</span>
               </button>
             </div>
-            <div className=" flex justify-center items-center">
-              <hr className=" w-1/2 mx-2 border-white" />
-              <p className=" text-xs text-white">or</p>
-              <hr className=" w-1/2 mx-2 border-white" />
+            <div className="flex justify-center items-center">
+              <hr className="w-1/2 mx-2 border-white" /><p className="text-xs text-white">or</p><hr className="w-1/2 mx-2 border-white" />
             </div>
-            <div className=" w-full flex justify-center">
-              <button
-                onClick={() => signIn("google")}
-                type="button"
-                className="flex items-center gap-[.7px] hover:border-[#00e6e6] justify-center px-4 py-2 group font-medium border-2 border-white rounded-sm"
-              >
-                <FaGoogle className=" group-hover:text-[#00e6e6]" />
-                Google
+            <div className="w-full flex justify-center">
+              <button onClick={() => signIn("google")} type="button" className="flex items-center gap-[.7px] hover:border-[#00e6e6] justify-center px-4 py-2 group font-medium border-2 border-white rounded-sm">
+                <FaGoogle className="group-hover:text-[#00e6e6]" />Google
               </button>
             </div>
-            <p className=" w-full flex justify-center gap-2">
-              Don't have an account?{" "}
-              <Link href={"/signup"} className=" text-cyan-400 font-semibold">
-                {" "}
-                Sign Up
-              </Link>
-            </p>
+            <p className="w-full flex justify-center gap-2">Don't have an account? <Link href="/signup" className="text-cyan-400 font-semibold">Sign Up</Link></p>
           </form>
         </div>
       </div>
