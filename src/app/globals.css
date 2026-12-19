@@ -1139,3 +1139,56 @@ html[data-theme="light"] .nox-theme-choice[aria-pressed="true"]{color:white}
 .nox-card-type{position:absolute;z-index:3;top:9px;right:9px;display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.24);color:#f5fff6;box-shadow:0 5px 16px rgba(0,0,0,.32);backdrop-filter:blur(12px);pointer-events:none}
 .nox-card-type--album{border-radius:50%;background:linear-gradient(145deg,rgba(15,20,17,.9),rgba(77,102,82,.82))}
 .nox-card-type--playlist{border-radius:9px;background:linear-gradient(145deg,rgba(26,105,57,.96),rgba(12,49,31,.92));transform:rotate(4deg)}
+
+
+/* Mobile layout repair — keep every surface inside the viewport */
+html,body{max-width:100%;overflow-x:clip}
+.nox-app-body{min-width:0}
+.nox-home,.nox-content,.nox-detail-page,.nox-search-page,.nox-library-page,.nox-settings-page,.nox-about-page,.nox-user-playlist{min-width:0;box-sizing:border-box}
+.nox-header{padding-top:env(safe-area-inset-top)}
+.nox-drawer{height:100vh;height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+.nox-drawer-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.nox-drawer-bottom{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+@media(max-width:760px){
+  .nox-home{padding:12px 0 calc(170px + env(safe-area-inset-bottom))!important}
+  .nox-hero-v2{width:calc(100% - 24px)!important;min-width:0;box-sizing:border-box}
+  .nox-hero-content-v2,.nox-hero-art-v2,.nox-cover-stage{min-width:0;max-width:100%}
+  .nox-hero-v2 .nox-hero-actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:9px!important}
+  .nox-hero-v2 .nox-primary-action,.nox-hero-v2 .nox-secondary-action{max-width:100%;justify-content:center;white-space:normal}
+  .nox-hero-footnote{max-width:100%;line-height:1.6}
+  .nox-content{width:calc(100% - 28px)!important;max-width:none!important}
+  .nox-section-intro-v2{align-items:flex-start!important}
+  .nox-section-intro-v2 h2{font-size:clamp(22px,6vw,30px)!important;line-height:1.15}
+  .nox-home .swiper{width:100%;max-width:100%;overflow:visible!important}
+  .nox-home .swiper-slide{width:clamp(138px,42vw,164px)!important;max-width:46vw;height:auto}
+  .nox-home .swiper-slide>div,.nox-home .swiper-slide>a{display:block;width:100%;min-width:0}
+  .nox-home .swiper-slide>div>div,.nox-home .swiper-slide>a>div{width:100%;min-width:0}
+  .nox-home .swiper-slide .relative.w-full{height:auto!important;aspect-ratio:1/1;overflow:hidden}
+  .nox-home .swiper-slide .relative.w-full>img{display:block;width:100%;height:100%;object-fit:cover}
+  .nox-home .swiper-slide p{max-width:100%;font-size:11px!important;line-height:1.4}
+  .nox-home .nox-chart-section{margin-top:34px}
+  .nox-home .nox-chart-section h2{font-size:25px!important}
+  .nox-chart-grid{max-height:none;overflow:visible;padding:0}
+  .nox-detail-page,.nox-search-shell{padding-bottom:calc(165px + env(safe-area-inset-bottom))!important}
+  .nox-user-playlist{padding-bottom:calc(165px + env(safe-area-inset-bottom))}
+  .nox-about-page{padding-bottom:calc(165px + env(safe-area-inset-bottom))}
+  .nox-home-footer{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  .nox-player{max-width:100vw;box-sizing:border-box}
+  .nox-player:not([class*="h-"]){min-height:68px;padding:8px 10px!important}
+  .nox-player img{max-width:48px;max-height:48px;object-fit:cover}
+}
+@media(max-width:390px){
+  .nox-header-inner{width:calc(100% - 18px)!important;gap:7px!important}
+  .nox-header-left{gap:7px!important}
+  .nox-brand-type strong{font-size:11px!important;letter-spacing:.09em!important}
+  .nox-brand-type small{font-size:6px!important}
+  .nox-brand-symbol{width:32px;height:32px}
+  .nox-header-actions{gap:5px!important}
+  .nox-icon-button{width:34px;height:34px}
+  .nox-hero-v2{padding-inline:16px!important}
+  .nox-hero-v2 h1{font-size:clamp(43px,13vw,56px)!important}
+  .nox-home .swiper-slide{width:clamp(132px,43vw,150px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .nox-home .swiper-slide,.nox-hero-v2,.nox-cover-tile{animation:none!important;transition:none!important}
+}
