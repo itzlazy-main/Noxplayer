@@ -1,189 +1,28 @@
 "use client";
 import React from "react";
-import { useSelector, useDispatch } from "react-redux";
-import {
-  setAutoOpenFullscreen,
-  setDefaultDownloadQuality,
-  setLyricsMode,
-  setSeparateLrcFile,
-} from "@/redux/features/settingsSlice";
+import {useSelector,useDispatch} from "react-redux";
+import {setAutoOpenFullscreen,setDefaultDownloadQuality,setLyricsMode,setSeparateLrcFile} from "@/redux/features/settingsSlice";
 import ToggleSwitch from "@/components/Settings/ToggleSwitch";
 import CustomSelect from "@/components/Settings/CustomSelect";
-
-const QUALITY_OPTIONS = [
-  { value: "ask", label: "Always ask" },
-  { value: 4, label: "320 kbps (HQ)" },
-  { value: 3, label: "160 kbps" },
-  { value: 2, label: "96 kbps" },
-  { value: 1, label: "48 kbps" },
-  { value: 0, label: "12 kbps" },
-];
-
-const LYRICS_OPTIONS = [
-  { value: "synced", label: "Synced (LRC)" },
-  { value: "plain", label: "Plain text (Unsynced)" },
-  { value: "none", label: "Do not embed" },
-];
-
-
-function ThemeModeControl() {
-  const [mode,setMode] = React.useState("dark");
-  React.useEffect(() => {
-    const saved = window.localStorage.getItem("nox-theme");
-    const initial = saved === "light" ? "light" : "dark";
-    setMode(initial);
-    document.documentElement.dataset.theme = initial;\n    document.documentElement.style.colorScheme = initial;
-  }, []);
-  const choose = (next) => {
-    setMode(next);
-    document.documentElement.dataset.theme = next;
-    window.localStorage.setItem("nox-theme", next);
-  };
-  return <div className="nox-theme-control" role="group" aria-label="Color theme">
-    <button type="button" className="nox-theme-choice" aria-pressed={mode === "light"} onClick={() => choose("light")}>☀ Light</button>
-    <button type="button" className="nox-theme-choice" aria-pressed={mode === "dark"} onClick={() => choose("dark")}>☾ Dark</button>
-  </div>;
+import {FiSun,FiMoon,FiMonitor,FiSliders,FiDownload,FiMusic,FiCheck} from "react-icons/fi";
+const QUALITY=[{value:"ask",label:"Always ask"},{value:4,label:"320 kbps (HQ)"},{value:3,label:"160 kbps"},{value:2,label:"96 kbps"},{value:1,label:"48 kbps"},{value:0,label:"12 kbps"}];
+const LYRICS=[{value:"synced",label:"Synced (LRC)"},{value:"plain",label:"Plain text (Unsynced)"},{value:"none",label:"Do not embed"}];
+function Appearance(){
+ const [mode,setMode]=React.useState("dark");
+ React.useEffect(()=>{const saved=localStorage.getItem("nox-theme")==="light"?"light":"dark";setMode(saved);document.documentElement.dataset.theme=saved;document.documentElement.style.colorScheme=saved;},[]);
+ const choose=(value)=>{setMode(value);document.documentElement.dataset.theme=value;document.documentElement.style.colorScheme=value;localStorage.setItem("nox-theme",value);window.dispatchEvent(new CustomEvent("nox-theme-change",{detail:value}));};
+ return <div className="nr-theme-picker" role="group" aria-label="Choose appearance"><button type="button" onClick={()=>choose("light")} aria-pressed={mode==="light"}><FiSun/> Light {mode==="light"&&<FiCheck/>}</button><button type="button" onClick={()=>choose("dark")} aria-pressed={mode==="dark"}><FiMoon/> Dark {mode==="dark"&&<FiCheck/>}</button></div>;
 }
-
-const SettingsPage = () => {
-  const dispatch = useDispatch();
-  const {
-    autoOpenFullscreen,
-    defaultDownloadQuality,
-    lyricsMode = "synced",
-    separateLrcFile = false,
-  } = useSelector(
-    (state) =>
-      state.settings || {
-        autoOpenFullscreen: false,
-        defaultDownloadQuality: "ask",
-        lyricsMode: "synced",
-        separateLrcFile: false,
-      }
-  );
-
-  const handleFullscreenToggle = (checked) => {
-    dispatch(setAutoOpenFullscreen(checked));
-  };
-
-  const handleQualityChange = (val) => {
-    dispatch(setDefaultDownloadQuality(val === "ask" ? "ask" : Number(val)));
-  };
-
-  const handleLyricsModeChange = (val) => {
-    dispatch(setLyricsMode(val));
-  };
-
-  const handleSeparateLrcToggle = (checked) => {
-    dispatch(setSeparateLrcFile(checked));
-  };
-
-  return (
-    <div className="nox-settings-page w-11/12 max-w-3xl mt-10 sm:mt-14 mx-auto text-white min-h-screen pb-32">
-      {/* Page Title */}
-      <div className="mb-8 border-b border-white/10 pb-6">
-        <span className="text-[10px] tracking-[.3em] font-bold text-[#9acba7]">PERSONALISE YOUR LISTENING</span><h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mt-3">
-          Settings
-        </h1>
-        <p className="text-sm text-gray-400 mt-1">
-          Manage playback behavior and download preferences
-        </p>
-      </div>
-
-      {/* Settings Card */}
-      <div className="nox-settings-card bg-[#101713] backdrop-blur-xl border border-white/10 rounded-[26px] shadow-xl p-5 sm:p-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-1">
-          <div className="space-y-1">
-            <h2 className="text-base font-medium text-white">Appearance</h2>
-            <p className="text-xs sm:text-sm text-gray-400">Choose the look of NOXPLAYER across every page</p>
-          </div>
-          <ThemeModeControl />
-        </div>
-        <div className="h-px bg-white/10" />
-        {/* Auto-open Fullscreen Player */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-1">
-          <div className="space-y-1">
-            <h2 className="text-base font-medium text-white">
-              Auto-open fullscreen player
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-400">
-              Automatically expand player when a song starts playing
-            </p>
-          </div>
-          <div className="flex-shrink-0 self-end sm:self-center">
-            <ToggleSwitch
-              checked={Boolean(autoOpenFullscreen)}
-              onChange={handleFullscreenToggle}
-              label="Auto-open fullscreen player"
-            />
-          </div>
-        </div>
-
-        <div className="h-px bg-white/10" />
-
-        {/* Default Download Quality */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-1">
-          <div className="space-y-1">
-            <h2 className="text-base font-medium text-white">
-              Default download quality
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-400">
-              Preferred bitrate for audio downloads
-            </p>
-          </div>
-          <div className="flex-shrink-0 self-start sm:self-center">
-            <CustomSelect
-              value={defaultDownloadQuality ?? "ask"}
-              onChange={handleQualityChange}
-              options={QUALITY_OPTIONS}
-            />
-          </div>
-        </div>
-
-        <div className="h-px bg-white/10" />
-
-        {/* Embed Lyrics */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-1">
-          <div className="space-y-1">
-            <h2 className="text-base font-medium text-white">
-              Embed lyrics in downloads
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-400">
-              Embed synced or plain lyrics into downloaded audio files
-            </p>
-          </div>
-          <div className="flex-shrink-0 self-start sm:self-center">
-            <CustomSelect
-              value={lyricsMode ?? "synced"}
-              onChange={handleLyricsModeChange}
-              options={LYRICS_OPTIONS}
-            />
-          </div>
-        </div>
-
-        <div className="h-px bg-white/10" />
-
-        {/* Save Separate .lrc File */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-1">
-          <div className="space-y-1">
-            <h2 className="text-base font-medium text-white">
-              Save separate lyric file (.lrc)
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-400">
-              Download a matching .lrc file alongside the song for external players
-            </p>
-          </div>
-          <div className="flex-shrink-0 self-end sm:self-center">
-            <ToggleSwitch
-              checked={Boolean(separateLrcFile)}
-              onChange={handleSeparateLrcToggle}
-              label="Save separate lyric file (.lrc)"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-export default SettingsPage;
+export default function SettingsPage(){
+ const dispatch=useDispatch();const s=useSelector(state=>state.settings||{});
+ const row=(icon,title,desc,control)=><div className="nr-setting-row"><span className="nr-setting-icon">{icon}</span><div className="nr-setting-copy"><b>{title}</b><p>{desc}</p></div><div className="nr-setting-control">{control}</div></div>;
+ return <main className="nr-settings"><header className="nr-settings-heading"><span className="nr-label">MAKE IT YOURS / PREFERENCES</span><h1>Settings<span>.</span></h1><p>Shape the way NOXPLAYER looks, sounds and behaves.</p></header>
+  <section className="nr-settings-panel"><div className="nr-panel-title"><div><span className="nr-label">01 — EXPERIENCE</span><h2>Appearance</h2></div><FiMonitor/></div>{row(<FiSun/>,"Colour theme","Choose the look used throughout the app.",<Appearance/>)}</section>
+  <section className="nr-settings-panel"><div className="nr-panel-title"><div><span className="nr-label">02 — PLAYBACK</span><h2>Listening preferences</h2></div><FiSliders/></div>
+   {row(<FiMusic/>,"Auto-open fullscreen player","Expand the player when a track starts.",<ToggleSwitch checked={Boolean(s.autoOpenFullscreen)} onChange={v=>dispatch(setAutoOpenFullscreen(v))} label="Auto-open fullscreen player"/>)}
+   {row(<FiDownload/>,"Download quality","Choose your preferred audio bitrate.",<CustomSelect value={s.defaultDownloadQuality??"ask"} onChange={v=>dispatch(setDefaultDownloadQuality(v==="ask"?"ask":Number(v)))} options={QUALITY}/>)}
+   {row(<FiMusic/>,"Embedded lyrics","Choose the lyric format saved with downloads.",<CustomSelect value={s.lyricsMode??"synced"} onChange={v=>dispatch(setLyricsMode(v))} options={LYRICS}/>)}
+   {row(<FiDownload/>,"Separate LRC file","Save a matching lyric file beside each download.",<ToggleSwitch checked={Boolean(s.separateLrcFile)} onChange={v=>dispatch(setSeparateLrcFile(v))} label="Save separate lyric file"/> )}
+  </section><p className="nr-settings-note">Your appearance preference is saved on this device.</p>
+ </main>;
+}
