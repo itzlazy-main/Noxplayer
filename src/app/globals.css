@@ -1358,3 +1358,22 @@ html[data-theme="light"] .nox-player{background:rgba(255,255,250,.94)!important}
 .nr-drawer-foot{flex-shrink:0;padding:13px 20px 20px;border-top:1px solid var(--nr-line);background:var(--nr-panel)}.nr-drawer-foot>div{display:flex;gap:20px;padding:12px 3px 0}
 .nr-drawer-foot a{display:flex;align-items:center;gap:7px;color:var(--nr-muted);font-size:10px;text-decoration:none}.nr-drawer-foot a:hover{color:var(--nr-accent)}
 @media(max-width:650px){.nr-drawer-head{height:68px}.nr-drawer-scroll{padding:18px 16px}.nr-drawer-foot{padding-bottom:max(16px,env(safe-area-inset-bottom))}}
+
+/* Secondary discovery, collection and detail routes use the same rebuilt tokens. */
+.nox-library-page,.nox-search-page,.nox-detail-page,.nox-about-page,.nox-user-playlist{color:var(--nr-ink)!important;padding-bottom:150px}
+.nox-library-page h1,.nox-library-page h2,.nox-search-page h1,.nox-search-page h2,.nox-detail-page h1,.nox-detail-page h2,.nox-about-page h1,.nox-about-page h2,.nox-user-playlist h1{color:var(--nr-ink)!important}
+.nox-library-page p,.nox-search-page p,.nox-detail-page p,.nox-about-page p,.nox-user-playlist p{color:var(--nr-muted)!important}
+.nox-library-page>div:first-child,.nox-search-heading,.nox-detail-page>div:first-child,.nox-about-hero,.nox-user-playlist-hero{background:var(--nr-panel)!important;border:1px solid var(--nr-line)!important;border-radius:4px!important;box-shadow:var(--nr-shadow)!important}
+.nox-library-page .nox-empty-state,.nox-playlist-empty-state{background:var(--nr-panel)!important;border:1px solid var(--nr-line)!important;color:var(--nr-ink)!important}
+.nox-search-section>h2,.nox-detail-page>div>h2{color:var(--nr-ink)!important}
+.nox-search-section .group,.nox-detail-page .group{border-color:var(--nr-line)!important}
+.nox-search-section .group:hover,.nox-detail-page .group:hover{background:var(--nr-panel)!important}
+.nox-search-section .group p,.nox-detail-page .group p{color:var(--nr-ink)!important}
+.nox-search-heading h1 em,.nox-about-hero h1 em{color:var(--nr-accent)!important}
+.nox-about-feature{border-color:var(--nr-line)!important}.nox-about-feature h3{color:var(--nr-ink)!important}.nox-about-feature p{color:var(--nr-muted)!important}
+.nox-about-cta{background:var(--nr-accent)!important;color:var(--nr-accent-ink)!important}
+.nox-detail-page img{box-shadow:var(--nr-shadow)}
+.nox-detail-page .text-gray-100,.nox-detail-page .text-gray-200,.nox-search-page .text-gray-200{color:var(--nr-ink)!important}
+.nox-detail-page .text-gray-300,.nox-search-page .text-gray-400{color:var(--nr-muted)!important}
+html[data-theme="light"] .nox-library-page>div:first-child,html[data-theme="light"] .nox-search-heading,html[data-theme="light"] .nox-detail-page>div:first-child,html[data-theme="light"] .nox-about-hero{background:var(--nr-panel)!important}
+@media(max-width:650px){.nox-library-page,.nox-search-page,.nox-detail-page,.nox-about-page,.nox-user-playlist{padding-bottom:170px}.nox-detail-page{margin-top:24px!important}.nox-detail-page>div:first-child{padding:18px}.nox-detail-page>div:first-child img{width:min(70vw,260px);height:auto}.nox-library-page{width:calc(100% - 28px)!important}.nox-search-shell{width:calc(100% - 28px)!important;margin-top:25px!important}}
