@@ -33,7 +33,7 @@ export default function SignupPage(){
   <section className="nox-auth-v2-panel">
    <div className="nox-auth-v2-panel-top"><Link href="/" className="nox-auth-v2-back"><FiArrowLeft/> Back to home</Link><span>ALREADY A MEMBER? <Link href="/login">SIGN IN <FiArrowUpRight/></Link></span></div>
    <div className="nox-auth-v2-form-wrap">
-    <div className="nox-auth-v2-heading"><span className="nox-auth-v2-step">JOIN THE LISTENING ROOM / 02</span><h2>Create<br/>account<span>.</span></h2><p>Three details. Then you're in.</p></div>
+    <div className="nox-auth-v2-heading"><span className="nox-auth-v2-step">JOIN THE LISTENING ROOM / 02</span><h2>Create<br/>account<span>.</span></h2><p>Three details. Then you&apos;re in.</p></div>
     <form className="nox-auth-v2-form" onSubmit={submit}>
      <label htmlFor="signup-name">USERNAME</label><div className="nox-auth-v2-input"><FiUser/><input id="signup-name" name="userName" type="text" autoComplete="username" placeholder="Choose a username" value={form.userName} onChange={e=>setForm({...form,userName:e.target.value})} required/></div>
      <label htmlFor="signup-email">EMAIL ADDRESS</label><div className="nox-auth-v2-input"><FiMail/><input id="signup-email" name="email" type="email" autoComplete="email" placeholder="name@example.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/></div>
