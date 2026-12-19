@@ -1759,3 +1759,20 @@ body .fixed.bottom-0.left-0.right-0{background:color-mix(in srgb,var(--nox-surfa
     font-size: 43px !important;
   }
 }
+
+/* Search UI patterns adapted from MIT-licensed Spring Music Player.
+   Copyright (c) 2024 Satyam Rathor; see THIRD_PARTY_NOTICES.md. */
+.nox-search-filters{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 4px;padding:5px 0}
+.nox-search-filter{min-height:39px;padding:0 17px;border:1px solid var(--nr-line);border-radius:999px;background:var(--nr-panel);color:var(--nr-muted);font-size:11px;font-weight:800;letter-spacing:.02em;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.nox-search-filter:hover{border-color:var(--nr-accent);color:var(--nr-ink);transform:translateY(-1px)}
+.nox-search-filter.is-active{border-color:var(--nr-accent);background:var(--nr-accent);color:var(--nr-accent-ink);box-shadow:0 5px 18px color-mix(in srgb,var(--nr-accent) 18%,transparent)}
+.nox-search-content[data-active-filter="songs"] [data-search-category]:not([data-search-category="songs"]),
+.nox-search-content[data-active-filter="albums"] [data-search-category]:not([data-search-category="albums"]),
+.nox-search-content[data-active-filter="artists"] [data-search-category]:not([data-search-category="artists"]),
+.nox-search-content[data-active-filter="playlists"] [data-search-category]:not([data-search-category="playlists"]){display:none!important}
+.nox-search-form{box-sizing:border-box;min-width:0}
+.nox-search-form input{min-width:0;flex:1}
+.nox-search-mobile-trigger,.nox-search-form button{cursor:pointer}
+.nox-search-form button:focus-visible,.nox-search-mobile-trigger:focus-visible,.nox-search-filter:focus-visible{outline:2px solid var(--nr-accent);outline-offset:3px}
+@media(max-width:980px){.nr-header-tools .nox-search-wrap{min-width:0}.nr-header-tools .nox-search-form{width:clamp(180px,30vw,290px)!important}}
+@media(max-width:650px){.nox-search-filters{gap:7px;overflow-x:auto;flex-wrap:nowrap;padding:6px 1px 12px;scrollbar-width:none}.nox-search-filters::-webkit-scrollbar{display:none}.nox-search-filter{flex:0 0 auto;min-height:37px;padding:0 14px}.nox-search-wrap.is-open{width:100%;box-sizing:border-box}.nox-search-wrap.is-open .nox-search-form{box-sizing:border-box;max-width:100%}}
