@@ -33,7 +33,7 @@ export default function ForgotPasswordPage() {
       }
 
       setSent(true);
-      toast.success("Password reset email sent.");
+      toast.success("If the address is registered, check your inbox.");
     } catch (error) {
       toast.error(error?.message || "Unable to send a reset email. Try again.");
     } finally {
