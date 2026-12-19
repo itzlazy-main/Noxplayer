@@ -18,7 +18,7 @@ export default function Home({initialData=null}){
  const dispatch=useDispatch(),{activeSong,isPlaying}=useSelector(s=>s.player),{languages}=useSelector(s=>s.languages);
  const fetched=useRef(initialData?"english":null);
  useEffect(()=>{const h=new Date().getHours();setGreeting(h<12?"A fresh start, a fresh sound.":h<18?"Find your afternoon rhythm.":"Let the evening play.");},[]);
- const load=async(force=false)=>{const key=(Array.isArray(languages)?languages:[]).join(",");if(!force&&fetched.current===key&&data)return;fetched.current=key;setLoading(true);setError(false);dispatch(setProgress(70));try{const result=await homePageData(languages);setData(result||null);setError(!result)}catch{setData(null);setError(true)}finally{setLoading(false);dispatch(setProgress(100)}};
+ const load=async(force=false)=>{const key=(Array.isArray(languages)?languages:[]).join(",");if(!force&&fetched.current===key&&data)return;fetched.current=key;setLoading(true);setError(false);dispatch(setProgress(70));try{const result=await homePageData(languages);setData(result||null);setError(!result)}catch{setData(null);setError(true)}finally{setLoading(false);dispatch(setProgress(100))}};
  useEffect(()=>{load()},[languages]);
  const songs=Array.isArray(data?.trending?.songs)?data.trending.songs:[],albums=Array.isArray(data?.trending?.albums)?data.trending.albums:[],charts=Array.isArray(data?.charts)?data.charts:[],fresh=Array.isArray(data?.albums)?data.albums:[],playlists=Array.isArray(data?.playlists)?data.playlists:[];
  const covers=[...songs,...albums].slice(0,4);
