@@ -6,6 +6,7 @@ import { FiClock, FiX } from "react-icons/fi";
 import { playPause } from "@/redux/features/playerSlice";
 
 const PRESETS = [5, 10, 15, 30, 45, 60];
+const currentTimeMs = () => Date.now();
 
 export default function SleepTimer({ appTime = 0, duration = 0, activeSongId }) {
   const dispatch = useDispatch();
@@ -13,11 +14,12 @@ export default function SleepTimer({ appTime = 0, duration = 0, activeSongId }) 
   const [endsAt, setEndsAt] = useState(null);
   const [endOfTrack, setEndOfTrack] = useState(false);
   const [endTrackSongId, setEndTrackSongId] = useState(null);
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(0);
 
   useEffect(() => {
+    setNow(currentTimeMs());
     if (!endsAt) return undefined;
-    const interval = window.setInterval(() => setNow(Date.now()), 1000);
+    const interval = window.setInterval(() => setNow(currentTimeMs()), 1000);
     return () => window.clearInterval(interval);
   }, [endsAt]);
 
@@ -48,8 +50,9 @@ export default function SleepTimer({ appTime = 0, duration = 0, activeSongId }) 
   const startTimer = (minutes) => {
     setEndOfTrack(false);
     setEndTrackSongId(null);
-    setEndsAt(Date.now() + minutes * 60 * 1000);
-    setNow(Date.now());
+    const timestamp = currentTimeMs();
+    setEndsAt(timestamp + minutes * 60 * 1000);
+    setNow(timestamp);
     setOpen(false);
   };
 
