@@ -1377,3 +1377,61 @@ html[data-theme="light"] .nox-player{background:rgba(255,255,250,.94)!important}
 .nox-detail-page .text-gray-300,.nox-search-page .text-gray-400{color:var(--nr-muted)!important}
 html[data-theme="light"] .nox-library-page>div:first-child,html[data-theme="light"] .nox-search-heading,html[data-theme="light"] .nox-detail-page>div:first-child,html[data-theme="light"] .nox-about-hero{background:var(--nr-panel)!important}
 @media(max-width:650px){.nox-library-page,.nox-search-page,.nox-detail-page,.nox-about-page,.nox-user-playlist{padding-bottom:170px}.nox-detail-page{margin-top:24px!important}.nox-detail-page>div:first-child{padding:18px}.nox-detail-page>div:first-child img{width:min(70vw,260px);height:auto}.nox-library-page{width:calc(100% - 28px)!important}.nox-search-shell{width:calc(100% - 28px)!important;margin-top:25px!important}}
+
+
+/* Limited-time Christmas edition: active Dec 19, 2026 through Jan 2, 2027 */
+html[data-holiday="christmas"]{
+ --nr-accent:#c5dfc5;
+ --nr-accent-ink:#102016;
+ --nr-line:rgba(205,225,205,.19);
+}
+html[data-holiday="christmas"] .nr-logo-mark{
+ background:linear-gradient(145deg,#e8f0df,#a9c9a9)!important;
+ color:#173522!important;
+ box-shadow:0 5px 20px rgba(174,211,184,.2);
+}
+html[data-holiday="christmas"] .nr-hero{
+ background:
+  radial-gradient(circle at 82% 18%,rgba(180,52,62,.17),transparent 23%),
+  linear-gradient(115deg,#142219 0%,#101b15 55%,#20251b 100%)!important;
+ border-color:rgba(190,215,190,.24)!important;
+}
+html[data-holiday="christmas"] .nr-hero:after{
+ content:"✦  MERRY CHRISTMAS  ✦";
+ position:absolute;right:28px;top:24px;
+ color:#d7e7d2;font-size:9px;font-weight:800;letter-spacing:.2em;
+ opacity:.8;
+}
+html[data-holiday="christmas"] .nr-art-stamp{
+ background:#a52e3c!important;color:#fff8ed!important;
+ box-shadow:0 8px 30px rgba(130,25,40,.28);
+}
+html[data-holiday="christmas"] .nr-art-stamp i{color:#f1d9a8!important}
+html[data-holiday="christmas"] .nr-button-primary{
+ background:linear-gradient(110deg,#d9e8d1,#a8c9ad)!important;
+ color:#102016!important;
+}
+.nr-holiday-tag{
+ display:inline-flex;align-items:center;gap:5px;margin-left:9px;
+ padding:6px 8px;border:1px solid rgba(186,215,190,.2);
+ border-radius:999px;background:rgba(153,43,57,.13);
+ color:#c8dfca;font-size:8px;font-weight:850;letter-spacing:.12em;
+ white-space:nowrap;
+}
+.nr-snow-layer{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none}
+.nr-snow-layer i{
+ position:absolute;top:-12px;left:var(--snow-x);width:var(--snow-size);height:var(--snow-size);
+ border-radius:50%;background:rgba(235,246,238,.78);filter:blur(.25px);
+ animation:nr-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+@keyframes nr-snow-fall{
+ 0%{transform:translate3d(0,-15px,0);opacity:0}
+ 10%{opacity:.8}
+ 90%{opacity:.7}
+ 100%{transform:translate3d(28px,110vh,0);opacity:0}
+}
+@media(max-width:650px){
+ html[data-holiday="christmas"] .nr-hero:after{top:14px;right:17px;font-size:7px}
+ .nr-holiday-tag{font-size:7px;padding:5px 6px;margin-left:4px}
+}
+@media(prefers-reduced-motion:reduce){.nr-snow-layer{display:none!important}}
