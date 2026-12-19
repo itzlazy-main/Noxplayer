@@ -1986,3 +1986,7 @@ html[data-theme="light"] .nox-auth-v2-panel{background:#f3f2eb}
   .nr-cover,.nr-button,.nr-section .swiper-slide>*,
   .nox-search-form,.nox-notice-panel{transition:none!important;animation:none!important}
 }
+
+
+/* Custom NOXPLAYER wordmark */
+.nr-logo-word-accent{color:var(--nr-accent);font-weight:900;letter-spacing:.08em}
