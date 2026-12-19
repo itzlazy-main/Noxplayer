@@ -7,11 +7,12 @@ import { playPause } from "@/redux/features/playerSlice";
 
 const PRESETS = [5, 10, 15, 30, 45, 60];
 
-export default function SleepTimer({ appTime = 0, duration = 0 }) {
+export default function SleepTimer({ appTime = 0, duration = 0, activeSongId }) {
   const dispatch = useDispatch();
   const [open, setOpen] = useState(false);
   const [endsAt, setEndsAt] = useState(null);
   const [endOfTrack, setEndOfTrack] = useState(false);
+  const [endTrackSongId, setEndTrackSongId] = useState(null);
   const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
@@ -27,10 +28,17 @@ export default function SleepTimer({ appTime = 0, duration = 0 }) {
   }, [dispatch, endsAt, now]);
 
   useEffect(() => {
-    if (!endOfTrack || !duration || appTime < duration - 0.35) return;
+    if (!endOfTrack) return;
+    if (endTrackSongId && activeSongId !== endTrackSongId) {
+      setEndOfTrack(false);
+      setEndTrackSongId(null);
+      return;
+    }
+    if (!duration || appTime < duration - 0.35) return;
     dispatch(playPause(false));
     setEndOfTrack(false);
-  }, [appTime, dispatch, duration, endOfTrack]);
+    setEndTrackSongId(null);
+  }, [activeSongId, appTime, dispatch, duration, endOfTrack, endTrackSongId]);
 
   const remaining = useMemo(() => endsAt ? Math.max(0, Math.ceil((endsAt - now) / 1000)) : 0, [endsAt, now]);
   const label = endsAt
@@ -39,6 +47,7 @@ export default function SleepTimer({ appTime = 0, duration = 0 }) {
 
   const startTimer = (minutes) => {
     setEndOfTrack(false);
+    setEndTrackSongId(null);
     setEndsAt(Date.now() + minutes * 60 * 1000);
     setNow(Date.now());
     setOpen(false);
@@ -47,6 +56,7 @@ export default function SleepTimer({ appTime = 0, duration = 0 }) {
   const stopTimer = () => {
     setEndsAt(null);
     setEndOfTrack(false);
+    setEndTrackSongId(null);
     setOpen(false);
   };
 
@@ -78,7 +88,7 @@ export default function SleepTimer({ appTime = 0, duration = 0 }) {
           </div>
           <button
             type="button"
-            onClick={() => { setEndsAt(null); setEndOfTrack(true); setOpen(false); }}
+            onClick={() => { setEndsAt(null); setEndOfTrack(true); setEndTrackSongId(activeSongId || null); setOpen(false); }}
             className="mt-2 w-full rounded-lg border border-white/10 px-3 py-2 text-xs text-white/80 hover:bg-white/10"
           >
             At the end of this track
