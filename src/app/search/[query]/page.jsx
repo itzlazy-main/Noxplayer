@@ -112,7 +112,7 @@ const page = ({ params }) => {
   return (
     <main className="nox-search-page">
       <div className="nox-search-shell w-11/12 m-auto mt-16">
-        <div className="nox-search-content mt-10 text-gray-200" data-active-filter={activeFilter}>
+        <div className="nox-search-content mt-10 text-gray-200" data-active-filter={activeFilter.toLowerCase()}>
           <header className="nox-search-heading">
             <span className="nox-section-label">DISCOVER SOMETHING NEW</span>
             <h1>Results for <em>“{decodeURIComponent(query || "").replaceAll("%20", " ")}”</em></h1>
