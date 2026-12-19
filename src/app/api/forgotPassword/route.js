@@ -91,79 +91,84 @@ export async function POST(request) {
 
 
 
-// Reset password
+// Reset password. The conditional update makes each reset token single-use.
 export async function PUT(request) {
-    const {token, password, confirmPassword} = await request.json();
-    if (!token || !password || !confirmPassword) {
-        return NextResponse.json(
-            {
-                success: false,
-                message: "Please fill all the fields",
-                data: null
-            },
-            { status: 400 }
-        );
-    }
     try {
-        // Check if token is valid
-        await dbConnect();
-        const checkToken = await User.findOne({ resetPasswordToken: token, resetPasswordExpires: { $gt: Date.now() } });
-        if (!checkToken) {
+        const body = await request.json();
+        const token = typeof body?.token === "string" ? body.token.trim() : "";
+        const password = typeof body?.password === "string" ? body.password : "";
+        const confirmPassword = typeof body?.confirmPassword === "string" ? body.confirmPassword : "";
+
+        if (!token || !password || !confirmPassword) {
             return NextResponse.json(
-                {
-                    success: false,
-                    message: "Token expired",
-                    data: null
-                },
-                { status: 401 }
-            );
-        }
-        // Check if password and confirm password are same
-        if (password !== confirmPassword) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Password and confirm password are not same",
-                    data: null
-                },
+                { success: false, message: "Please fill all the fields", data: null },
                 { status: 400 }
             );
         }
-        // Hash password
-        const hashedPassword = await bcrypt.hash(password, 10);
-        // Update password
-        const updatedUser = await User.findByIdAndUpdate(checkToken._id, {
-            password: hashedPassword,
-            resetPasswordToken: null,
-            resetPasswordExpires: null
-        }, { new: true });
-        if (!updatedUser) {
+        if (!/^[a-f0-9]{40}$/i.test(token)) {
             return NextResponse.json(
-                {
-                    success: false,
-                    message: "User not found",
-                    data: null
-                },
-                { status: 404 }
+                { success: false, message: "This reset link is invalid or has expired.", data: null },
+                { status: 400 }
             );
         }
-        return NextResponse.json(
+        if (password.length < 8) {
+            return NextResponse.json(
+                { success: false, message: "Password must be at least 8 characters.", data: null },
+                { status: 400 }
+            );
+        }
+        if (password !== confirmPassword) {
+            return NextResponse.json(
+                { success: false, message: "Passwords do not match.", data: null },
+                { status: 400 }
+            );
+        }
+
+        await dbConnect();
+        const user = await User.findOne({
+            resetPasswordToken: token,
+            resetPasswordExpires: { $gt: new Date() },
+        }).select("_id");
+
+        if (!user) {
+            return NextResponse.json(
+                { success: false, message: "This reset link is invalid or has expired.", data: null },
+                { status: 401 }
+            );
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 12);
+        const result = await User.updateOne(
             {
-                success: true,
-                message: "Password updated successfully",
-                data: null
+                _id: user._id,
+                resetPasswordToken: token,
+                resetPasswordExpires: { $gt: new Date() },
+            },
+            {
+                $set: {
+                    password: hashedPassword,
+                    resetPasswordToken: null,
+                    resetPasswordExpires: null,
+                },
             }
         );
-        
-    }
-    catch (e) {
-        console.error('Reset password error', e);
+
+        if (!result.modifiedCount) {
+            return NextResponse.json(
+                { success: false, message: "This reset link is invalid or has expired.", data: null },
+                { status: 401 }
+            );
+        }
+
+        return NextResponse.json({
+            success: true,
+            message: "Password updated successfully",
+            data: null,
+        });
+    } catch (error) {
+        console.error("Reset password error:", error);
         return NextResponse.json(
-            {
-                success: false,
-                message: "Something went wrong",
-                data: null
-            },
+            { success: false, message: "Something went wrong. Please try again.", data: null },
             { status: 500 }
         );
     }
