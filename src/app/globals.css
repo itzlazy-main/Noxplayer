@@ -1636,3 +1636,13 @@ body .fixed.bottom-0.left-0.right-0{background:color-mix(in srgb,var(--nox-surfa
  .nox-notice-panel{border-radius:17px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.nox-status-page{width:min(760px,calc(100% - 40px));min-height:62vh;margin:50px auto 150px;padding:clamp(30px,6vw,72px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border:1px solid var(--nox-border);border-radius:26px;background:radial-gradient(circle at 88% 10%,color-mix(in srgb,var(--nox-accent) 10%,transparent),transparent 36%),var(--nox-surface);color:var(--nox-text);box-shadow:0 24px 80px rgba(0,0,0,.13)}
+.nox-status-icon{width:54px;height:54px;display:grid;place-items:center;margin-bottom:30px;border:1px solid var(--nox-border);border-radius:17px;background:var(--nox-raised);color:var(--nox-accent);font-size:23px}
+.nox-status-page h1{margin:15px 0 12px;color:var(--nox-text);font:700 clamp(54px,9vw,92px)/.9 var(--font-display);letter-spacing:-.085em}
+.nox-status-page h1 span{color:var(--nox-accent)}.nox-status-page h2{color:var(--nox-text);font:650 20px var(--font-display)}
+.nox-status-page>p{max-width:430px;color:var(--nox-muted);font-size:13px;line-height:1.8}
+.nox-status-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+.nox-status-actions a,.nox-status-actions button{min-height:45px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 17px;border:1px solid var(--nox-border);border-radius:999px;background:var(--nox-raised);color:var(--nox-text);font-size:11px;font-weight:800;text-decoration:none}
+.nox-status-actions a:first-child,.nox-status-actions button{border-color:transparent;background:var(--nox-accent);color:var(--nox-accent-ink)}
+@media(max-width:600px){.nox-status-page{min-height:55vh;margin:25px auto 150px;padding:30px 23px;border-radius:20px}}
