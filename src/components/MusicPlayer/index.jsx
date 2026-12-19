@@ -44,7 +44,7 @@ const MusicPlayer = () => {
   const [seekTime, setSeekTime] = useState(0);
   const [appTime, setAppTime] = useState(0);
   const [volume, setVolume] = useState(0.8);
-  const [repeat, setRepeat] = useState(false);
+  const [repeat, setRepeat] = useState("all");
   const [shuffle, setShuffle] = useState(false);
   const [favouriteSongs, setFavouriteSongs] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -63,7 +63,7 @@ const MusicPlayer = () => {
       }
       const savedRepeat = localStorage.getItem("playerRepeat");
       if (savedRepeat !== null) {
-        setRepeat(savedRepeat === "true");
+        setRepeat(["all", "one", "off"].includes(savedRepeat) ? savedRepeat : savedRepeat === "true" ? "one" : "all");
       }
       const savedShuffle = localStorage.getItem("playerShuffle");
       if (savedShuffle !== null) {
@@ -87,12 +87,13 @@ const MusicPlayer = () => {
   const handleSetRepeat = (valOrFn) => {
     setRepeat((prev) => {
       const nextVal = typeof valOrFn === "function" ? valOrFn(prev) : valOrFn;
+      const safeMode = ["all", "one", "off"].includes(nextVal) ? nextVal : "all";
       try {
-        localStorage.setItem("playerRepeat", String(nextVal));
+        localStorage.setItem("playerRepeat", safeMode);
       } catch (e) {
         // ignore
       }
-      return nextVal;
+      return safeMode;
     });
   };
 
@@ -188,34 +189,40 @@ const MusicPlayer = () => {
     return () => document.removeEventListener("keydown", handleKeyPress);
   }, [dispatch, isActive, isPlaying, isTyping]);
 
-  const handlePlayPause = (e) => {
-    e?.stopPropagation();
+  const handlePlayPause = (e, forcedState) => {
+    e?.stopPropagation?.();
     if (!isActive) return;
-
-    if (isPlaying) {
-      dispatch(playPause(false));
-    } else {
-      dispatch(playPause(true));
-    }
+    dispatch(playPause(typeof forcedState === "boolean" ? forcedState : !isPlaying));
   };
 
   const handleNextSong = (e) => {
-    e?.stopPropagation();
+    e?.stopPropagation?.();
+    if (!currentSongs?.length) return;
     dispatch(playPause(false));
 
-    if (!shuffle) {
-      dispatch(nextSong((currentIndex + 1) % currentSongs.length));
-    } else {
-      dispatch(nextSong(Math.floor(Math.random() * currentSongs.length)));
+    let nextIndex = (currentIndex + 1) % currentSongs.length;
+    if (shuffle && currentSongs.length > 1) {
+      const choices = currentSongs.map((_, index) => index).filter((index) => index !== currentIndex);
+      nextIndex = choices[Math.floor(Math.random() * choices.length)];
     }
+    dispatch(nextSong(nextIndex));
+  };
+
+  const handleTrackEnded = () => {
+    if (repeat === "off" && !shuffle && currentIndex >= currentSongs.length - 1) {
+      dispatch(playPause(false));
+      return;
+    }
+    handleNextSong();
   };
 
   const handlePrevSong = (e) => {
     e?.stopPropagation();
     if (currentIndex === 0) {
       dispatch(prevSong(currentSongs.length - 1));
-    } else if (shuffle) {
-      dispatch(prevSong(Math.floor(Math.random() * currentSongs.length)));
+    } else if (shuffle && currentSongs.length > 1) {
+      const choices = currentSongs.map((_, index) => index).filter((index) => index !== currentIndex);
+      dispatch(prevSong(choices[Math.floor(Math.random() * choices.length)]));
     } else {
       dispatch(prevSong(currentIndex - 1));
     }
@@ -459,9 +466,9 @@ const MusicPlayer = () => {
         volume={volume}
         isPlaying={isPlaying}
         seekTime={seekTime}
-        repeat={repeat}
+        repeat={repeat === "one"}
         currentIndex={currentIndex}
-        onEnded={handleNextSong}
+        onEnded={handleTrackEnded}
         handlePlayPause={handlePlayPause}
         handleNextSong={handleNextSong}
         handlePrevSong={handlePrevSong}
