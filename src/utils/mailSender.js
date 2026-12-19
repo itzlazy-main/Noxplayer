@@ -1,32 +1,32 @@
-const nodemailer = require("nodemailer");
+import nodemailer from "nodemailer";
 
+const mailSender = async (email, subject, html) => {
+  const { MAIL_HOST, MAIL_USER, MAIL_PASS } = process.env;
+  if (!MAIL_HOST || !MAIL_USER || !MAIL_PASS) {
+    console.error("Mail delivery is not configured.");
+    return null;
+  }
 
-const mailSender = async (email, title, body) => {
-    try{
-            let transporter = nodemailer.createTransport({
-                host:process.env.MAIL_HOST,
-                port: 587,
-                auth:{
-                    user: process.env.MAIL_USER,
-                    pass: process.env.MAIL_PASS,
-                }
-            })
+  try {
+    const transporter = nodemailer.createTransport({
+      host: MAIL_HOST,
+      port: 587,
+      secure: false,
+      auth: { user: MAIL_USER, pass: MAIL_PASS },
+    });
 
+    const info = await transporter.sendMail({
+      from: `"NOXPLAYER" <${MAIL_USER}>`,
+      to: email,
+      subject,
+      html,
+    });
 
-            let info = await transporter.sendMail({
-                from: `"Hayasaka" <${process.env.MAIL_USER}>`,
-                to:`${email}`,
-                subject: `${title}`,
-                html: `${body}`,
-            })
-            console.log(info);
-            return info;
-    }
-    catch(error) {
-        console.log(error.message);
-        return error;
-    }
-}
+    return info;
+  } catch (error) {
+    console.error("Mail delivery failed:", error?.message || error);
+    return null;
+  }
+};
 
 export default mailSender;
-
