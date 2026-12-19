@@ -1,7 +1,7 @@
 "use client";
 import React,{useState} from "react";
 import Link from "next/link";
-import {signIn,useSession} from "next-auth/react";
+import {signIn,useSession,getSession} from "next-auth/react";
 import {redirect} from "next/navigation";
 import {toast} from "react-hot-toast";
 import {useDispatch} from "react-redux";
@@ -16,8 +16,11 @@ export default function LoginPage(){
   e.preventDefault();if(busy)return;setBusy(true);dispatch(setProgress(70));
   try{
    const result=await signIn("credentials",{redirect:false,email:form.email.trim(),password:form.password});
-   if(result?.error)toast.error("Email or password is incorrect.");
-   else{toast.success("Welcome back.");window.location.assign("/");}
+   if (!result?.ok || result?.error) throw new Error("Email or password is incorrect.");
+   const session = await getSession();
+   if (!session?.user?.email) throw new Error("Your session was not created. Check the authentication environment settings and try again.");
+   toast.success("Signed in successfully.");
+   window.location.assign("/");
   }catch(error){toast.error(error?.message||"Unable to sign in. Please try again.");}
   finally{setBusy(false);dispatch(setProgress(100));}
  };
