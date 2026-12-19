@@ -9,29 +9,27 @@ import bcrypt from "bcryptjs";
 
 // Forgot password mail
 export async function POST(request) {
-    const {email} = await request.json();
-    if (!email) {
-        return NextResponse.json(
-            {
-                success: false,
-                message: "User not found",
-                data: null
-            },
-            { status: 401 }
-        );
-    }
     try {
-        await dbConnect();
-        const user = await User.findOne({ email: email });
-        if (!user) {
+        const { email: rawEmail } = await request.json();
+        const email = String(rawEmail || "").trim().toLowerCase();
+
+        if (!email) {
             return NextResponse.json(
-                {
-                    success: false,
-                    message: "User not found",
-                    data: null
-                },
-                { status: 404 }
+                { success: false, message: "Please provide an email address", data: null },
+                { status: 400 }
             );
+        }
+
+        await dbConnect();
+        const user = await User.findOne({ email });
+
+        // Do not disclose whether an email address has an account.
+        if (!user) {
+            return NextResponse.json({
+                success: true,
+                message: "If an account exists for that address, a reset email has been sent.",
+                data: null
+            });
         }
      
 
