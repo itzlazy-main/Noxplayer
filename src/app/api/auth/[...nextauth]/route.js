@@ -61,7 +61,7 @@ const options = {
         await User.create({
           userName: profile?.name || email.split("@")[0],
           email,
-          imageUrl: profile?.picture || "",
+          imageUrl: profile?.picture || `https://api.dicebear.com/9.x/thumbs/svg?seed=${encodeURIComponent(email)}`,
           userData: userData._id,
           isVerified: Boolean(profile?.email_verified),
         });
